@@ -21,3 +21,6 @@ verifiers/audit/fp_hunter
 verifiers/climber/certs_batch1/
 verifiers/climber/certs_batch2/
 verifiers/climber/certs_batch3/
+
+# Optional generated Phase-4 Lean cert proof-term chunks (distributed via v1.1.0 Release tarball)
+lean/fc_kernel/FcKernel/Certs/P4_*.lean
