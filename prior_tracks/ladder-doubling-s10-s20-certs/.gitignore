@@ -1,0 +1,10 @@
+certs_mode2/
+certs_mode10_pure/
+*.txt.gz
+*.tar
+verify_strong_ds
+verify_strong_ds_omp
+prove_ladder_128_v3
+prove_ladder_128_v4
+test_strong_ds_exhaustive
+__pycache__/

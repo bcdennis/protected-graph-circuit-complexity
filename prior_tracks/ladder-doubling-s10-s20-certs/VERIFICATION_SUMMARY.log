@@ -1,0 +1,162 @@
+# Consolidated Independent Verification Logs (S(10)=65 through S(20)=135)
+
+
+## C++20 sequential verify_strong_ds: S(10)..S(15) mode=2 (task-645.log, sha256=7c1d9396473feb26e36b3cea21fce173e5a0b5c8970476b45c87ae9c25fb69f7)
+
+VERIFIED OK (C++20 128-bit): StrongDS(mode=2, k_env=22), P(F_10) >= 66 => S(10) >= 65 (expected >= 65) in 0.20899 s
+  Declarations: 5110 (unique connected cores: 5103)
+  Rules: PIN_1=2617 SPLIT_2=2421 STRONG_FIRST_GATE=72
+  Internal first-gate cases: 129124 (SPLIT_POL used: 44), Cross-component checks: 4218
+VERIFIED OK (C++20 128-bit): StrongDS(mode=2, k_env=22), P(F_11) >= 73 => S(11) >= 72 (expected >= 72) in 0.879297 s
+  Declarations: 13119 (unique connected cores: 13096)
+  Rules: PIN_1=7140 SPLIT_2=5796 STRONG_FIRST_GATE=183
+  Internal first-gate cases: 388360 (SPLIT_POL used: 189), Cross-component checks: 11694
+VERIFIED OK (C++20 128-bit): StrongDS(mode=2, k_env=22), P(F_12) >= 80 => S(12) >= 79 (expected >= 79) in 1.85478 s
+  Declarations: 26354 (unique connected cores: 26324)
+  Rules: PIN_1=14245 SPLIT_2=11776 STRONG_FIRST_GATE=333
+  Internal first-gate cases: 879592 (SPLIT_POL used: 313), Cross-component checks: 23764
+VERIFIED OK (C++20 128-bit): StrongDS(mode=2, k_env=22), P(F_13) >= 87 => S(13) >= 86 (expected >= 86) in 6.64319 s
+  Declarations: 62045 (unique connected cores: 61975)
+  Rules: PIN_1=33781 SPLIT_2=27573 STRONG_FIRST_GATE=691
+  Internal first-gate cases: 2183240 (SPLIT_POL used: 889), Cross-component checks: 54000
+VERIFIED OK (C++20 128-bit): StrongDS(mode=2, k_env=22), P(F_14) >= 94 => S(14) >= 93 (expected >= 93) in 27.3232 s
+  Declarations: 126399 (unique connected cores: 126269)
+  Rules: PIN_1=69453 SPLIT_2=55606 STRONG_FIRST_GATE=1340
+  Internal first-gate cases: 4911468 (SPLIT_POL used: 2003), Cross-component checks: 112608
+VERIFIED OK (C++20 128-bit): StrongDS(mode=2, k_env=22), P(F_15) >= 101 => S(15) >= 100 (expected >= 100) in 37.0101 s
+  Declarations: 307893 (unique connected cores: 307556)
+  Rules: PIN_1=171122 SPLIT_2=133769 STRONG_FIRST_GATE=3002
+  Internal first-gate cases: 12395540 (SPLIT_POL used: 5967), Cross-component checks: 267750
+
+
+## C++20 sequential verify_strong_ds: S(16) mode=2 (task-666.log, sha256=b3ac83a8dd12feff7cfaa319d9471b9513ad2aa5fccd615c8d197e9b0b0f1bfd)
+
+VERIFIED OK (C++20 128-bit): StrongDS(mode=2, k_env=22), P(F_16) >= 108 => S(16) >= 107 (expected >= 107) in 67.0644 s
+  Declarations: 637660 (unique connected cores: 636844)
+  Rules: PIN_1=353538 SPLIT_2=278582 STRONG_FIRST_GATE=5540
+  Internal first-gate cases: 26262148 (SPLIT_POL used: 11776), Cross-component checks: 529582
+
+
+## C++20 OMP causal verify_strong_ds_omp: S(17) mode=2 (task-696.log, sha256=eb3839983c38477712c495285e30d2b706418c876e8cd8d97c564433138f50c9)
+
+VERIFIED OK (C++20 128-bit OMP causal): StrongDS(mode=2, k_env=22), P(F_17) >= 115 => S(17) >= 114 (expected >= 114) in 66.57 s (4 threads)
+  Declarations: 1568555 (unique connected cores: 1566388)
+  Rules: PIN_1=886884 SPLIT_2=668654 STRONG_FIRST_GATE=13017
+  Internal first-gate cases: 69295096 (SPLIT_POL used: 35330), Cross-component checks: 1320182
+
+
+## C++20 OMP causal verify_strong_ds_omp: S(18) mode=2 (task-789.log, sha256=f62b1cfe6591e22ecfb89825b0c64285d46b4ff7f65cff2121dcec84700ddef4)
+
+VERIFIED OK (C++20 128-bit OMP causal): StrongDS(mode=2, k_env=22), P(F_18) >= 122 => S(18) >= 121 (expected >= 121) in 253.847 s (4 threads)
+  Declarations: 2956243 (unique connected cores: 2953226)
+  Rules: PIN_1=1655700 SPLIT_2=1277381 STRONG_FIRST_GATE=23162
+  Internal first-gate cases: 139975432 (SPLIT_POL used: 64428), Cross-component checks: 2500430
+
+
+## C++20 OMP causal verify_strong_ds_omp: S(19) mode=2 (task-863.log, sha256=f9f6dc0ad68d5897b76631504b0e8a7387fdea68d435027dbfaea8584c16f86a)
+
+-rw-rw-rw- 1 bcdennis bcdennis 200M Dec 14 01:18 /home/bcdennis/.gemini/antigravity/brain/e43ba8b6-6401-47e1-99f6-adbe32bc9173/scratch/cert_s19_ds_v4.txt
+VERIFIED OK (C++20 128-bit OMP causal): StrongDS(mode=2, k_env=22), P(F_19) >= 129 => S(19) >= 128 (expected >= 128) in 317.84 s (6 threads)
+  Declarations: 7580536 (unique connected cores: 7572021)
+  Rules: PIN_1=4259915 SPLIT_2=3267599 STRONG_FIRST_GATE=53022
+  Internal first-gate cases: 353795216 (SPLIT_POL used: 188126), Cross-component checks: 6025322
+
+
+## Standalone Python verify_strong_ds.py: S(10)..S(14) mode=2 (task-659.log, sha256=3b102db487d2f1f8c7e12325ac0f3353682e1f43c94306eb7e98625ea9d79d23)
+
+VERIFIED OK: StrongDS(mode=2, k_env=22), P(F_10) >= 66 => B(F_10) = S(10) >= 65 (expected >= 65)
+  Declarations: 5110 (unique connected cores: 5103)
+  Rules: {'PIN_1': 2617, 'SPLIT_2': 2421, 'STRONG_FIRST_GATE': 72}
+  Internal first-gate cases: 129124 (SPLIT_POL used: 44), Cross-component immunity checks: 4218
+VERIFIED OK: StrongDS(mode=2, k_env=22), P(F_11) >= 73 => B(F_11) = S(11) >= 72 (expected >= 72)
+  Declarations: 13119 (unique connected cores: 13096)
+  Rules: {'PIN_1': 7140, 'SPLIT_2': 5796, 'STRONG_FIRST_GATE': 183}
+  Internal first-gate cases: 388360 (SPLIT_POL used: 189), Cross-component immunity checks: 11694
+  verified 20000/26354 declarations...
+VERIFIED OK: StrongDS(mode=2, k_env=22), P(F_12) >= 80 => B(F_12) = S(12) >= 79 (expected >= 79)
+  Declarations: 26354 (unique connected cores: 26324)
+  Rules: {'PIN_1': 14245, 'SPLIT_2': 11776, 'STRONG_FIRST_GATE': 333}
+  Internal first-gate cases: 879592 (SPLIT_POL used: 313), Cross-component immunity checks: 23764
+  verified 20000/62045 declarations...
+  verified 40000/62045 declarations...
+  verified 60000/62045 declarations...
+VERIFIED OK: StrongDS(mode=2, k_env=22), P(F_13) >= 87 => B(F_13) = S(13) >= 86 (expected >= 86)
+  Declarations: 62045 (unique connected cores: 61975)
+  Rules: {'PIN_1': 33781, 'SPLIT_2': 27573, 'STRONG_FIRST_GATE': 691}
+  Internal first-gate cases: 2183240 (SPLIT_POL used: 889), Cross-component immunity checks: 54000
+  verified 20000/126399 declarations...
+  verified 40000/126399 declarations...
+  verified 60000/126399 declarations...
+  verified 80000/126399 declarations...
+  verified 100000/126399 declarations...
+  verified 120000/126399 declarations...
+VERIFIED OK: StrongDS(mode=2, k_env=22), P(F_14) >= 94 => B(F_14) = S(14) >= 93 (expected >= 93)
+  Declarations: 126399 (unique connected cores: 126269)
+  Rules: {'PIN_1': 69453, 'SPLIT_2': 55606, 'STRONG_FIRST_GATE': 1340}
+  Internal first-gate cases: 4911468 (SPLIT_POL used: 2003), Cross-component immunity checks: 112608
+
+
+## Standalone Python verify_strong_ds.py: S(10)..S(11) mode=10 (Zero-Lemma-1) (task-770.log, sha256=b0e542a3c1f64227519ba66553f79f32388e3479b0cde8f1bf34195db0584dc5)
+
+VERIFIED OK: StrongDS(mode=10, k_env=22), P(F_10) >= 66 => B(F_10) = S(10) >= 65 (expected >= 65)
+  Declarations: 5170 (unique connected cores: 5166)
+  Rules: {'PIN_1': 2726, 'SPLIT_2': 2366, 'STRONG_FIRST_GATE': 78}
+  Internal first-gate cases: 130900 (SPLIT_POL used: 0), Cross-component immunity checks: 4374
+VERIFIED OK: StrongDS(mode=10, k_env=22), P(F_11) >= 73 => B(F_11) = S(11) >= 72 (expected >= 72)
+  Declarations: 13694 (unique connected cores: 13678)
+  Rules: {'PIN_1': 7597, 'SPLIT_2': 5888, 'STRONG_FIRST_GATE': 209}
+  Internal first-gate cases: 402796 (SPLIT_POL used: 0), Cross-component immunity checks: 12636
+
+
+## Standalone Python verify_strong_ds.py: S(12)..S(14) mode=10 (Zero-Lemma-1) (task-786.log, sha256=aa0626f25d04dcc1ad1decd434c42d6944abe513c9903933e7145ceb50a4ec2e)
+
+  verified 20000/27588 declarations...
+VERIFIED OK: StrongDS(mode=10, k_env=22), P(F_12) >= 80 => B(F_12) = S(12) >= 79 (expected >= 79)
+  Declarations: 27588 (unique connected cores: 27565)
+  Rules: {'PIN_1': 15076, 'SPLIT_2': 12161, 'STRONG_FIRST_GATE': 351}
+  Internal first-gate cases: 861508 (SPLIT_POL used: 0), Cross-component immunity checks: 23940
+  verified 20000/78185 declarations...
+  verified 40000/78185 declarations...
+  verified 60000/78185 declarations...
+VERIFIED OK: StrongDS(mode=10, k_env=22), P(F_13) >= 87 => B(F_13) = S(13) >= 86 (expected >= 86)
+  Declarations: 78185 (unique connected cores: 78101)
+  Rules: {'PIN_1': 44101, 'SPLIT_2': 33188, 'STRONG_FIRST_GATE': 896}
+  Internal first-gate cases: 2516132 (SPLIT_POL used: 0), Cross-component immunity checks: 65772
+  verified 20000/139526 declarations...
+  verified 40000/139526 declarations...
+  verified 60000/139526 declarations...
+  verified 80000/139526 declarations...
+  verified 100000/139526 declarations...
+  verified 120000/139526 declarations...
+VERIFIED OK: StrongDS(mode=10, k_env=22), P(F_14) >= 94 => B(F_14) = S(14) >= 93 (expected >= 93)
+  Declarations: 139526 (unique connected cores: 139405)
+  Rules: {'PIN_1': 77631, 'SPLIT_2': 60475, 'STRONG_FIRST_GATE': 1420}
+  Internal first-gate cases: 4894344 (SPLIT_POL used: 0), Cross-component immunity checks: 115290
+
+## Standalone Python verify_strong_ds.py: S(15) mode=10 (Zero-Lemma-1) (task-822.log, sha256=f08b31e75a1d2b633ba01306469bc810b5d2101a869f63158d8e006fca7d8653)
+
+verified 20000/298957 declarations...
+  verified 40000/298957 declarations...
+  verified 60000/298957 declarations...
+  verified 80000/298957 declarations...
+  verified 100000/298957 declarations...
+  verified 120000/298957 declarations...
+  verified 140000/298957 declarations...
+  verified 160000/298957 declarations...
+  verified 180000/298957 declarations...
+  verified 200000/298957 declarations...
+  verified 220000/298957 declarations...
+  verified 240000/298957 declarations...
+  verified 260000/298957 declarations...
+  verified 280000/298957 declarations...
+VERIFIED OK: StrongDS(mode=10, k_env=22), P(F_15) >= 101 => B(F_15) = S(15) >= 100 (expected >= 100)
+  Declarations: 298957 (unique connected cores: 298674)
+  Rules: {'PIN_1': 166368, 'SPLIT_2': 129842, 'STRONG_FIRST_GATE': 2747}
+  Internal first-gate cases: 11349232 (SPLIT_POL used: 0), Cross-component immunity checks: 244662
+
+## C++20 OMP causal verify_strong_ds_omp: S(20) mode=2 (task-976.log, sha256=ed4323b542ce7d8f7f1702fa7588eb7d989cfdf9ae55c1097ef95e9a00a13a14)
+
+VERIFIED OK (C++20 128-bit OMP causal): StrongDS(mode=2, k_env=22), P(F_20) >= 136 => S(20) >= 135 (expected >= 135) in 147.306 s (24 threads)
+  Declarations: 16307421 (unique connected cores: 16286858)
+  Rules: PIN_1=9095300 SPLIT_2=7110488 STRONG_FIRST_GATE=101633
+  Internal first-gate cases: 765277428 (SPLIT_POL used: 339932), Cross-component checks: 12279678
