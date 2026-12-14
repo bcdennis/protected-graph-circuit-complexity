@@ -1,0 +1,11 @@
+=== AUDIT 1: Theorem 8 Step 4 (full CNF + essentiality + valid-S' replay, m=3..9) ===
+  [OK] Theorem 8 Step 4: 167 reduced hairy cycles (m=3..9), 1882 full CNF/essentiality/valid-S' checks PASSED!
+
+=== AUDIT 2: Theorem 9(2) Barbells C_m - e* - C_n (exact peeling replay, m,n in 3..7) ===
+  [OK] Theorem 9(2) Barbells: 162 cycle-edge and non-hub-switch peeling replays PASSED (m,n in 3..7)!
+
+=== AUDIT 3: Checking line 227 ('Subdivided K_{1,3} at x_0 = 0: Phi - 2 = 13 < 14') ===
+  Subdivided K_{1,3}: |V|=7, |E|=6, nu=3, Phi=15, Phi-1=14
+  [CAUGHT CONTRADICTION WITH LINE 227!]
+    PIN_1(x_u3=0) + SPLIT_2(x_w3) + PIN_1(e_3=1) on BOTH branches yields EXACTLY f_{P_5^+} (B = Phi(P_5) = 10)!
+    Therefore B(f_{(subdiv K_{1,3})^+}|_{x_0=0}) >= 1 + 2 + 1 + 10 = 14 = Phi - 1 (NOT 13)!

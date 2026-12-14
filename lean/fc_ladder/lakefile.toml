@@ -1,0 +1,9 @@
+name = "fc_ladder"
+version = "0.1.0"
+defaultTargets = ["FcKernel", "FcLadder"]
+
+[[lean_lib]]
+name = "FcKernel"
+
+[[lean_lib]]
+name = "FcLadder"

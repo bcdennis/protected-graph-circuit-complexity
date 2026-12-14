@@ -1,0 +1,6 @@
+name = "fc_kernel"
+version = "0.1.0"
+defaultTargets = ["FcKernel"]
+
+[[lean_lib]]
+name = "FcKernel"

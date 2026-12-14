@@ -1,0 +1,23 @@
+# Lean 4 / Lake build artifacts
+.lake/
+*.olean
+*.ilean
+*.trace
+*.c
+*.o
+
+# Python
+__pycache__/
+*.pyc
+
+# Compiled C++ binaries
+verifiers/cover_q3_19/export_q3_19_certs
+verifiers/climber/export_batch1_polyhedra
+verifiers/climber/export_batch2_recursive
+verifiers/climber/export_batch3_k4t_and_compact
+verifiers/audit/fp_hunter
+
+# Large raw Batch 1-3 cert dirs (distributed via v1.0.0 GitHub Release tarball)
+verifiers/climber/certs_batch1/
+verifiers/climber/certs_batch2/
+verifiers/climber/certs_batch3/

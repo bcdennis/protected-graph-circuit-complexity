@@ -1,0 +1,141 @@
+=== RUN 1: n=4, Kmax=8, ALL Boolean functions (incl. non-monotone) ===
+n=4 targets=32768 Kmax=8 mode=all threads=32
+level 1: leaves=24 newly-exact=24 cumulative=28/32768 (0.0s)
+level 2: leaves=240 newly-exact=128 cumulative=156/32768 (0.0s)
+level 3: leaves=3228 newly-exact=470 cumulative=626/32768 (0.0s)
+level 4: leaves=54072 newly-exact=1168 cumulative=1794/32768 (0.0s)
+level 5: leaves=1064328 newly-exact=3232 cumulative=5026/32768 (0.0s)
+level 6: leaves=24307440 newly-exact=5308 cumulative=10334/32768 (0.3s)
+level 7: leaves=629723880 newly-exact=9492 cumulative=19826/32768 (5.4s)
+level 8: leaves=18284400480 newly-exact=8840 cumulative=28666/32768 (205.8s)
+B histogram (monotone/targets): B=-1:4102 B=0:4 B=1:24 B=2:128 B=3:470 B=4:1168 B=5:3232 B=6:5308 B=7:9492 B=8:8840
+unknown-B lookups during tests (should be 0): 0
+TEST                             PREMISE_HITS VIOLATIONS
+DAG_step5                                   0          0
+DAG_step6                                   0          0
+DAG_steps1-3                                0          0
+DisjointESS                                 0          0
+DisjointNONRO                               0          0
+FIRSTGATE_true_positive_at_B             6134          0
+GLOBAL_DAG_DESCENT_at_B                  1351          0
+GLOBAL_DAG_DESCENT_at_B+1               28666          0
+GLOBAL_FIRSTGATE_at_B+1                 28666          0
+KILL_km1                              3587472          0
+KILL_km10_RuleA                       3587472          0
+KILL_km11_RuleB                       3587472          0
+KILL_km12_RuleB                       3587472          0
+KILL_km13_RuleC                       3587472          0
+KILL_km14_RuleC                       3587472          0
+KILL_km2                              3587472          0
+KILL_km3                              3587472          0
+KILL_km4                              3587472          0
+KILL_km5                              3587472          0
+KILL_km6                              3587472          0
+KILL_km7                              3587472          0
+KILL_km8                              3587472          0
+KILL_km9                              3587472          0
+LemmaP3                               6551088          0
+LemmaP4                                374784          0
+RuleA_steps1-4                              0          0
+RuleB_steps1-3                            384          0
+TRUEPOS_km10_at_B                       17092          0
+TRUEPOS_km11_12_at_B                    11328          0
+TRUEPOS_km13_14_at_B                        0          0
+TOTAL VIOLATIONS: 0
+
+=== RUN 2: n=5, Kmax=8, Monotone Boolean functions ===
+n=5 targets=7581 Kmax=8 mode=monotone threads=32
+level 1: leaves=40 newly-exact=20 cumulative=25/7581 (0.0s)
+level 2: leaves=560 newly-exact=80 cumulative=105/7581 (0.0s)
+level 3: leaves=10420 newly-exact=260 cumulative=365/7581 (0.0s)
+level 4: leaves=237240 newly-exact=542 cumulative=907/7581 (0.0s)
+level 5: leaves=6310760 newly-exact=820 cumulative=1727/7581 (0.0s)
+level 6: leaves=192104520 newly-exact=1860 cumulative=3587/7581 (0.8s)
+level 7: leaves=6573512280 newly-exact=1664 cumulative=5251/7581 (31.7s)
+level 8: leaves=250025441520 newly-exact=1835 cumulative=7086/7581 (1284.8s)
+B histogram (monotone/targets): B=-1:495 B=0:5 B=1:20 B=2:80 B=3:260 B=4:542 B=5:820 B=6:1860 B=7:1664 B=8:1835
+unknown-B lookups during tests (should be 0): 0
+TEST                             PREMISE_HITS VIOLATIONS
+DAG_step5                                   0          0
+DAG_step6                                   0          0
+DAG_steps1-3                               60          0
+DisjointESS                              2120          0
+DisjointNONRO                             350          0
+FIRSTGATE_true_positive_at_B             2784          0
+GLOBAL_DAG_DESCENT_at_B                   552          0
+GLOBAL_DAG_DESCENT_at_B+1                7086          0
+GLOBAL_FIRSTGATE_at_B+1                  7086          0
+KILL_km1                               544100          0
+KILL_km10_RuleA                        544100          0
+KILL_km11_RuleB                        544100          0
+KILL_km12_RuleB                        544100          0
+KILL_km13_RuleC                        544100          0
+KILL_km14_RuleC                        544100          0
+KILL_km2                               544100          0
+KILL_km3                               544100          0
+KILL_km4                               544100          0
+KILL_km5                               544100          0
+KILL_km6                               544100          0
+KILL_km7                               544100          0
+KILL_km8                               544100          0
+KILL_km9                               544100          0
+LemmaP3                                907920          0
+LemmaP4                                 63720          0
+RuleA_steps1-4                              0          0
+RuleB_steps1-3                            720          0
+TRUEPOS_km10_at_B                        6554          0
+TRUEPOS_km11_12_at_B                     5210          0
+TRUEPOS_km13_14_at_B                      450          0
+TOTAL VIOLATIONS: 0
+
+real	21m57.599s
+user	406m3.437s
+sys	0m34.220s
+
+=== RUN 3: n=6, Kmax=7, Monotone Boolean functions ===
+n=6 targets=7828354 Kmax=7 mode=monotone threads=32
+level 1: leaves=60 newly-exact=30 cumulative=36/7828354 (0.1s)
+level 2: leaves=1080 newly-exact=160 cumulative=196/7828354 (0.0s)
+level 3: leaves=25590 newly-exact=780 cumulative=976/7828354 (0.1s)
+level 4: leaves=732540 newly-exact=3032 cumulative=4008/7828354 (0.1s)
+level 5: leaves=24284100 newly-exact=9764 cumulative=13772/7828354 (0.4s)
+level 6: leaves=911714160 newly-exact=32460 cumulative=46232/7828354 (8.1s)
+level 7: leaves=38151546840 newly-exact=100394 cumulative=146626/7828354 (235.2s)
+B histogram (monotone/targets): B=-1:7681728 B=0:6 B=1:30 B=2:160 B=3:780 B=4:3032 B=5:9764 B=6:32460 B=7:100394
+unknown-B lookups during tests (should be 0): 0
+TEST                             PREMISE_HITS VIOLATIONS
+DAG_step5                                   0          0
+DAG_step6                                   0          0
+DAG_steps1-3                             4680          0
+DisjointESS                             53614          0
+DisjointNONRO                           18460          0
+FIRSTGATE_true_positive_at_B            67784          0
+GLOBAL_DAG_DESCENT_at_B                  8447          0
+GLOBAL_DAG_DESCENT_at_B+1              146626          0
+GLOBAL_FIRSTGATE_at_B+1                146626          0
+KILL_km1                              4609950          0
+KILL_km10_RuleA                       4609950          0
+KILL_km11_RuleB                       4609950          0
+KILL_km12_RuleB                       4609950          0
+KILL_km13_RuleC                       4609950          0
+KILL_km14_RuleC                       4609950          0
+KILL_km2                              4609950          0
+KILL_km3                              4609950          0
+KILL_km4                              4609950          0
+KILL_km5                              4609950          0
+KILL_km6                              4609950          0
+KILL_km7                              4609950          0
+KILL_km8                              4609950          0
+KILL_km9                              4609950          0
+LemmaP3                               5202480          0
+LemmaP4                                706320          0
+RuleA_steps1-4                           1440          0
+RuleB_steps1-3                          50400          0
+TRUEPOS_km10_at_B                      144274          0
+TRUEPOS_km11_12_at_B                   142770          0
+TRUEPOS_km13_14_at_B                    31770          0
+TOTAL VIOLATIONS: 0
+
+real	4m16.501s
+user	67m6.960s
+sys	0m8.512s
