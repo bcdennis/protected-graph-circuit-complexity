@@ -4,3 +4,7 @@ defaultTargets = ["FcKernel"]
 
 [[lean_lib]]
 name = "FcKernel"
+
+[[lean_exe]]
+name = "check_s4_cert"
+root = "P6_CheckS4Main"

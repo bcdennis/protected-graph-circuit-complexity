@@ -20,3 +20,5 @@ import FcKernel.Theorem9
 import FcKernel.Theorem10
 import FcKernel.Rounds34Theorems
 import FcKernel.Round5Theorems
+import FcKernel.P6_S4Checker
+import FcKernel.P6_LratChecker

@@ -4,7 +4,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 
 - **Bases:** $B$ = free-complement De Morgan (`AND`/`OR`, free `NOT`), $C$ = counted `AND`/`OR`/`NOT`, $B_{\mathrm{mon}}$ = monotone `AND`/`OR`, $B_2$ = all 16 binary gates (incl. `XOR`/`XNOR`).
 - **Matching bound:** $\Phi(G) = 2|E| + |V| - 1 - \nu(G)$ for protected graphs $G^+$ ($S = V$); $\mathrm{UB}_{\mathrm{match}}(G) = 2|E| - 1 - \nu(G)$ for bare graphs ($S = \emptyset$).
-- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only), **169 axiom-clean theorems**, `0 sorry`, `0 native_decide`, axioms $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **221 axiom-clean theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
 ---
 
@@ -23,7 +23,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 | **All Protected Roses & Barbells** | $B(G^+) = \Phi(G)$ for $C_{m_1}\cdots C_{m_k} \cdot T$ and $C_m - e^* - C_n$ | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`Theorem9.lean`](lean/fc_kernel/FcKernel/Theorem9.lean) |
 | **Pinned Forest Conjunction** | $B(h \land f_{T^+}|_{x_S=0}) = \beta(h) + \Phi(T) - |S|$ | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`Theorem7.lean`](lean/fc_kernel/FcKernel/Theorem7.lean) |
 | **$d \ge 3$ Hub Multi-Leaf Stability** | $\forall r \ge 4d - 6$: $B(H_r^+) = \Phi(H_r)$, $B(H_r^+|_{x_u=0}) = \Phi(H_r) - 1$ | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`Theorem10.lean`](lean/fc_kernel/FcKernel/Theorem10.lean) |
-| **All $K_4 \cdot T$** (tree $T$ glued to $K_4$) | $B((K_4 \cdot T)^+) = \Phi(K_4 \cdot T)$ | $B, C, B_{\mathrm{mon}}$ | 🟡 **Lean 4** (Thm 10, $r=1..3$) + **Python** ($r=4,5$) | [`Theorem10.lean`](lean/fc_kernel/FcKernel/Theorem10.lean), [`PriorCerts.lean`](lean/fc_kernel/FcKernel/PriorCerts.lean) |
+| **All $K_4 \cdot T$** (any rooted tree $T$ at any vertex of $K_4$) | $B((K_4 \cdot T)^+) = \Phi(K_4 \cdot T)$ | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** *(v1.2.0)* | [`P6_K4T_Cor10A.lean`](lean/fc_kernel/FcKernel/P6_K4T_Cor10A.lean) |
 | **All Bare Cycles $C_n$** ($n \ge 3$) | $B(C_4) = 3 < 5$; $B(C_n) = \lceil 3n/2 \rceil - 1$ ($n=3, n \ge 5$) | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`R34_CyclesPaths.lean`](lean/fc_kernel/FcKernel/R34_CyclesPaths.lean) |
 | **All Bare Paths $P_n$** ($n \ge 3$) | $B(P_3)=B(P_4)=1$; $B(P_n) = \lfloor 3(n-3)/2 \rfloor$ ($n \ge 5$) | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`R34_CyclesPaths.lean`](lean/fc_kernel/FcKernel/R34_CyclesPaths.lean) |
 | **Universal Even-Cycle Petals** ($q \ge 2$) | $B((G + C_{2q})^+) = B(G^+) + 5q - 1$ | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`R5_PetalsK2mBook.lean`](lean/fc_kernel/FcKernel/R5_PetalsK2mBook.lean) |
@@ -35,9 +35,9 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 | **Topological Parity Twist Dichotomy** | Bicriticality vs. bipartite obstruction for all Prisms $Y_k$ & Möbius $M_k$ | Graph theory | ✅ **Lean 4** | [`R5_ParityTwist.lean`](lean/fc_kernel/FcKernel/R5_ParityTwist.lean) |
 | **Double-Pendant Parity UBs** ($m \ge 1$) | $B_{\mathrm{mon}}(D_{\mathrm{same}}(2m)) \le 14m$, $B_{\mathrm{mon}}(D_{\mathrm{opp}}(2m+1)) \le 14m + 7$ | $B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`PriorTrackLemmas.lean`](lean/fc_kernel/FcKernel/PriorTrackLemmas.lean) |
 
-### General Circuit Lower-Bound Metatheorems & Rules
+### General Circuit Lower-Bound Metatheorems & Proven-Sound Checkers
 
-| Theorem / Rule | Statement | Basis | Verification | Proof |
+| Theorem / Checker | Statement | Basis | Verification | Proof |
 |---|---|---|---|---|
 | **Universal Disjoint-`NON_RO` Conjunction** | Disjoint non-RO $f$ ($N$ vars): $B(f \land h) \ge B(h) + N + 1$ | $B$ (arbitrary) | ✅ **Lean 4** | [`DisjointNonRO.lean`](lean/fc_kernel/FcKernel/DisjointNonRO.lean) |
 | **Theorem 6 (Disjoint-$K(F_1)$)** | $B(h \land K(F_1)) = B(h) + 8$; $B(K(F_1)) = 7$ | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`DisjointNonRO.lean`](lean/fc_kernel/FcKernel/DisjointNonRO.lean) |
@@ -49,24 +49,22 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 | **Monotone 5-Gate Dichotomy & `MON_OR_UNIT_PIVOT`** | Soundness of both monotone 5-gate rules | $B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`PriorTrackLemmas.lean`](lean/fc_kernel/FcKernel/PriorTrackLemmas.lean), [`R5_MonOrUnitPivot.lean`](lean/fc_kernel/FcKernel/R5_MonOrUnitPivot.lean) |
 | **Kupitz 1-NOT Isolation & Counted-NOT Assembly** | $C(\neg f) \ge \min(B_{\mathrm{mon}}(f) + 1, B(f) + 2)$ | $C$ | ✅ **Lean 4** | [`PriorTrackLemmas.lean`](lean/fc_kernel/FcKernel/PriorTrackLemmas.lean) |
 | **Compositional Direct-Sum Potential $P(A)$** | Disjoint core additivity (`mode=10` & `mode=2` `+ SPLIT_POL`) | $B$ | ✅ **Lean 4** | [`PriorTrackLemmas.lean`](lean/fc_kernel/FcKernel/PriorTrackLemmas.lean) |
+| **Proven-Sound `S_4` Certificate Checker** | `checkS4FcCert_sound`, `checkS4MonCert_sound`, `s4_counted_not_ge_50_of_checked_certs` | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`P6_S4Checker.lean`](lean/fc_kernel/FcKernel/P6_S4Checker.lean), [`P6_CheckS4Main.lean`](lean/fc_kernel/P6_CheckS4Main.lean) |
+| **Proven-Sound RUP/LRAT Checker & Circuit Bridge** | `checkLrat_sound`, `circuit_encoding_unsat_implies_lb`, `orbit_lrat_unsat_implies_*` | $B, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`P6_LratChecker.lean`](lean/fc_kernel/FcKernel/P6_LratChecker.lean) |
 
-### Exact Polyhedra, Cubes & R34 Benchmarks
+### Exact Polyhedra, Cubes, Cubics & R34 Benchmarks
 
 | Graph / Function | Vars | Exact / Bound | Basis | Verification | Proof |
 |---|---:|---|---|---|---|
-| **Bare $\mathrm{COVER}(Q_3)$** | 12 | **$= 19$** | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`Q3Cover19.lean`](lean/fc_kernel/FcKernel/Q3Cover19.lean) |
-| **All $2^8 = 256$ Partial 3-Cubes** $f_{Q_3, S}$ | 12–20 | **$= 19 + \|S\|$** | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`Q3Cover19.lean`](lean/fc_kernel/FcKernel/Q3Cover19.lean) |
-| **$Q_3^+$** (3-Cube) | 20 | **$= 27$** | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`Landmarks.lean`](lean/fc_kernel/FcKernel/Landmarks.lean), [`Q3Cover19.lean`](lean/fc_kernel/FcKernel/Q3Cover19.lean) |
-| **$\mathrm{Grid}_{3\times 3}^+$** ($P_3 \square P_3$) | 21 | **$= 28$** | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`LandmarksPhase3.lean`](lean/fc_kernel/FcKernel/LandmarksPhase3.lean) |
-| **$\mathrm{Petersen}^+$** | 25 | **$= 34$** | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** *(v1.1.0)* | [`P4_Petersen.lean`](lean/fc_kernel/FcKernel/P4_Petersen.lean) |
-| **$K_4^+, K_{2,3}^+, W_4^+, K_{2,4}^+, \mathrm{Prism}^+, K_{3,3}^+, K_5^+, W_5^+, (Q_3-e)^+, \mathrm{Oct}^+, M_8^+, K_{3,4}^+, W_6^+, K_{2,5}^+, B_5^+$** | 10–20 | **$13, 14, 18, 19, 20, 20, 22, 22, 25, 26, 27, 27, 27, 24, 26$** | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`Landmarks.lean`](lean/fc_kernel/FcKernel/Landmarks.lean), [`LandmarksPhase3.lean`](lean/fc_kernel/FcKernel/LandmarksPhase3.lean), [`LandmarksBatch3.lean`](lean/fc_kernel/FcKernel/LandmarksBatch3.lean), [`P4_W6.lean`](lean/fc_kernel/FcKernel/P4_W6.lean), [`R5_PetalsK2mBook.lean`](lean/fc_kernel/FcKernel/R5_PetalsK2mBook.lean) |
+| **All 18 / 18 Exact Protected Polyhedra** (`K_4^+`..`Petersen^+ = 34`, incl. `(Q_3+space diag)^+ = 29` & `(Q_3+face diag)^+ = 29`) | 10–25 | Exact $\Phi(G)$ (`13`..`34`) | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** *(v1.1.0 & v1.2.0)* | [`Landmarks.lean`](lean/fc_kernel/FcKernel/Landmarks.lean), [`LandmarksPhase3.lean`](lean/fc_kernel/FcKernel/LandmarksPhase3.lean), [`LandmarksBatch3.lean`](lean/fc_kernel/FcKernel/LandmarksBatch3.lean), [`P4_W6.lean`](lean/fc_kernel/FcKernel/P4_W6.lean), [`P4_Petersen.lean`](lean/fc_kernel/FcKernel/P4_Petersen.lean), [`P6_Q3SpaceDiag.lean`](lean/fc_kernel/FcKernel/P6_Q3SpaceDiag.lean), [`P6_Q3FaceDiag.lean`](lean/fc_kernel/FcKernel/P6_Q3FaceDiag.lean) |
+| **Bare $\mathrm{COVER}(Q_3)$ & All 256 Partial 3-Cubes** | 12–20 | **$= 19 + \|S\|$** (`19`..`27`) | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`Q3Cover19.lean`](lean/fc_kernel/FcKernel/Q3Cover19.lean) |
+| **All 8 / 8 Connected Cubic Graphs $n \le 8$** ($K_4, K_{3,3}, \mathrm{Prism}_3, Q_3, M_8$, 3 other 8v cubics) | 6–12 | Exact $\mathrm{UB}_{\mathrm{match}}$ (`9, 14, 14, 19, 19, 19, 19, 19`) | $B_{\mathrm{mon}}$ *(+ $B$ for $K_4, Q_3$)* | ✅ **Lean 4** *(v1.2.0)* | [`P6_CubicsAndSmall.lean`](lean/fc_kernel/FcKernel/P6_CubicsAndSmall.lean), [`Q3Cover19.lean`](lean/fc_kernel/FcKernel/Q3Cover19.lean) |
+| **Bare $\mathrm{Diamond}, K_4, C_6, \mathrm{Two\_C4\_bridge}$** | 5–10 | **`7`, `9`, `8`, `11` ($< 13$)** | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** *(v1.2.0)* | [`P6_CubicsAndSmall.lean`](lean/fc_kernel/FcKernel/P6_CubicsAndSmall.lean), [`R34_CyclesPaths.lean`](lean/fc_kernel/FcKernel/R34_CyclesPaths.lean) |
 | **$\mathrm{COVER}(Q_3) \land \mathrm{COVER}(Q_3)$** | 24 | **$\ge 38$** (UB `39`) | $B$ | ✅ **Lean 4** | [`DisjointNonRO.lean`](lean/fc_kernel/FcKernel/DisjointNonRO.lean) |
-| **$\mathrm{COVER}(Q_4)$ & $S_4$** (unconditional Lean) | 32 | **$B \ge 47$, $C(S_4) \ge 48$** | $B, C$ | ✅ **Lean 4** | [`DisjointNonRO.lean`](lean/fc_kernel/FcKernel/DisjointNonRO.lean), [`PriorTrackLemmas.lean`](lean/fc_kernel/FcKernel/PriorTrackLemmas.lean) |
-| **4-var 3-SAT $C(S_4)$** (tightest window) | 32 | **$50 \le C(S_4) \le 56$** ($B \ge 48, B_{\mathrm{mon}} \ge 49$) | $B, C, B_{\mathrm{mon}}$ | 🟡 **Python** (certs) + **Lean 4** (lemmas) | [`s4-lower-bound/`](prior_tracks/r34-circuit-bounds/s4-lower-bound/) |
-| **$(Q_3+\text{space diag})^+$, $(Q_3+\text{face diag})^+$** | 21 | **$= 29$, $= 29$** | $B, C, B_{\mathrm{mon}}$ | 🟡 **Python** | [`verifiers/climber/`](verifiers/climber/) |
-| **Bare $F_{3,\mathrm{bare}}$, $\mathrm{Book}\ B_3$, $K_{2,3}$, $C_6$** | 6–7 | **$F_3=10$ (FC/MON), $B_3=11$ (MON) / $\ge 10$ (FC)** | $B, B_{\mathrm{mon}}$ | 🟡 **Python LRAT** (`15.8M` RUP steps) | [`r5_q3/`](prior_tracks/r34-rounds-3-to-6/round5/r5_q3/) |
-| **All 8/8 Cubic Graphs $n \le 8$** (incl. $M_8 = 19$) | 6–12 | Exact $\mathrm{UB}_{\mathrm{match}}$ | $B_{\mathrm{mon}}$ | 🟡 **Python** (certs) + **Lean 4** (rule) | [`r5_q3/`](prior_tracks/r34-rounds-3-to-6/round5/r5_q3/) |
+| **$\mathrm{COVER}(Q_4)$ & $S_4$** (unconditional kernel) | 32 | **$B \ge 47$, $C(S_4) \ge 48$** | $B, C$ | ✅ **Lean 4** | [`DisjointNonRO.lean`](lean/fc_kernel/FcKernel/DisjointNonRO.lean), [`PriorTrackLemmas.lean`](lean/fc_kernel/FcKernel/PriorTrackLemmas.lean) |
+| **4-var 3-SAT $C(S_4)$** (tightest window) | 32 | **$50 \le C(S_4) \le 56$** ($B \ge 48, B_{\mathrm{mon}} \ge 49$) | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4 Proven-Sound Binary** (`check_s4_cert`, `18.4s` on both 253 MB certs) | [`P6_S4Checker.lean`](lean/fc_kernel/FcKernel/P6_S4Checker.lean), [`s4-lower-bound/`](prior_tracks/r34-circuit-bounds/s4-lower-bound/) |
 | **$\mathrm{COVER}(\mathrm{Grid}_{3\times 4})$, $\mathrm{COVER}(\text{5-Prism})$** | 15–17 | **$\ge 25$, $\ge 23$** | $B$ | ✅ **Lean 4** *(v1.1.0)* | [`PriorCerts.lean`](lean/fc_kernel/FcKernel/PriorCerts.lean) |
+| **Bare $F_{3,\mathrm{bare}}$, $\mathrm{Book}\ B_3$, $K_{2,3}$** | 6–7 | **$F_3=10$ (FC/MON), $B_3=11$ (MON) / $\ge 10$ (FC), $K_{2,3}=9$** | $B, B_{\mathrm{mon}}$ | 🟡 **Lean 4 Checker Soundness** + **External LRAT Replay** (`15.8M` RUP steps) | [`P6_LratChecker.lean`](lean/fc_kernel/FcKernel/P6_LratChecker.lean), [`r5_q3/`](prior_tracks/r34-rounds-3-to-6/round5/r5_q3/) |
 
 ### Open Problems
 
@@ -82,21 +80,21 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 
 ## Table of Contents
 
-- **[`LEAN_VERIFICATION_STATUS.md`](LEAN_VERIFICATION_STATUS.md)** — Full theorem-by-theorem Lean 4 vs. Python/C++ verification ledger.
+- **[`LEAN_VERIFICATION_STATUS.md`](LEAN_VERIFICATION_STATUS.md)** — Exact theorem-by-theorem Lean 4 kernel vs. compiled Lean checker vs. external replay ledger.
 - **[`lean/fc_ladder/`](lean/fc_ladder/)** — Pure Lean 4.36.0 project: all-$k$ Kupitz ladders, Star-Attachment, all Forests/Trees ([`AxiomCheck.lean`](lean/fc_ladder/AxiomCheck.lean)).
-- **[`lean/fc_kernel/`](lean/fc_kernel/)** — Pure Lean 4.36.0 project: reflective `FC` kernel, Theorems 1–10, Prior Lemmas, `COVER(Q_3)=19`, 16 polyhedra up to `Petersen^+=34`, Rounds 3–5 theorems ([`AxiomCheck.lean`](lean/fc_kernel/FcKernel/AxiomCheck.lean), [`Phase4AxiomCheck.lean`](lean/fc_kernel/FcKernel/Phase4AxiomCheck.lean), [`Phase5AxiomCheck.lean`](lean/fc_kernel/FcKernel/Phase5AxiomCheck.lean)).
+- **[`lean/fc_kernel/`](lean/fc_kernel/)** — Pure Lean 4.36.0 project: reflective `FC` kernel, Theorems 1–10, full Corollary 10A ($K_4 \cdot T$), all 18/18 exact polyhedra, all 8/8 connected cubics $n \le 8$, `COVER(Q_3)=19`, Rounds 3–5 theorems, proven-sound `S_4` & LRAT checkers, and native `check_s4_cert` binary.
 - **[`docs/`](docs/)** — Self-contained mathematical writeups and adversarial audit report ([`AUDIT_REPORT.md`](docs/AUDIT_REPORT.md)).
 - **[`verifiers/`](verifiers/)** — Zero-dependency Python 3 verifiers, C++ proof exporters, and 314.8B-circuit falsification suite ([`fp_hunter.cpp`](verifiers/audit/fp_hunter.cpp)).
 - **[`prior_tracks/`](prior_tracks/)** — Consolidated standalone suites:
   - [`r34-circuit-bounds/`](prior_tracks/r34-circuit-bounds/) — `50 <= C(S_4) <= 56`, matching UB & parity, universal rung extension, `verify_all.sh`.
   - [`ladder-doubling-s10-s20-certs/`](prior_tracks/ladder-doubling-s10-s20-certs/) — `S(10)..S(20)` provers/verifiers and 48 ROBDD witnesses (`k = 10..21`).
-  - [`r34-rounds-3-to-6/`](prior_tracks/r34-rounds-3-to-6/) — Rounds 3–5 LCF kernels, v3/v4/v5 JSONL certs, MON/FC LRAT emitters & verifiers, bare $\delta \ge 2$ ratio theorems, and Round-6 research specifications.
+  - [`r34-rounds-3-to-6/`](prior_tracks/r34-rounds-3-to-6/) — LCF kernels, v3/v4/v5 JSONL certs, MON/FC LRAT emitters & verifiers, bare $\delta \ge 2$ ratio theorems.
 
 ---
 
 ## Quick Verification
 
-### Lean 4.36.0 (Offline, Zero Mathlib)
+### Lean 4.36.0 Core & Proven-Sound `S_4` Checker (Offline, Zero Mathlib)
 ```bash
 lake --dir lean/fc_ladder build
 lake --dir lean/fc_ladder env lean lean/fc_ladder/AxiomCheck.lean
@@ -104,15 +102,22 @@ lake --dir lean/fc_ladder env lean lean/fc_ladder/AxiomCheck.lean
 lake --dir lean/fc_kernel build
 lake --dir lean/fc_kernel env lean lean/fc_kernel/FcKernel/AxiomCheck.lean
 lake --dir lean/fc_kernel env lean lean/fc_kernel/FcKernel/Phase5AxiomCheck.lean
+
+# Build & run the formally proven-sound native Lean 4 S_4 certificate checker (~18s on both 253 MB certs):
+lake --dir lean/fc_kernel build check_s4_cert
+lake --dir lean/fc_kernel exe check_s4_cert cert_s4_fc48.jsonl cert_s4_mon49.jsonl
 ```
 
-### Optional Large Pure-Kernel Lean Certs (`Petersen^+ = 34`, `W_6^+`, `K_{3,4}^+`, `Oct^+`, `PriorCerts`)
-Download `lean-p4-generated-certs.tar.gz` (33 MB) from **[Release `v1.1.0`](https://github.com/bcdennis/protected-graph-circuit-complexity/releases/tag/v1.1.0)**:
+### Optional Large Pure-Kernel Lean Certs (`v1.1.0` & `v1.2.0` Releases)
+Download `lean-p4-generated-certs.tar.gz` (33 MB, [`v1.1.0`](https://github.com/bcdennis/protected-graph-circuit-complexity/releases/tag/v1.1.0)) and `lean-p6-generated-certs.tar.gz` ([`v1.2.0`](https://github.com/bcdennis/protected-graph-circuit-complexity/releases/tag/v1.2.0)):
 ```bash
 gh release download v1.1.0 -p lean-p4-generated-certs.tar.gz -D /tmp
+gh release download v1.2.0 -p lean-p6-generated-certs.tar.gz -D /tmp
 tar -xzf /tmp/lean-p4-generated-certs.tar.gz -C lean/fc_kernel/
-lake --dir lean/fc_kernel build FcKernel.P4_AxiomCheck
+tar -xzf /tmp/lean-p6-generated-certs.tar.gz -C lean/fc_kernel/
+lake --dir lean/fc_kernel build FcKernel.P4_AxiomCheck FcKernel.P6_K4T_Cor10A FcKernel.P6_Q3SpaceDiag FcKernel.P6_Q3FaceDiag FcKernel.P6_CubicsAndSmall
 lake --dir lean/fc_kernel env lean lean/fc_kernel/FcKernel/Phase4AxiomCheck.lean
+lake --dir lean/fc_kernel env lean lean/fc_kernel/FcKernel/Phase6AxiomCheck.lean
 ```
 
 ### Standalone Python Verifiers

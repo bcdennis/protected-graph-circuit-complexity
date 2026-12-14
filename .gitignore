@@ -24,3 +24,9 @@ verifiers/climber/certs_batch3/
 
 # Optional generated Phase-4 Lean cert proof-term chunks (distributed via v1.1.0 Release tarball)
 lean/fc_kernel/FcKernel/Certs/P4_*.lean
+
+# Optional generated Phase-6 Lean cert proof-term chunks (distributed via v1.2.0 Release tarball)
+lean/fc_kernel/FcKernel/Certs/P6A_*.lean
+lean/fc_kernel/FcKernel/Certs/P6B_Q3fdiag*.lean
+lean/fc_kernel/FcKernel/Certs/P6C_*.lean
+!lean/fc_kernel/FcKernel/Certs/P6C_MonRules.lean
