@@ -18,3 +18,5 @@ import FcKernel.Theorem7
 import FcKernel.Theorem8
 import FcKernel.Theorem9
 import FcKernel.Theorem10
+import FcKernel.Rounds34Theorems
+import FcKernel.Round5Theorems

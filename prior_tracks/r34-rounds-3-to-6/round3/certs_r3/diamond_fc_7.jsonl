@@ -1,0 +1,2 @@
+{"name":"Diamond (K4-e) bare FC >= 7","mode":"free_complement","target":7,"root_id":0,"root_clauses":[[0,1],[2,3],[1,2,4],[0,3,4]]}
+{"id":0,"lb":7,"rule":"BASE_E2_COLLAPSE","clauses":[[0,1],[2,3],[1,2,4],[0,3,4]]}

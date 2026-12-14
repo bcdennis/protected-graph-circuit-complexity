@@ -1,0 +1,401 @@
+========================================================================
+R34 ROUND 5 — MASTER INDEPENDENT FORMAL VERIFICATION SUITE
+Root: /home/bcdennis/.gemini/antigravity/brain/2cbec655-a7e3-42bb-9ad4-039f6e29b772/scratch
+Mode: SKIP_LRAT=1  REGEN_LRAT=0  THREADS=8
+========================================================================
+
+[1/7] General Free-Complement U_2 & Monotone Infinite R34 Ladder Theorem
+      (B(F_k) = B_mon(F_k) = 7k - 5 for ALL k >= 1; 4 FC base certs + 71-node U_2 sym + 380k/105k falsifiers)
+=== [1/4] INDEPENDENT FC U_2 BASE-CASE v4 + GRAPH-ISO + BLOSSOM CHECK ===
+VERIFIED OK [free_complement]: Base F_2 (2x2) FC >= 9 -> LB >= 9
+  Declarations: 5, First-gate cases checked: 0
+  Rules: {'BASE_NON_RO': 2, 'SPLIT_2': 1, 'PIN_1': 2}
+  ISO + v4 + UB PASS: base_f2_9.jsonl == F(2) [FC] (nu=2, UB=9, sha256=ab33a3f9e9d309b8b497230ab9a116032b7f67d111d686d4456f05c113d02f87)
+VERIFIED OK [free_complement]: Base Q_2 FC >= 11 -> LB >= 11
+  Declarations: 9, First-gate cases checked: 0
+  Rules: {'BASE_NON_RO': 3, 'SPLIT_2': 2, 'BASE_ESS': 1, 'F1_XESS_PAIR': 1, 'PIN_1': 2}
+  ISO + v4 + UB PASS: base_q2_11.jsonl == Q(2) [FC] (nu=2, UB=11, sha256=1c2ca2e4d82722bcea04b00dce9edfd3558b5b20a0fcd082fbd819c4a8db53d4)
+VERIFIED OK [free_complement]: Base DDQ(2) FC >= 13 -> LB >= 13
+  Declarations: 36, First-gate cases checked: 180
+  Rules: {'BASE_NON_RO': 5, 'SPLIT_2': 4, 'PIN_1': 14, 'REDUCE_UNIT': 5, 'BASE_ESS': 1, 'F1_XESS_PAIR': 3, 'REDUCE_DUP': 3, 'FIRST_GATE': 1}
+  ISO + v4 + UB PASS: base_ddq2_13.jsonl == DDQ_good(2) [FC] (nu=2, UB=13, sha256=0d31736c8a6558fbfd4fea3a4e9fd61a8e68627a74c91a69d05578ed950ee588)
+VERIFIED OK [free_complement]: Base Q_2(1,0) FC >= 9 -> LB >= 9
+  Declarations: 5, First-gate cases checked: 0
+  Rules: {'BASE_NON_RO': 1, 'BASE_ESS': 1, 'F1_XESS_PAIR': 1, 'REDUCE_DUP': 2}
+  ISO + v4 PASS: base_q2_t10_9.jsonl == Q_2(1,0) [FC] (vars=8, clauses=4, LB=9, sha256=571bc48c8eac9e16be85238177763834b67ee5f6f3ee1d3574304b3ab8553833)
+
+=== [2/4] INDEPENDENT CHECK OF verify_u2_inf_ladder.py (ALL 6 STAGES) ===
+[1/6] VERIFIED OK [Concrete FC U_2 Base Cases k=1,2 + Exact Graph Iso]:
+      F_1>=2 (3v ESS), F_2>=9 (5d), Q_2>=11 (9d), DDQ(2)>=13 (36d), Q_2(1,0)>=9 (5d)!
+[2/6] VERIFIED OK [Symbolic FC U_2 Induction Cert]: 71 nodes, all 16 goals verified!
+      Rules used: {'BASE_H0': 3, 'PIN_1': 33, 'SPLIT_2': 10, 'BASE_H4': 3, 'REDUCE_DUP': 7, 'REDUCE_UNIT': 12, 'BASE_H1': 1, 'F1_XESS_PAIR': 2}
+[3/6] VERIFIED OK [Exhaustive U_2 Semantics]: 1,280 prefix x tail checks, 0/21 mutual kills, 60/60 (P,P) cases, & Lemmas U1-U4 preconditions PASSED!
+[4/6] VERIFIED OK [4-Tail-State Surjectivity on Z_rest]: Constructively verified on Q_k and F_k for all k=2..15!
+[5/6] VERIFIED OK [Matching Upper Bound B(F_k) <= B_mon(F_k) <= 7k - 5]: 2^n exact k=1..3 + gate count k=1..50!
+[6/6] VERIFIED OK [Complete General Free-Complement U_2 Induction Chain]:
+      Base k=2: H0(2) [B(Q_2)>=11], H4(2) [B(DDQ(2))>=13], H1(2) [B(Q_2(1,0))>=9] verified in FC U_2.
+      Step k->k+1 (general FC U_2):
+        H0(k)&H4(k)       ==(H0_next, 9 nodes)==> H0(k+1) [B(Q_{k+1}) >= 7(k+1) - 3]
+        H4(k)             ==(H1_next, 4 nodes)==> H1(k+1) [B(Q_{k+1}(1,0)) >= 7(k+1) - 5]
+        H0(k)&H4(k)&H1(k) ==(14 cofactors + Lemmas U1-U4)==> H4(k+1) [B(DDQ(k+1)) >= 7(k+1) - 1]
+      Corollary (all k>=1): F_1=2, F_2=9, and for all k>=2, H0(F_k) & H4(F_k)=Q_k
+                            ==(H0_next on F_k)==> B(F_{k+1}) >= 7(k+1) - 5 = UB_mon(F_{k+1})!
+ALL 6 STAGES PASSED: B(F_k) = B_mon(F_k) = 7k - 5 PROVED FOR ALL k >= 1 IN GENERAL U_2!
+
+=== [3/4] INDEPENDENT CHECK OF falsify_u2_inf_ladder.py (380,000 U_2 CIRCUITS) ===
+Running 380,000-Circuit Hostile General Free-Complement U_2 Falsification Suite...
+  Claim 1 (Unified |A_top,Z2| U_2 Surgery for pure-Z2 x): 50000 circuits, 8243 hits (5235 with g* on A_top side-input), 0 VIOLATIONS!
+  Claim 2 (General U_2 fo(p)>=2 on minimal g*): 50000 circuits, hits(a=0)=2994, hits(a=1)=6441, 0 VIOLATIONS!
+  Claim 3 (Triple-Kill g_E on A_1={xg=1,ewp=1,tg=1}): 200000 circuits, 1204 valid minimal hits (d_xg1<3 & d_ew1<3: 259, tight d_a1=6: 183), 0 VIOLATIONS!
+  Claim 4 (Triple-Kill g_R on A_2={r=1,ewp=1,u=0}): 80000 circuits, 3020 valid minimal hits (tight d_a2=6: 2721), 0 VIOLATIONS!
+ALL 380,000 GENERAL U_2 HOSTILE FALSIFICATION CHECKS PASSED WITH 0 VIOLATIONS!
+
+=== [4/4] SHA-256 MANIFEST OF r5_inf U_2 ARTIFACTS ===
+  241a39019603f7b83a01c187ecf6c2e60146270316e106a4afa860378c0bb5c3  U2_INF_LADDER_PROOF.md (30102 bytes)
+  ab33a3f9e9d309b8b497230ab9a116032b7f67d111d686d4456f05c113d02f87  base_f2_9.jsonl (753 bytes)
+  1c2ca2e4d82722bcea04b00dce9edfd3558b5b20a0fcd082fbd819c4a8db53d4  base_q2_11.jsonl (1343 bytes)
+  0d31736c8a6558fbfd4fea3a4e9fd61a8e68627a74c91a69d05578ed950ee588  base_ddq2_13.jsonl (25310 bytes)
+  571bc48c8eac9e16be85238177763834b67ee5f6f3ee1d3574304b3ab8553833  base_q2_t10_9.jsonl (790 bytes)
+  0a46062218053ac7b5938661b947e3ad03ed3aa330a0c9f96bc3b4bc6428dc0c  u2_inf_sym.jsonl (10314 bytes)
+  51f8a0203e983688422f1a4f24c96afc17917b0dc14cbd0640f4e57fde5a01fc  verify_u2_inf_ladder.py (34206 bytes)
+  5c8455b0b8de98cdff3aca0d2647b37d2b48fc90b304a4f94ec881f5389a0273  falsify_u2_inf_ladder.py (24921 bytes)
+
+ALL INDEPENDENT GENERAL U_2 INFINITE LADDER AUDIT CHECKS PASSED WITH EXIT CODE 0!
+[1/5] VERIFIED OK [Concrete Base Cases k=1,2 + Exact Graph Iso]: F_1>=2 (3v ESS), F_2>=9 (5 decls), Q_2>=11 (9 decls), DDQ(2)>=13 (36 decls)!
+[2/5] VERIFIED OK [Symbolic Induction Cert]: 48 nodes, all 9 goals verified!
+      Rules used: {'BASE_H0': 2, 'PIN_1': 23, 'SPLIT_2': 8, 'BASE_H4': 3, 'REDUCE_DUP': 3, 'REDUCE_UNIT': 8, 'F1_XESS_PAIR': 1}
+[3/5] VERIFIED OK [Prefix-Cone Semantics & Case Discharge]: 320 truth-table checks, 30/30 (P,P) cases & 12/12 (P,Z) cases CLOSED!
+[4/5] VERIFIED OK [Matching Upper Bound B_mon(F_k) <= 7k - 5]: 2^n exact for k=1..3 (8/256/8192 inputs) + constructive gate count k=1..50!
+[5/5] VERIFIED OK [Complete Induction Chain]:
+      Base k=2: H0(2) [B_mon(Q_2)>=11] & H4(2) [B_mon(DDQ(2))>=13] verified.
+      Step k->k+1: H0(k)&H4(k) ==(H0_next, 9 nodes)==> H0(k+1) [B_mon(Q_{k+1})>=7(k+1)-3];
+                   H0(k)&H4(k) ==(8 cofactors + Prefix-Cone Surgery)==> H4(k+1) [B_mon(DDQ(k+1))>=7(k+1)-1].
+      Corollary (all k>=1): F_1=2, F_2=9, and for all k>=2, H0(k) [B_mon(Q_k)>=7k-3 = B_mon(F_k)+2]
+                            ==(H0_next on F_k)==> B_mon(F_{k+1}) >= 7(k+1)-5 = UB_mon(F_{k+1})!
+ALL 5 STAGES PASSED: B_mon(F_k) = 7k - 5 PROVED FOR ALL k >= 1!
+Running Hostile Adversarial Falsification Suite (105,000 monotone circuits)...
+  Claim A (Prefix-OR Impossibility): 20000 random circuits checked (0 violations; non-vacuous x-ess checks=20000)!
+  Claim B (Push-Up Surgery): 25000 circuits tested, 1269 valid precondition hits (394 with w in G_P), 0 violations!
+  Claim C (fo(p)>=2 SPLIT_POL on g*=p|h): 5260 minimal hits, 0 violations (tight (3,<4)=860, tight (2,4)=3413)!
+  Claim D (fo(x)>=2 >=2 both sides):      7519 minimal hits, 0 violations!
+ALL HOSTILE FALSIFICATION CHECKS PASSED WITH 0 VIOLATIONS!
+
+[2/7] Standalone Pure-v4 Finite Ladder Chain up to F_7 = 44 (7 pure-v4 certs)
+      (Unmodified Round-4 verify_cert_v4.py + exact graph-to-CNF iso + Blossom UB_match)
+=== AUDITING 7 CERTIFICATES IN /home/bcdennis/.gemini/antigravity/brain/2cbec655-a7e3-42bb-9ad4-039f6e29b772/scratch/r5_f7/certs ===
+
+--- ddq_same_5_fc_34.jsonl ---
+  Name:   Ladder DDQ_same(5) FC >= 34
+  Mode:   free_complement, Target: 34, Lines: 2922, Vars: 25, Clauses: 12
+  SHA256: 655332cde781bf0347ea24977351f56daefc79eab39650cd06eab02d4d013d75
+VERIFIED OK [free_complement]: Ladder DDQ_same(5) FC >= 34 -> LB >= 34
+  Declarations: 2921, First-gate cases checked: 20016
+  Rules: {'BASE_E2_COLLAPSE': 1, 'PIN_1': 1151, 'REDUCE_UNIT': 688, 'BASE_NON_RO': 13, 'SPLIT_2': 591, 'BASE_ESS': 2, 'F1_XESS_PAIR': 36, 'REDUCE_DUP': 324, 'FIRST_GATE': 44, 'F1_SEMANTIC_CASCADE': 57, 'REDUCE_RO_COMP': 14}
+  ISO MATCH: DDQ_good(5) (nu=5, UB_match=34) -> EXACT TIGHT (LB == UB_match)
+
+--- dq_opp_4_fc_28.jsonl ---
+  Name:   Ladder DQ_opp(4) FC >= 28
+  Mode:   free_complement, Target: 28, Lines: 421, Vars: 21, Clauses: 10
+  SHA256: a78f781b257a50ee90d61a03f04889bc7bfb394af486d218f9661edc38cbeccf
+VERIFIED OK [free_complement]: Ladder DQ_opp(4) FC >= 28 -> LB >= 28
+  Declarations: 420, First-gate cases checked: 3172
+  Rules: {'BASE_NON_RO': 8, 'SPLIT_2': 75, 'PIN_1': 164, 'REDUCE_UNIT': 107, 'BASE_ESS': 2, 'F1_XESS_PAIR': 4, 'REDUCE_DUP': 43, 'BASE_E2_COLLAPSE': 1, 'FIRST_GATE': 11, 'F1_SEMANTIC_CASCADE': 5}
+  ISO MATCH: DQ_opp(4) (nu=4, UB_match=28) -> EXACT TIGHT (LB == UB_match)
+
+--- dq_same_5_fc_35.jsonl ---
+  Name:   Ladder DQ_same(5) FC >= 35
+  Mode:   free_complement, Target: 35, Lines: 2923, Vars: 26, Clauses: 12
+  SHA256: 6d1be41e86ee98352b984b93dba1a4256c5f81a9103a4fb75b6d8a2e6954ad01
+VERIFIED OK [free_complement]: Ladder DQ_same(5) FC >= 35 -> LB >= 35
+  Declarations: 2922, First-gate cases checked: 20016
+  Rules: {'BASE_E2_COLLAPSE': 1, 'PIN_1': 1152, 'REDUCE_UNIT': 688, 'BASE_NON_RO': 13, 'SPLIT_2': 591, 'BASE_ESS': 2, 'F1_XESS_PAIR': 36, 'REDUCE_DUP': 324, 'FIRST_GATE': 44, 'F1_SEMANTIC_CASCADE': 57, 'REDUCE_RO_COMP': 14}
+  ISO MATCH: DQ_same(5) (nu=5, UB_match=35) -> EXACT TIGHT (LB == UB_match)
+
+--- f6_fc_37.jsonl ---
+  Name:   Ladder F_6 (2x6) FC >= 37 (Pure v4!)
+  Mode:   free_complement, Target: 37, Lines: 487, Vars: 28, Clauses: 12
+  SHA256: 7ad54d47ffb0fc18bb2806af8bdf4230e7f707192b8f4fc5cf18e29254c81fae
+VERIFIED OK [free_complement]: Ladder F_6 (2x6) FC >= 37 (Pure v4!) -> LB >= 37
+  Declarations: 486, First-gate cases checked: 3172
+  Rules: {'BASE_ESS': 2, 'PIN_1': 199, 'REDUCE_UNIT': 114, 'BASE_NON_RO': 8, 'SPLIT_2': 91, 'REDUCE_DUP': 51, 'F1_XESS_PAIR': 4, 'FIRST_GATE': 11, 'F1_SEMANTIC_CASCADE': 5, 'BASE_E2_COLLAPSE': 1}
+  ISO MATCH: F_6 (nu=6, UB_match=37) -> EXACT TIGHT (LB == UB_match)
+
+--- f7_fc_44.jsonl ---
+  Name:   Ladder F_7 (2x7) FC >= 44
+  Mode:   free_complement, Target: 44, Lines: 3005, Vars: 33, Clauses: 14
+  SHA256: ecaa5c0279611697e452ba163ab5fd29933d0fda1a295a750079e43611191dcd
+VERIFIED OK [free_complement]: Ladder F_7 (2x7) FC >= 44 -> LB >= 44
+  Declarations: 3004, First-gate cases checked: 20016
+  Rules: {'BASE_ESS': 2, 'PIN_1': 1195, 'REDUCE_UNIT': 697, 'BASE_NON_RO': 13, 'SPLIT_2': 611, 'REDUCE_DUP': 334, 'F1_XESS_PAIR': 36, 'FIRST_GATE': 44, 'F1_SEMANTIC_CASCADE': 57, 'BASE_E2_COLLAPSE': 1, 'REDUCE_RO_COMP': 14}
+  ISO MATCH: F_7 (nu=7, UB_match=44) -> EXACT TIGHT (LB == UB_match)
+
+--- p6_fc_40.jsonl ---
+  Name:   Ladder P_6 FC >= 40
+  Mode:   free_complement, Target: 40, Lines: 2963, Vars: 30, Clauses: 13
+  SHA256: 66aa858b1bf16dec35767b7e34b30be599c02b2cb75cb3db9df984a5326cbba4
+VERIFIED OK [free_complement]: Ladder P_6 FC >= 40 -> LB >= 40
+  Declarations: 2962, First-gate cases checked: 20016
+  Rules: {'BASE_NON_RO': 13, 'REDUCE_DUP': 329, 'REDUCE_UNIT': 692, 'PIN_1': 1174, 'SPLIT_2': 600, 'BASE_ESS': 2, 'F1_XESS_PAIR': 36, 'FIRST_GATE': 44, 'F1_SEMANTIC_CASCADE': 57, 'BASE_E2_COLLAPSE': 1, 'REDUCE_RO_COMP': 14}
+  ISO MATCH: P_6 (nu=6, UB_match=40) -> EXACT TIGHT (LB == UB_match)
+
+--- q6_fc_39.jsonl ---
+  Name:   Ladder Q_6 FC >= 39
+  Mode:   free_complement, Target: 39, Lines: 2931, Vars: 29, Clauses: 13
+  SHA256: a0cfe1ce08f12d50294fd61dd6efa457d9aa41450053497792d4b02562c9eb19
+VERIFIED OK [free_complement]: Ladder Q_6 FC >= 39 -> LB >= 39
+  Declarations: 2930, First-gate cases checked: 20016
+  Rules: {'BASE_NON_RO': 13, 'PIN_1': 1156, 'REDUCE_UNIT': 689, 'BASE_ESS': 2, 'SPLIT_2': 593, 'F1_XESS_PAIR': 36, 'REDUCE_DUP': 325, 'FIRST_GATE': 44, 'F1_SEMANTIC_CASCADE': 57, 'BASE_E2_COLLAPSE': 1, 'REDUCE_RO_COMP': 14}
+  ISO MATCH: Q_6 (nu=6, UB_match=39) -> EXACT TIGHT (LB == UB_match)
+
+[3/7] MON_OR_UNIT_PIVOT + COVER(Q_3) = 19 + 8/8 Connected Cubic n<=8 + Two_C4_bridge = 11
+      (Exhaustive cubic enumeration + verify_cert_v5_mon_pivot.py + v4 check on Two_C4_bridge + 2^ne UBs)
+=== [1/4] EXHAUSTIVE ENUMERATION OF ALL CONNECTED CUBIC GRAPHS n=4,6,8 ===
+  Connected simple cubic graphs: n=4 -> 1 (expect 1), n=6 -> 2 (expect 2), n=8 -> 5 (expect 5)
+  VERIFIED UB cubic_4v_#0: nu=2, UB_match=9, exact MON circuit on 64/64 inputs
+  VERIFIED UB cubic_6v_#0: nu=3, UB_match=14, exact MON circuit on 512/512 inputs
+  VERIFIED UB cubic_6v_#1: nu=3, UB_match=14, exact MON circuit on 512/512 inputs
+  VERIFIED UB cubic_8v_#0: nu=4, UB_match=19, exact MON circuit on 4096/4096 inputs
+  VERIFIED UB cubic_8v_#1: nu=4, UB_match=19, exact MON circuit on 4096/4096 inputs
+  VERIFIED UB cubic_8v_#2: nu=4, UB_match=19, exact MON circuit on 4096/4096 inputs
+  VERIFIED UB cubic_8v_#3: nu=4, UB_match=19, exact MON circuit on 4096/4096 inputs
+  VERIFIED UB cubic_8v_#4: nu=4, UB_match=19, exact MON circuit on 4096/4096 inputs
+
+=== [2/4] INDEPENDENT CHECK OF Two_C4_bridge 11-GATE MON UB (< UB_match=13) ===
+  VERIFIED UB Two_C4_bridge: nu=4, UB_match=13, 11-gate MON circuit EXACT on 512/512 inputs!
+
+=== [3/4] INDEPENDENT CHECK OF ALL CERTIFICATES FOR CUBIC n<=8 & Two_C4_bridge ===
+  Found 8 certificates in /home/bcdennis/.gemini/antigravity/brain/2cbec655-a7e3-42bb-9ad4-039f6e29b772/scratch/r5_audit/certs_q3_r5
+
+--- cover_q3_mon_19.jsonl ---
+  Name:   COVER(Q_3) MON >= 19 (EXACT!)
+  Mode:   monotone, Target: 19, Lines: 134, Vars: 12, Clauses: 8
+  SHA256: 6f16749640d52ccda7a979e180e021c8f7094e725de0288328dcc3459eb4eae8
+VERIFIED OK [monotone]: COVER(Q_3) MON >= 19 (EXACT!) -> LB >= 19
+  Declarations: 133, First-gate cases checked: 2256
+  Rules: {'BASE_NON_RO': 17, 'SPLIT_2': 14, 'PIN_1': 49, 'REDUCE_UNIT': 9, 'F1_XESS_PAIR': 14, 'FIRST_GATE': 25, 'BASE_E2_COLLAPSE': 4, 'BASE_ESS': 1}
+  FG kinds: {'SPLIT_POL_X': 62, 'CTRL_X': 1851, 'SPLIT_POL_Y': 1, 'NCTRL_Y': 12, 'CTRL_Y': 155, 'NCTRL_X': 109, 'MON_OR_UNIT_PIVOT': 24, 'MON_DICHOT_5': 42}
+  ISO MATCH: cubic_8v_#3 (nv=8, nu=4, UB_match=19) -> EXACT TIGHT!
+
+--- cubic8_t1_mon_19.jsonl ---
+  Name:   Cubic8 (1 triangle) MON >= 19 (EXACT)
+  Mode:   monotone, Target: 19, Lines: 459, Vars: 12, Clauses: 8
+  SHA256: a35f319fb29cf5f657eebbadadc4fa4dcbc887eb42d98da489981d4d53fac6aa
+VERIFIED OK [monotone]: Cubic8 (1 triangle) MON >= 19 (EXACT) -> LB >= 19
+  Declarations: 458, First-gate cases checked: 5874
+  Rules: {'BASE_E2_COLLAPSE': 18, 'PIN_1': 201, 'SPLIT_2': 43, 'REDUCE_UNIT': 72, 'BASE_NON_RO': 18, 'FIRST_GATE': 69, 'BASE_ESS': 3, 'F1_XESS_PAIR': 13, 'REDUCE_DUP': 20, 'REDUCE_RO_COMP': 1}
+  FG kinds: {'CTRL_X': 4624, 'SPLIT_POL_Y': 1, 'NCTRL_Y': 12, 'SPLIT_POL_X': 199, 'CTRL_Y': 514, 'NCTRL_X': 458, 'MON_OR_UNIT_PIVOT': 24, 'MON_DICHOT_5': 42}
+  ISO MATCH: cubic_8v_#2 (nv=8, nu=4, UB_match=19) -> EXACT TIGHT!
+
+--- cubic8_t2_mon_19.jsonl ---
+  Name:   Cubic8 (2 triangles) MON >= 19 (EXACT)
+  Mode:   monotone, Target: 19, Lines: 527, Vars: 12, Clauses: 8
+  SHA256: bbade1de6e99c2ac35a3fd2485d4ea53bda8fb633972f14005b84326c4ab1847
+VERIFIED OK [monotone]: Cubic8 (2 triangles) MON >= 19 (EXACT) -> LB >= 19
+  Declarations: 526, First-gate cases checked: 5554
+  Rules: {'BASE_E2_COLLAPSE': 13, 'PIN_1': 208, 'SPLIT_2': 44, 'REDUCE_UNIT': 97, 'BASE_ESS': 3, 'FIRST_GATE': 75, 'BASE_NON_RO': 25, 'F1_XESS_PAIR': 19, 'REDUCE_DUP': 40, 'REDUCE_RO_COMP': 2}
+  FG kinds: {'CTRL_X': 4235, 'NCTRL_X': 374, 'CTRL_Y': 507, 'SPLIT_POL_Y': 1, 'NCTRL_Y': 37, 'SPLIT_POL_X': 334, 'MON_OR_UNIT_PIVOT': 24, 'MON_DICHOT_5': 42}
+  ISO MATCH: cubic_8v_#1 (nv=8, nu=4, UB_match=19) -> EXACT TIGHT!
+
+--- cubic8_two_diam_mon_19.jsonl ---
+  Name:   Cubic8 (4 triangles) MON >= 19 (EXACT)
+  Mode:   monotone, Target: 19, Lines: 243, Vars: 12, Clauses: 8
+  SHA256: 514bb5d44a76a21382b35c11e6d43340a67169fbf728f15872a2dd70487d9dc1
+VERIFIED OK [monotone]: Cubic8 (4 triangles) MON >= 19 (EXACT) -> LB >= 19
+  Declarations: 242, First-gate cases checked: 3818
+  Rules: {'BASE_E2_COLLAPSE': 2, 'PIN_1': 68, 'REDUCE_UNIT': 53, 'SPLIT_2': 16, 'BASE_ESS': 3, 'FIRST_GATE': 47, 'BASE_NON_RO': 12, 'F1_XESS_PAIR': 8, 'REDUCE_DUP': 29, 'REDUCE_RO_COMP': 4}
+  FG kinds: {'CTRL_X': 3309, 'NCTRL_X': 198, 'CTRL_Y': 105, 'SPLIT_POL_X': 140, 'MON_OR_UNIT_PIVOT': 24, 'MON_DICHOT_5': 42}
+  ISO MATCH: cubic_8v_#0 (nv=8, nu=4, UB_match=19) -> EXACT TIGHT!
+
+--- k33_bare_mon_14.jsonl ---
+  Name:   Bare K_{3,3} MON >= 14 (EXACT)
+  Mode:   monotone, Target: 14, Lines: 32, Vars: 9, Clauses: 6
+  SHA256: 8b242f5bff7304df7c45f1899dec15bf8c84a6a6efc6cd7c49d8ab9ac0929ded
+VERIFIED OK [monotone]: Bare K_{3,3} MON >= 14 (EXACT) -> LB >= 14
+  Declarations: 31, First-gate cases checked: 240
+  Rules: {'BASE_E2_COLLAPSE': 7, 'PIN_1': 11, 'BASE_NON_RO': 4, 'SPLIT_2': 3, 'REDUCE_UNIT': 2, 'FIRST_GATE': 4}
+  FG kinds: {'CTRL_X': 138, 'NCTRL_X': 18, 'CTRL_Y': 48, 'MON_OR_UNIT_PIVOT': 18, 'MON_DICHOT_5': 18}
+  ISO MATCH: cubic_6v_#1 (nv=6, nu=3, UB_match=14) -> EXACT TIGHT!
+
+--- prism3_bare_mon_14.jsonl ---
+  Name:   Bare Prism_3 (K_3 x K_2) MON >= 14 (EXACT)
+  Mode:   monotone, Target: 14, Lines: 50, Vars: 9, Clauses: 6
+  SHA256: f0630dd3c239ad0687af065cecafa0d1ffc651739881961f006c4acf73d7a00a
+VERIFIED OK [monotone]: Bare Prism_3 (K_3 x K_2) MON >= 14 (EXACT) -> LB >= 14
+  Declarations: 49, First-gate cases checked: 220
+  Rules: {'BASE_E2_COLLAPSE': 8, 'PIN_1': 15, 'BASE_NON_RO': 3, 'BASE_ESS': 3, 'F1_XESS_PAIR': 2, 'REDUCE_DUP': 6, 'SPLIT_2': 2, 'REDUCE_UNIT': 5, 'FIRST_GATE': 5}
+  FG kinds: {'CTRL_X': 178, 'NCTRL_X': 6, 'MON_OR_UNIT_PIVOT': 18, 'MON_DICHOT_5': 18}
+  ISO MATCH: cubic_6v_#0 (nv=6, nu=3, UB_match=14) -> EXACT TIGHT!
+
+--- two_c4_bridge_fc_11.jsonl ---
+  Name:   Two C_4 + Bridge FC >= 11 (EXACT < UB=13)
+  Mode:   free_complement, Target: 11, Lines: 8, Vars: 9, Clauses: 8
+  SHA256: ea206c95382b01541ea601aa89891505a69bd188ad3c0be536a2098a6f1d0ef6
+VERIFIED OK [free_complement]: Two C_4 + Bridge FC >= 11 (EXACT < UB=13) -> LB >= 11
+  Declarations: 7, First-gate cases checked: 0
+  Rules: {'BASE_NON_RO': 3, 'SPLIT_2': 1, 'PIN_1': 1, 'REDUCE_UNIT': 1, 'F1_XESS_PAIR': 1}
+VERIFIED OK [free_complement]: Two C_4 + Bridge FC >= 11 (EXACT < UB=13) -> LB >= 11
+  Declarations: 7, First-gate cases checked: 0
+  Rules: {'BASE_NON_RO': 3, 'SPLIT_2': 1, 'PIN_1': 1, 'REDUCE_UNIT': 1, 'F1_XESS_PAIR': 1}
+  EXTRA CHECK: Passed unmodified Round-4 verify_cert_v4.py!
+  ISO MATCH: Two_C4_bridge (nu=4, UB_match=13, exact LB=UB=11) -> EXACT SEPARATION!
+
+--- wagner_m8_mon_19.jsonl ---
+  Name:   Wagner M_8 (Mobius ladder) MON >= 19 (EXACT)
+  Mode:   monotone, Target: 19, Lines: 390, Vars: 12, Clauses: 8
+  SHA256: 0e1d611d9eefe0f6961d0b2021dc7e308ce18c3ca9f41226ce38def541e22bd0
+VERIFIED OK [monotone]: Wagner M_8 (Mobius ladder) MON >= 19 (EXACT) -> LB >= 19
+  Declarations: 389, First-gate cases checked: 7568
+  Rules: {'BASE_NON_RO': 19, 'SPLIT_2': 41, 'PIN_1': 160, 'REDUCE_UNIT': 48, 'F1_XESS_PAIR': 18, 'FIRST_GATE': 88, 'BASE_E2_COLLAPSE': 11, 'BASE_ESS': 1, 'REDUCE_DUP': 3}
+  FG kinds: {'SPLIT_POL_X': 377, 'CTRL_X': 5879, 'SPLIT_POL_Y': 1, 'NCTRL_Y': 44, 'CTRL_Y': 751, 'NCTRL_X': 450, 'MON_OR_UNIT_PIVOT': 24, 'MON_DICHOT_5': 42}
+  ISO MATCH: cubic_8v_#4 (nv=8, nu=4, UB_match=19) -> EXACT TIGHT!
+
+=== [4/4] COMPLETENESS CHECK FOR ALL CONNECTED CUBIC GRAPHS n <= 8 ===
+  Covered 6-vertex cubic graphs: 2/2 -> ['cubic_6v_#0', 'cubic_6v_#1']
+  Covered 8-vertex cubic graphs: 5/5 -> ['cubic_8v_#0', 'cubic_8v_#1', 'cubic_8v_#2', 'cubic_8v_#3', 'cubic_8v_#4']
+  Covered Two_C4_bridge:         True
+
+ALL INDEPENDENT CUBIC-GRAPH & Two_C4_bridge AUDIT CHECKS PASSED 100%!
+VERIFIED OK [UB COVER(Q_3)]: 19 monotone gates exact on all 4096/4096 inputs!
+VERIFIED OK [UB Wagner_M8]: 19 monotone gates exact on all 4096/4096 inputs!
+VERIFIED OK [UB K_{3,3}_bare]: 14 monotone gates exact on all 512/512 inputs!
+VERIFIED OK [UB Prism_3_bare]: 14 monotone gates exact on all 512/512 inputs!
+VERIFIED OK [UB Two_C4_bridge]: 11 monotone gates exact on all 512/512 inputs!
+
+[4/7] Sharp Bare delta>=2 Ratio Theorems (76/76 connected delta>=2 |V|<=6 + all 2^|E| UB circuits)
+=== THEOREM 1: Corona K_n o K_1 (delta=1 -> ratio 1/(n+1) -> 0) ===
+  OK Corona K_3 o K_1        : |V|= 6 |E|= 6 nu=3 UB_match= 8 B_mon<= 2 ratio=2/8 = 0.2500 (all 64/64 TT verified!)
+  OK Corona K_4 o K_1        : |V|= 8 |E|=10 nu=4 UB_match=15 B_mon<= 3 ratio=3/15 = 0.2000 (all 1024/1024 TT verified!)
+
+=== THEOREMS 2 & 3: Exhaustive ALL connected delta>=2 simple graphs on |V|<=6 ===
+  |V|=3: 1 non-isomorphic connected delta>=2 graphs checked (100% edges essential!)
+  |V|=4: 3 non-isomorphic connected delta>=2 graphs checked (100% edges essential!)
+  |V|=5: 11 non-isomorphic connected delta>=2 graphs checked (100% edges essential!)
+  |V|=6: 61 non-isomorphic connected delta>=2 graphs checked (100% edges essential!)
+  VERIFIED OK: 76/76 graphs checked; UNIQUE read-once graph = C_4 (|V|=4, |E|=4)!
+
+=== THEOREM 4: Verified sub-UB_match delta>=2 circuits (all 2^|E| inputs) ===
+  OK C_4 (2-connected)       : |V|= 4 |E|= 4 nu=2 UB_match= 5 B_mon<= 3 ratio=3/5 = 0.6000 (all 16/16 TT verified!)
+  OK 2*C_4 (disconn., ->2/3) : |V|= 8 |E|= 8 nu=4 UB_match=11 B_mon<= 7 ratio=7/11 = 0.6364 (all 256/256 TT verified!)
+  OK Two_C4_bridge (conn.)   : |V|= 8 |E|= 9 nu=4 UB_match=13 B_mon<=11 ratio=11/13 = 0.8462 (all 512/512 TT verified!)
+  OK C4_bridge_K3 (conn.)    : |V|= 7 |E|= 8 nu=3 UB_match=12 B_mon<=11 ratio=11/12 = 0.9167 (all 256/256 TT verified!)
+  OK C4_bridge_star(m=2)     : |V|= 9 |E|=10 nu=4 UB_match=15 B_mon<=13 ratio=13/15 = 0.8667 (all 1024/1024 TT verified!)
+  OK C4_bridge_crown(m=2)    : |V|=12 |E|=14 nu=6 UB_match=21 B_mon<=18 ratio=18/21 = 0.8571 (all 16384/16384 TT verified!)
+
+ALL BARE DELTA>=2 RATIO THEOREMS VERIFIED OK!
+
+[5/7] Infinite Protected Graph Families & Gallai-Edmonds LCF Kernel
+      (9/9 stages: 51,678 sym + 817,565 concrete sealed Thms, 383/383 unicyclic, Windmills/Flowers, cacti, B_5=26)
+=== [1/4] INDEPENDENT BLOSSOM UB_MATCH FORMULA SANITY CHECKS ===
+  BLOSSOM UB_MATCH FORMULAS PASS: Books B_2..7, K_{2,2..7}, Fans F_{1,2..7}, Windmills Wd(3/4/5, 1..4)!
+
+=== [2/4] SHA-256 MANIFEST OF r5_families ARTIFACTS ===
+  e832730ae9b3ecc137a9565734b91651566dc12f9ed5462a1b3dea0ccc3f70f9  verify_families_r5.py (151668 bytes)
+  bd59a96cf90c1a0184208bf659a89bdd83e976e4cb2370894643db54efe44ead  check_k23_bare.cpp (6218 bytes)
+  e3d027ec6bc2f41980c03a7a4aba2cbb6c34c5d7727898656ea42de4d44574ee  README_R5_FAMILIES.md (36505 bytes)
+
+=== [3/4] INDEPENDENT EXECUTION OF verify_families_r5.py (ALL 9 STAGES) ===
+================================================================================
+ROUND 5 INFINITE PROTECTED FAMILIES — SEALED LCF KERNEL VERIFICATION SUITE
+================================================================================
+
+[1/9] Running Hostile Kernel Tamper Self-Tests...
+  OK! 8/8 tamper/forgery attempts cleanly rejected by sealed kernels!
+
+[2/9] Mechanically Checking Parametric Schematic FIRST_GATE Tables (All 5 Infinite Theorems)...
+  OK! Verified 212/212 schematic (class, pol, dx, dy) cases across C_{2q+1,bare}, H_0, Fl_bare, Fl_odd, K_{2,m,bare}!
+
+[3/9] Verifying Symbolic Universal Theorems (SymbolicKernel)...
+  OK! Minted 51678 sealed symbolic Thm tokens:
+      - Unconditional Direct-Pendant +2 Lemma (ALL non-const prot G)
+      - Restoring (+3m), Unprotected-Center (+3m+1), & Protected (+3m+2) Star-Tail Lemmas (m=1..10)
+      - Universal Disjoint Protected Star G & K_{1,m}^+ext >= B(G) + 3m (m=1..10)
+      - Universal Even-Cycle Petal B(G + C_{2q}(h)) >= B(G) + (5q-1) (q=2..10, ZERO FG!)
+
+[4/9] Verifying Partially-Unprotected Hairy-Trees T_0 & Forests (ConcreteKernel)...
+  OK! Verified 8 Hairy-Tree T_0 instances (up to n=12, exact 3n-3-nu-|S|).
+
+[5/9] Verifying Protected Cycles C_k^+ext for k = 3..20 (ConcreteKernel)...
+  OK! Verified ALL cycles C_3..C_20 (even 5q-1 ZERO-FG, odd 5q+2 via C_{2q+1,bare}=3q+1).
+
+[6/9] Exhaustively Generating & Proving ALL Connected Unicyclic Graphs n = 3..9...
+      n=3:   1/  1 non-isomorphic connected unicyclic graphs PROVED EXACT (100%)!
+      n=4:   2/  2 non-isomorphic connected unicyclic graphs PROVED EXACT (100%)!
+      n=5:   5/  5 non-isomorphic connected unicyclic graphs PROVED EXACT (100%)!
+      n=6:  13/ 13 non-isomorphic connected unicyclic graphs PROVED EXACT (100%)!
+      n=7:  33/ 33 non-isomorphic connected unicyclic graphs PROVED EXACT (100%)!
+      n=8:  89/ 89 non-isomorphic connected unicyclic graphs PROVED EXACT (100%)!
+      n=9: 240/240 non-isomorphic connected unicyclic graphs PROVED EXACT (100%)!
+  OK! ALL 383/383 unicyclic graphs (n=3..9) + 3 large hairy cycles (up to n=19) VERIFIED!
+
+[7/9] Verifying Generalized Windmills, Mixed Flowers, & Even-Cycle Cacti...
+  OK! Verified ALL 36 Windmill/Mixed Flowers (up to Wd(3,5)=35, Wd(7,3)=51, Wd(8,3)=59)
+      + 3 multi-vertex Even-Cycle Cacti (C_3+C_4=16, K_{1,3}+C_4+C_6=31, K_{1,4}+2*C_4+C_6=43) via Theorem 6 ZERO-FG!
+
+[8/9] Verifying K_{2,m,bare}, Exact K_{2,2..5} & Book B_{2..5}, Infinite 4m+4 / 4m+6, & Fans F_{1,2..5}...
+      - Bare K_{2,m,bare} >= 3m - 1 verified for ALL m = 3..10.
+      - Exact B(K_{2,m}^+ext) = 5m - 1 verified for m = 2, 3, 4, 5 (9, 14, 19, 24)!
+      - Exact B(Book B_m^+ext) = 5m + 1 verified for m = 2, 3, 4, 5 (11, 16, 21, NEW 26)!
+      - Exact B(Fan F_{1,m}^+ext) verified for m = 2, 3, 4, 5 (7, 11, 16, 20)!
+      - Infinite F1_SEMANTIC_CASCADE bounds K_{2,m}^+ext >= 4m+4 & Book B_m^+ext >= 4m+6 verified for m = 6, 7!
+
+[9/9] Exhaustive 2^N Truth-Table Audit of Explicit UB_match Monotone Circuits...
+  OK! Verified 11/11 explicit UB_match monotone circuits on full 2^N truth tables (0 mismatches)!
+
+================================================================================
+ALL ROUND 5 VERIFICATIONS PASSED IN 133.10s!
+  SymbolicKernel minted: 51678 sealed Thm tokens
+  ConcreteKernel minted: 817565 sealed Thm tokens
+  ConcreteKernel FG cases checked: 7247604
+  ConcreteKernel rules used: {'BASE_ESS': 34682, 'BASE_NON_RO': 49028, 'PIN_1': 457043, 'F1_SEMANTIC_CASCADE': 28664, 'REDUCE_UNIT': 100201, 'SPLIT_2': 34605, 'REDUCE_DUP': 75759, 'FIRST_GATE': 31208, 'BASE_E2_COLLAPSE': 443, 'F1_XESS_PAIR': 5932}
+================================================================================
+
+=== [4/4] INDEPENDENT EXECUTION OF check_k23_bare.cpp ===
+target = feaacc88f0a0c000
+Monotone size 6: NONE (11.9554 ms)
+Monotone size 7: NONE (377.382 ms)
+Monotone size 8: NONE (19340.9 ms)
+Explicit 9-gate monotone UB_match circuit verified on 64/64 inputs! => B_mon(K_{2,3,bare}) == 9 EXACT.
+
+ALL INDEPENDENT ROUND-5 PROTECTED FAMILIES AUDIT CHECKS PASSED WITH EXIT CODE 0!
+
+[6/7] Tier-A Trimmed-LRAT Exact Monotone Suite (C_6=8, K_4=9, K_{2,3}=9, F3_bare=10, Book B_3=11)
+      (Unmodified v4 check on r5_q3/base_lb/*.jsonl + planted SAT calibration + 38 trimmed LRAT proofs)
+VERIFIED OK [free_complement]: C_6 bare FC >= 7 (base LB for LRAT G=7) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+VERIFIED OK [free_complement]: F3_bare FC >= 9 (base LB for LRAT G=9) -> LB >= 9
+  Declarations: 2, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1, 'PIN_1': 1}
+VERIFIED OK [free_complement]: K_{2,3} bare FC >= 8 (base LB for LRAT G=8) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+VERIFIED OK [free_complement]: K_4 bare FC >= 8 (base LB for LRAT G=8) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+=== [1/3] HOSTILE PLANTED-CIRCUIT SATISFIABILITY CALIBRATION ON EXACT CNF ENCODER ===
+  PLANTED SAT OK: c6_g7 at G=8 (orbit=(0,2,0), 16965 clauses 100% SAT!)
+  PLANTED SAT OK: k4_g8 at G=9 (orbit=(0,1,1), 22607 clauses 100% SAT!)
+  PLANTED SAT OK: k23_g8 at G=9 (orbit=(0,2,1), 22607 clauses 100% SAT!)
+  PLANTED SAT OK: f3_bare_g9 at G=10 (orbit=(3,5,0), 36439 clauses 100% SAT!)
+  PLANTED SAT OK: book_b3_g10_fast at G=11 (orbit=(0,1,1), 48656 clauses 100% SAT!)
+  RANDOM PLANTED SAT OK: 100/100 random irredundant 4v/5v monotone circuits 100% SAT (0 false UNSATs)!
+  [--skip-lrat] Skipping multi-GB 38-file MON LRAT replay (base-LB v4 certs + planted SAT calibration PASSED).
+  Reproduce full MON LRAT verification:
+    g++ -O3 -march=native -fopenmp -std=c++20 /home/bcdennis/.gemini/antigravity/brain/2cbec655-a7e3-42bb-9ad4-039f6e29b772/scratch/r5_q3/emit_lrat_mon_all.cpp -o /tmp/emit_lrat_mon_all
+    OMP_NUM_THREADS=8 /tmp/emit_lrat_mon_all /tmp/lrat_mon_r5 && python3 /home/bcdennis/.gemini/antigravity/brain/2cbec655-a7e3-42bb-9ad4-039f6e29b772/scratch/r5_q3/verify_lrat_mon_exact.py /tmp/lrat_mon_r5
+
+[7/7] Tier-A Trimmed-LRAT Exact Non-Monotone FC (U_2) Suite (C_6=8, K_{2,3}=9, Book B_3>=10, F3_bare=10)
+      (Planted FC SAT calibration + 41/84 sound-v4 kills + 33 trimmed FC LRAT proofs: 9+9+15 orbits)
+=== [1] PLANTED-CIRCUIT SAT CALIBRATION FOR build_factored_fc_cnf ===
+  PASS planted UB C_6 bare (G=8)      : gate0=(0, 2, 0, 0), 19,155/19,155 clauses SAT on all 64 inputs!
+  PASS planted UB K_{2,3} bare (G=9)  : gate0=(0, 2, 1, 1), 22,923/22,923 clauses SAT on all 64 inputs!
+  PASS planted UB F3_bare (G=10)      : gate0=(3, 5, 0, 0), 54,369/54,369 clauses SAT on all 128 inputs!
+  PASS 100/100 random irredundant 4v/5v FC U_2 circuits satisfied 100% of build_factored_fc_cnf clauses (0 false UNSATs)!
+  [--skip-lrat] Skipping multi-GB 33-file FC LRAT replay (base-LB v4 certs + planted FC SAT calibration PASSED).
+  Reproduce full FC LRAT verification:
+    g++ -O3 -march=native -fopenmp -std=c++20 /home/bcdennis/.gemini/antigravity/brain/2cbec655-a7e3-42bb-9ad4-039f6e29b772/scratch/r5_q3/emit_lrat_fc.cpp -o /tmp/emit_lrat_fc
+    OMP_NUM_THREADS=8 /tmp/emit_lrat_fc /tmp/lrat_fc_r5 && python3 /home/bcdennis/.gemini/antigravity/brain/2cbec655-a7e3-42bb-9ad4-039f6e29b772/scratch/r5_q3/verify_lrat_fc_exact.py /tmp/lrat_fc_r5
+
+========================================================================
+ALL ROUND-5 VERIFICATION CHECKS PASSED WITH EXIT CODE 0!
+========================================================================

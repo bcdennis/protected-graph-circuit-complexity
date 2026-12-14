@@ -1,0 +1,2 @@
+{"name":"C_6 bare FC >= 7 (base LB for LRAT G=7)","mode":"free_complement","target":7,"root_id":0,"root_clauses":[[0,1],[1,2],[2,3],[3,4],[0,5],[4,5]]}
+{"id":0,"lb":8,"rule":"BASE_E2_COLLAPSE","clauses":[[0,1],[1,2],[2,3],[3,4],[0,5],[4,5]]}

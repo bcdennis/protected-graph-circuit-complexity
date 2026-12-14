@@ -1,0 +1,129 @@
+=== [1/5] UNMODIFIED ROUND-4 verify_cert_v4.py CHECK ON r5_q3/base_lb/*.jsonl ===
+VERIFIED OK [free_complement]: C_6 bare FC >= 7 (base LB for LRAT G=7) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+  base_lb/c6_bare_fc_7.jsonl       sha256=77e75719de2d12d76770a84b4921e5c321af432994dae20f2287e8b9f3666590
+VERIFIED OK [free_complement]: K_4 bare FC >= 8 (base LB for LRAT G=8) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+  base_lb/k4_bare_fc_8.jsonl       sha256=25940ab466fab8aaffe0d97f53a001c78dd939b932df5e76c018008c6f75720c
+VERIFIED OK [free_complement]: K_{2,3} bare FC >= 8 (base LB for LRAT G=8) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+  base_lb/k23_bare_fc_8.jsonl      sha256=249a2d86c3e968ae2ef1f4ff8ffa7fa19ff468f2befbd7e9e8208d8c4cb2208c
+VERIFIED OK [free_complement]: F3_bare FC >= 9 (base LB for LRAT G=9) -> LB >= 9
+  Declarations: 2, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1, 'PIN_1': 1}
+  base_lb/f3_bare_fc_9.jsonl       sha256=f82a4caeab00f34763e7b5b9f50705ffab4c9a723600343ece08f0f64eedf12f
+
+=== [2/5] PLANTED-CIRCUIT SAT CALIBRATION (FC U_2) ===
+=== [1] PLANTED-CIRCUIT SAT CALIBRATION FOR build_factored_fc_cnf ===
+  PASS planted UB C_6 bare (G=8)      : gate0=(0, 2, 0, 0), 19,155/19,155 clauses SAT on all 64 inputs!
+  PASS planted UB K_{2,3} bare (G=9)  : gate0=(0, 2, 1, 1), 22,923/22,923 clauses SAT on all 64 inputs!
+  PASS planted UB F3_bare (G=10)      : gate0=(3, 5, 0, 0), 54,369/54,369 clauses SAT on all 128 inputs!
+  PASS 100/100 random irredundant 4v/5v FC U_2 circuits satisfied 100% of build_factored_fc_cnf clauses (0 false UNSATs)!
+
+=== [3/5] COMPILING & EMITTING ALL 33 FC LRAT PROOFS (9+9+15) INTO /home/bcdennis/.gemini/antigravity/brain/2cbec655-a7e3-42bb-9ad4-039f6e29b772/scratch/r5_audit/lrat_fc_r5 ===
+
+=== EMIT TIER-A FC (U_2) LRAT: c6_fc_g7 (n=6, G=7, orbs=9) ===
+  orb  6 (0,3,0,0) [m=0]: UNSAT+LRAT (T=12, p1=22956, p2=23237, trim=18852, 0.79s)
+  orb  3 (0,2,0,0) [m=0]: UNSAT+LRAT (T=12, p1=36400, p2=33597, trim=27166, 1.31s)
+  orb  1 (0,1,0,1) [m=0]: UNSAT+LRAT (T=14, p1=37064, p2=30317, trim=25574, 1.33s)
+  orb  4 (0,2,0,1) [m=0]: UNSAT+LRAT (T=12, p1=30302, p2=35265, trim=26088, 1.33s)
+  orb  7 (0,3,0,1) [m=0]: UNSAT+LRAT (T=14, p1=35401, p2=33152, trim=28575, 1.41s)
+  orb  0 (0,1,0,0) [m=0]: UNSAT+LRAT (T=16, p1=37906, p2=30704, trim=25645, 1.46s)
+  orb  5 (0,2,1,1) [m=0]: UNSAT+LRAT (T=12, p1=52691, p2=43610, trim=36269, 2.08s)
+  orb  2 (0,1,1,1) [m=0]: UNSAT+LRAT (T=13, p1=63618, p2=41841, trim=33196, 2.32s)
+  orb  8 (0,3,1,1) [m=0]: UNSAT+LRAT (T=15, p1=51459, p2=38931, trim=32184, 2.61s)
+DONE c6_fc_g7: 9/9 UNSAT+LRAT, total_trim=253549 (2.62s)
+
+=== EMIT TIER-A FC (U_2) LRAT: k23_fc_g8 (n=6, G=8, orbs=9) ===
+  orb  6 (0,3,0,0) [m=0]: UNSAT+LRAT (T=17, p1=258046, p2=276237, trim=201385, 28.76s)
+  orb  5 (0,2,1,1) [m=0]: UNSAT+LRAT (T=17, p1=290979, p2=262430, trim=189293, 30.64s)
+  orb  2 (0,1,1,1) [m=0]: UNSAT+LRAT (T=17, p1=359141, p2=298573, trim=241309, 34.11s)
+  orb  0 (0,1,0,0) [m=0]: UNSAT+LRAT (T=20, p1=368023, p2=319231, trim=238963, 38.85s)
+  orb  4 (0,2,0,1) [m=0]: UNSAT+LRAT (T=19, p1=353871, p2=274469, trim=197027, 39.04s)
+  orb  1 (0,1,0,1) [m=0]: UNSAT+LRAT (T=21, p1=353289, p2=338520, trim=211701, 49.14s)
+  orb  3 (0,2,0,0) [m=0]: UNSAT+LRAT (T=17, p1=382670, p2=376887, trim=272916, 56.16s)
+  orb  7 (0,3,0,1) [m=0]: UNSAT+LRAT (T=17, p1=387802, p2=408139, trim=282477, 59.58s)
+  orb  8 (0,3,1,1) [m=0]: UNSAT+LRAT (T=18, p1=460709, p2=340178, trim=233589, 75.61s)
+DONE k23_fc_g8: 9/9 UNSAT+LRAT, total_trim=2068660 (75.69s)
+
+=== EMIT TIER-A FC (U_2) LRAT: f3_fc_g9 (n=7, G=9, orbs=15) ===
+  orb  6 (3,4,0,0) [m=1]: UNSAT+LRAT (T=17, p1=502183, p2=0, trim=371113, 42.72s)
+  orb  0 (0,1,0,1) [m=2]: UNSAT+LRAT (T=25, p1=448424, p2=0, trim=311082, 45.19s)
+  orb  7 (3,4,0,1) [m=1]: UNSAT+LRAT (T=18, p1=619299, p2=751053, trim=544854, 173.40s)
+  orb  4 (0,4,0,0) [m=1]: UNSAT+LRAT (T=18, p1=824148, p2=598780, trim=429722, 185.13s)
+  orb  8 (3,5,0,0) [m=1]: UNSAT+LRAT (T=17, p1=1102590, p2=0, trim=905869, 214.62s)
+  orb  2 (0,3,0,0) [m=1]: UNSAT+LRAT (T=19, p1=726989, p2=802155, trim=574366, 240.12s)
+  orb 12 (3,6,1,1) [m=1]: UNSAT+LRAT (T=17, p1=681262, p2=0, trim=539760, 313.99s)
+  orb 11 (3,6,0,1) [m=1]: UNSAT+LRAT (T=18, p1=606184, p2=582638, trim=413748, 326.27s)
+  orb 10 (3,6,0,0) [m=1]: UNSAT+LRAT (T=20, p1=607089, p2=569730, trim=399009, 327.20s)
+  orb  5 (0,4,0,1) [m=1]: UNSAT+LRAT (T=18, p1=841820, p2=1015292, trim=768695, 382.26s)
+  orb 14 (3,5,0,1) [m=1]: UNSAT+LRAT (T=18, p1=710648, p2=614746, trim=427022, 505.99s)
+  orb  9 (3,5,1,1) [m=1]: UNSAT+LRAT (T=18, p1=981580, p2=1067065, trim=783613, 552.62s)
+  orb  1 (0,2,0,0) [m=1]: UNSAT+LRAT (T=20, p1=1139481, p2=1204866, trim=884664, 576.21s)
+  orb 13 (3,4,1,1) [m=1]: UNSAT+LRAT (T=22, p1=1160320, p2=891877, trim=635956, 641.03s)
+  orb  3 (0,3,0,1) [m=1]: UNSAT+LRAT (T=18, p1=1166223, p2=1329782, trim=967643, 658.06s)
+DONE f3_fc_g9: 15/15 UNSAT+LRAT, total_trim=8957116 (659.20s)
+
+=== [4/5] INDEPENDENT PURE-PYTHON VERIFICATION OF ALL 33 FC LRAT PROOFS ===
+  UB VERIFIED OK: C_6 bare -> B_FC <= B_mon <= 8 (all 64/64 TT verified)
+VERIFIED OK [free_complement]: C_6 bare FC >= 7 (base LB for LRAT G=7) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+  BASE LB OK: c6_bare_fc_7.jsonl certifies B_FC >= 7 >= G=7 (graph-CNF iso checked)
+VERIFIED OK [TIER-A LRAT FC (U_2) EXACT]: C_6 bare -> B_FC = 8 (|Aut|=12, 9/9 FC orbits UNSAT, 253,549 RUP steps checked!)
+  UB VERIFIED OK: K_{2,3} bare -> B_FC <= B_mon <= 9 (all 64/64 TT verified)
+VERIFIED OK [free_complement]: K_{2,3} bare FC >= 8 (base LB for LRAT G=8) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+  BASE LB OK: k23_bare_fc_8.jsonl certifies B_FC >= 8 >= G=8 (graph-CNF iso checked)
+VERIFIED OK [TIER-A LRAT FC (U_2) EXACT]: K_{2,3} bare -> B_FC = 9 (|Aut|=12, 9/9 FC orbits UNSAT, 2,068,660 RUP steps checked!)
+VERIFIED OK [TIER-A COROLLARY]: Book B_3|_{e_0=0} == K_{2,3} & e_0 ess => B_FC(Book B_3) >= 10!
+  UB VERIFIED OK: C_6 bare -> B_FC <= B_mon <= 8 (all 64/64 TT verified)
+VERIFIED OK [free_complement]: C_6 bare FC >= 7 (base LB for LRAT G=7) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+  BASE LB OK: c6_bare_fc_7.jsonl certifies B_FC >= 7 >= G=7 (graph-CNF iso checked)
+VERIFIED OK [TIER-A LRAT FC (U_2) EXACT]: C_6 bare -> B_FC = 8 (|Aut|=12, 9/9 FC orbits UNSAT, 253,549 RUP steps checked!)
+  UB VERIFIED OK: F3_bare -> B_FC <= B_mon <= 10 (all 128/128 TT verified)
+VERIFIED OK [free_complement]: F3_bare FC >= 9 (base LB for LRAT G=9) -> LB >= 9
+  Declarations: 2, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1, 'PIN_1': 1}
+  BASE LB OK: f3_bare_fc_9.jsonl certifies B_FC >= 9 >= G=9 (graph-CNF iso checked)
+VERIFIED OK [TIER-A LRAT+v4 FC (U_2) EXACT]: F3_bare -> B_FC = 10 = B_mon (41/84 sound-v4-killed + 15/15 surviving FC orbits UNSAT, 8,957,116 RUP steps checked!)
+
+  ALL 33 FC LRAT + 33 VECS FILES VERIFIED: 5,998,733,960 bytes, bundle_sha256=9362fdcdb0600d1337dd63161c550ea60ad00caddc8129e8bc9064100f8c3f18
+
+=== [5/5] SHARP BARE DELTA>=2 RATIO THEOREMS + SHA-256 MANIFEST ===
+=== THEOREM 1: Corona K_n o K_1 (delta=1 -> ratio 1/(n+1) -> 0) ===
+  OK Corona K_3 o K_1        : |V|= 6 |E|= 6 nu=3 UB_match= 8 B_mon<= 2 ratio=2/8 = 0.2500 (all 64/64 TT verified!)
+  OK Corona K_4 o K_1        : |V|= 8 |E|=10 nu=4 UB_match=15 B_mon<= 3 ratio=3/15 = 0.2000 (all 1024/1024 TT verified!)
+
+=== THEOREMS 2 & 3: Exhaustive ALL connected delta>=2 simple graphs on |V|<=6 ===
+  |V|=3: 1 non-isomorphic connected delta>=2 graphs checked (100% edges essential!)
+  |V|=4: 3 non-isomorphic connected delta>=2 graphs checked (100% edges essential!)
+  |V|=5: 11 non-isomorphic connected delta>=2 graphs checked (100% edges essential!)
+  |V|=6: 61 non-isomorphic connected delta>=2 graphs checked (100% edges essential!)
+  VERIFIED OK: 76/76 graphs checked; UNIQUE read-once graph = C_4 (|V|=4, |E|=4)!
+
+=== THEOREM 4: Verified sub-UB_match delta>=2 circuits (all 2^|E| inputs) ===
+  OK C_4 (2-connected)       : |V|= 4 |E|= 4 nu=2 UB_match= 5 B_mon<= 3 ratio=3/5 = 0.6000 (all 16/16 TT verified!)
+  OK 2*C_4 (disconn., ->2/3) : |V|= 8 |E|= 8 nu=4 UB_match=11 B_mon<= 7 ratio=7/11 = 0.6364 (all 256/256 TT verified!)
+  OK Two_C4_bridge (conn.)   : |V|= 8 |E|= 9 nu=4 UB_match=13 B_mon<=11 ratio=11/13 = 0.8462 (all 512/512 TT verified!)
+  OK C4_bridge_K3 (conn.)    : |V|= 7 |E|= 8 nu=3 UB_match=12 B_mon<=11 ratio=11/12 = 0.9167 (all 256/256 TT verified!)
+  OK C4_bridge_star(m=2)     : |V|= 9 |E|=10 nu=4 UB_match=15 B_mon<=13 ratio=13/15 = 0.8667 (all 1024/1024 TT verified!)
+  OK C4_bridge_crown(m=2)    : |V|=12 |E|=14 nu=6 UB_match=21 B_mon<=18 ratio=18/21 = 0.8571 (all 16384/16384 TT verified!)
+
+ALL BARE DELTA>=2 RATIO THEOREMS VERIFIED OK!
+  r5_q3/README.md                        aa22ec597c1161a1041a5687f1e27d70214a0e05d68ada5e1d50c4aeb224d65b
+  r5_q3/LRAT_FC_EXACT_PROOF.md           3aceb0eafff4e1c0bc7ebae2f3055645ae67befc66d21ca3b2bffdd236118ff8
+  r5_q3/LRAT_MON_EXACT_PROOF.md          4bd5ef46dd5ec6d1ccc0c9f7df782ba486ad2b910883054080fc0d92f28587ad
+  r5_q3/emit_lrat_fc.cpp                 8e2cfe670f7c98e817e17b826a7e4e22fa6a13d33694d195699aa2635a1087df
+  r5_q3/verify_lrat_fc_exact.py          58bc377415ce38eab9ddce9d9baddf459a5446c7915902f00096db75467098b4
+  r5_q3/verify_lrat_mon_exact.py         9cdada80f9a6bfce9e2d4bb18f4da312c072d32fdad4ee4c05035b03ef37b0be
+  r5_q3/BARE_DELTA2_RATIO_THEOREMS.md    13ae6e4a23d3cec312311d4810fc40e0e18ad0c461498596e1a15f9eda08ff3b
+  r5_q3/verify_bare_delta2_theorems.py   6f109b9d33dd3f1c962d4a17e08168467e6b049d4b2e0ed003642d45176d3e05
+
+ALL PKG 3 & PKG 4 HOSTILE AUDIT CHECKS PASSED IN 1294.5s!

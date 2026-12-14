@@ -1,0 +1,117 @@
+========================================================================
+R34 ROUND 4 — STANDALONE ZERO-DEPENDENCY MASTER VERIFICATION SUITE
+========================================================================
+
+[1/5] LCF-Style Sealed Formal Proof Kernel + Infinite Theorems + F3_bare UB
+VERIFIED OK [Monotone-CNF JNC IFF]: 5000/5,000 random monotone CNFs exact 100% agreement (0 mismatches)!
+VERIFIED OK [2r Semantic Cascade]: Bipartite accounting (r=1..50) + EXACT tight 2r circuits (r=2..4) verified!
+VERIFIED OK [LCF Kernel Universal Star-Tail]: Minted B(G + K_{1,m}^{tail}(v)) = B_mon = B(G) + 3m + 2 (checked concrete kernel proofs m=1..8, 4636 sealed inferences!)
+VERIFIED OK [Exhaustive Protected Trees n=2..9]: 485/485 trees (covering ALL 100% of free trees n=2..9) peel to exact 3n - 3 - nu(T)!
+VERIFIED OK [Bare Spiders S_{2^m}, m=2..5]: Exact 2^n circuits = 2m - 1 < UB_match = 3m - 1 (exact ratio -> 2/3)!
+VERIFIED OK [Bare Comb C_{2,2}]: Exact 2^5 truth table = 4 gates (matches Bare Radius-2 Tree Formula)!
+VERIFIED OK [Bare Comb C_{2,3}]: Exact 2^8 truth table = 8 gates < UB_match = 11 (matches Bare Radius-2 Tree Formula)!
+VERIFIED OK [F3_bare 10-gate Monotone UB]: Exact 2^7 truth table verified on all 128/128 inputs!
+
+ALL ROUND-4 LCF KERNEL & INFINITE THEOREM CHECKS PASSED WITH EXIT CODE 0!
+
+[2/5] Hostile Adversarial Falsification Audit (2r Semantic Cascade + r=2 XESS)
+=== AUDIT A: 50,000 Random FC Circuits (n=5..6, G=5..11) ===
+  Audit A complete: 50,000 circuits, 4 valid (r>=2) theorem hits, 0 violations!
+=== AUDIT B: 50,000 ADVERSARIAL Fanout-1 Shared-Child / Chain Circuits (r=2,3,4) ===
+  Audit B complete: 50,000 adversarial shared-child/chain circuits, 85 valid hits, 0 violations!
+=== AUDIT C: Dedicated r=2 XESS-Only & r=2,3,4 Shared-Child Non-Vacuous Stress Test ===
+  Audit C complete: r=2 XESS-only hits=552 (min_d=4 >= 4); shared-child fo>=2 hits: r=2:57(min=6), r=3:4(min=10), r=4:2(min=16), 0 violations!
+ALL HOSTILE FALSIFICATION CHECKS PASSED WITH 0 VIOLATIONS!
+
+[3/5] Standalone v4 JSONL Proof Certificate Verifier (ALL 24 Round-4 Certificates)
+VERIFIED OK [free_complement]: Protected Book B_1^{+ext} FC >= 7 -> LB >= 7
+  Declarations: 6, First-gate cases checked: 12
+  Rules: {'BASE_ESS': 2, 'FIRST_GATE': 1, 'PIN_1': 3}
+VERIFIED OK [free_complement]: Protected Book B_2^{+ext} FC >= 11 -> LB >= 11
+  Declarations: 5, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1, 'PIN_1': 4}
+VERIFIED OK [free_complement]: Protected Book B_3^{+ext} FC >= 16 -> LB >= 16
+  Declarations: 58, First-gate cases checked: 532
+  Rules: {'BASE_E2_COLLAPSE': 4, 'PIN_1': 27, 'SPLIT_2': 3, 'BASE_NON_RO': 10, 'REDUCE_UNIT': 3, 'BASE_ESS': 5, 'FIRST_GATE': 5, 'F1_XESS_PAIR': 1}
+VERIFIED OK [free_complement]: Protected Book B_4^{+ext} FC >= 21 -> LB >= 21
+  Declarations: 200, First-gate cases checked: 2804
+  Rules: {'BASE_E2_COLLAPSE': 8, 'PIN_1': 92, 'BASE_ESS': 7, 'FIRST_GATE': 18, 'REDUCE_UNIT': 19, 'BASE_NON_RO': 22, 'SPLIT_2': 16, 'F1_XESS_PAIR': 8, 'REDUCE_DUP': 10}
+VERIFIED OK [free_complement]: Protected C_3 + K_{1,3}^{tail} FC >= 18 -> LB >= 18
+  Declarations: 17, First-gate cases checked: 12
+  Rules: {'BASE_ESS': 2, 'FIRST_GATE': 1, 'PIN_1': 7, 'REDUCE_DUP': 1, 'REDUCE_UNIT': 3, 'SPLIT_2': 1, 'F1_SEMANTIC_CASCADE': 2}
+VERIFIED OK [free_complement]: Protected C_3 + K_{1,4}^{tail} FC >= 21 -> LB >= 21
+  Declarations: 20, First-gate cases checked: 12
+  Rules: {'BASE_ESS': 2, 'FIRST_GATE': 1, 'PIN_1': 8, 'REDUCE_DUP': 1, 'REDUCE_UNIT': 4, 'SPLIT_2': 1, 'F1_SEMANTIC_CASCADE': 3}
+VERIFIED OK [free_complement]: Protected Double-Star S_{3,3}^{+ext} FC >= 19 -> LB >= 19
+  Declarations: 15, First-gate cases checked: 0
+  Rules: {'BASE_NON_RO': 1, 'BASE_ESS': 1, 'F1_XESS_PAIR': 1, 'PIN_1': 5, 'REDUCE_DUP': 1, 'REDUCE_UNIT': 3, 'SPLIT_2': 1, 'F1_SEMANTIC_CASCADE': 2}
+VERIFIED OK [free_complement]: Ladder DQ_opp(2) FC >= 14 -> LB >= 14
+  Declarations: 33, First-gate cases checked: 180
+  Rules: {'BASE_NON_RO': 6, 'SPLIT_2': 6, 'PIN_1': 9, 'REDUCE_UNIT': 5, 'BASE_ESS': 1, 'F1_XESS_PAIR': 2, 'REDUCE_DUP': 3, 'FIRST_GATE': 1}
+VERIFIED OK [free_complement]: Ladder DQ_opp(4) FC >= 28 (=> Q_5=32, P_5=33, F_6=37) -> LB >= 28
+  Declarations: 1507, First-gate cases checked: 19956
+  Rules: {'BASE_NON_RO': 19, 'SPLIT_2': 216, 'PIN_1': 783, 'REDUCE_UNIT': 213, 'BASE_ESS': 1, 'F1_XESS_PAIR': 53, 'REDUCE_DUP': 131, 'FIRST_GATE': 86, 'BASE_E2_COLLAPSE': 5}
+VERIFIED OK [free_complement]: Ladder DQ_same(3) FC >= 21 -> LB >= 21
+  Declarations: 184, First-gate cases checked: 1788
+  Rules: {'BASE_NON_RO': 11, 'SPLIT_2': 25, 'PIN_1': 84, 'REDUCE_UNIT': 21, 'BASE_ESS': 1, 'F1_XESS_PAIR': 10, 'REDUCE_DUP': 20, 'FIRST_GATE': 9, 'BASE_E2_COLLAPSE': 3}
+VERIFIED OK [free_complement]: Ladder F_2 (2x2) FC >= 9 -> LB >= 9
+  Declarations: 5, First-gate cases checked: 0
+  Rules: {'BASE_NON_RO': 2, 'SPLIT_2': 1, 'PIN_1': 2}
+VERIFIED OK [free_complement]: Protected K_{2,2}^{+ext} FC >= 9 -> LB >= 9
+  Declarations: 5, First-gate cases checked: 0
+  Rules: {'BASE_NON_RO': 2, 'SPLIT_2': 1, 'PIN_1': 2}
+VERIFIED OK [free_complement]: Protected K_{2,3}^{+ext} FC >= 14 -> LB >= 14
+  Declarations: 35, First-gate cases checked: 220
+  Rules: {'BASE_E2_COLLAPSE': 2, 'PIN_1': 15, 'BASE_NON_RO': 5, 'BASE_ESS': 1, 'F1_XESS_PAIR': 2, 'REDUCE_DUP': 6, 'SPLIT_2': 3, 'FIRST_GATE': 1}
+VERIFIED OK [free_complement]: Protected K_{2,4}^{+ext} FC >= 19 -> LB >= 19
+  Declarations: 123, First-gate cases checked: 1748
+  Rules: {'BASE_NON_RO': 14, 'BASE_ESS': 1, 'F1_XESS_PAIR': 6, 'PIN_1': 53, 'BASE_E2_COLLAPSE': 4, 'REDUCE_UNIT': 10, 'FIRST_GATE': 10, 'REDUCE_DUP': 15, 'SPLIT_2': 10}
+VERIFIED OK [free_complement]: Protected K_{2,5}^{+ext} FC >= 24 -> LB >= 24
+  Declarations: 242, First-gate cases checked: 6104
+  Rules: {'BASE_NON_RO': 14, 'BASE_ESS': 1, 'F1_XESS_PAIR': 8, 'REDUCE_UNIT': 26, 'PIN_1': 109, 'FIRST_GATE': 29, 'BASE_E2_COLLAPSE': 4, 'REDUCE_DUP': 34, 'SPLIT_2': 17}
+VERIFIED OK [free_complement]: Ladder Q_2 FC >= 11 -> LB >= 11
+  Declarations: 10, First-gate cases checked: 0
+  Rules: {'BASE_NON_RO': 3, 'SPLIT_2': 2, 'PIN_1': 2, 'BASE_ESS': 1, 'F1_XESS_PAIR': 1, 'REDUCE_DUP': 1}
+VERIFIED OK [free_complement]: Ladder Q_3 FC >= 18 -> LB >= 18
+  Declarations: 64, First-gate cases checked: 324
+  Rules: {'BASE_E2_COLLAPSE': 2, 'PIN_1': 22, 'REDUCE_UNIT': 9, 'BASE_NON_RO': 10, 'SPLIT_2': 11, 'REDUCE_DUP': 3, 'BASE_ESS': 1, 'F1_XESS_PAIR': 4, 'FIRST_GATE': 2}
+VERIFIED OK [free_complement]: Ladder Q_4 FC >= 25 -> LB >= 25
+  Declarations: 636, First-gate cases checked: 7040
+  Rules: {'BASE_NON_RO': 19, 'SPLIT_2': 98, 'PIN_1': 308, 'FIRST_GATE': 38, 'BASE_E2_COLLAPSE': 5, 'REDUCE_UNIT': 100, 'REDUCE_DUP': 42, 'BASE_ESS': 1, 'F1_XESS_PAIR': 25}
+VERIFIED OK [free_complement]: Protected Wheel W_3^{+ext} FC >= 13 -> LB >= 13
+  Declarations: 7, First-gate cases checked: 60
+  Rules: {'BASE_E2_COLLAPSE': 2, 'FIRST_GATE': 1, 'PIN_1': 4}
+VERIFIED OK [free_complement]: Protected Wheel W_4^{+ext} FC >= 18 -> LB >= 18
+  Declarations: 235, First-gate cases checked: 4156
+  Rules: {'BASE_ESS': 5, 'FIRST_GATE': 26, 'PIN_1': 127, 'REDUCE_UNIT': 10, 'BASE_E2_COLLAPSE': 16, 'BASE_NON_RO': 14, 'REDUCE_DUP': 25, 'SPLIT_2': 9, 'F1_XESS_PAIR': 3}
+VERIFIED OK [free_complement]: Protected Wheel W_5^{+ext} FC >= 22 -> LB >= 22
+  Declarations: 346, First-gate cases checked: 6232
+  Rules: {'BASE_NON_RO': 27, 'SPLIT_2': 29, 'REDUCE_UNIT': 23, 'BASE_E2_COLLAPSE': 18, 'PIN_1': 158, 'REDUCE_DUP': 45, 'BASE_ESS': 5, 'FIRST_GATE': 38, 'F1_XESS_PAIR': 3}
+VERIFIED OK [free_complement]: Protected Windmill Wd(3,1)^{+ext} FC >= 7 -> LB >= 7
+  Declarations: 6, First-gate cases checked: 12
+  Rules: {'BASE_ESS': 2, 'FIRST_GATE': 1, 'PIN_1': 3}
+VERIFIED OK [free_complement]: Protected Windmill Wd(3,2)^{+ext} FC >= 14 -> LB >= 14
+  Declarations: 27, First-gate cases checked: 208
+  Rules: {'BASE_ESS': 4, 'FIRST_GATE': 3, 'PIN_1': 10, 'REDUCE_UNIT': 4, 'REDUCE_DUP': 2, 'BASE_E2_COLLAPSE': 1, 'SPLIT_2': 1, 'BASE_NON_RO': 2}
+VERIFIED OK [free_complement]: Protected Windmill Wd(3,3)^{+ext} FC >= 21 -> LB >= 21
+  Declarations: 89, First-gate cases checked: 1472
+  Rules: {'BASE_ESS': 7, 'FIRST_GATE': 10, 'PIN_1': 32, 'REDUCE_UNIT': 15, 'REDUCE_DUP': 11, 'BASE_E2_COLLAPSE': 2, 'SPLIT_2': 6, 'BASE_NON_RO': 5, 'F1_XESS_PAIR': 1}
+
+[4/5] Universal Rung-Extension Theorem (+7 Rung) -> End-to-End F_6 = 37 Chain
+VERIFIED Universal Theorem U: 10 proof nodes, target = B0 + 7
+Rule breakdown: {'BASE_TAIL': 1, 'REDUCE_BND_DUP': 2, 'REDUCE_UNIT': 1, 'BASE_PEND_B': 1, 'FANOUT_2_SPLIT': 2, 'PIN_1': 1, 'BASE_PEND_T': 1, 'REDUCE_DUP': 1}
+
+[5/5] ExactMonV3 32-Core Monotone Soundness Calibration + B_mon(F3_bare) = 10
+=== 1. ANTI-GOODHART POSITIVE & NEGATIVE CALIBRATION ===
+  Diamond (5v): G=6 UNSAT, G=7 FOUND & VERIFIED (7 gates) OK!
+  H_1^{+ext} (6v): G=6 UNSAT, G=7 FOUND & VERIFIED (7 gates) OK!
+  K_4 (6v): G=8 UNSAT (0.200s), G=9 FOUND & VERIFIED (9 gates) OK!
+  Differential random monotone soundness audit: 50/50 (4-var) + 50/50 (5-var) = 100/100 planted circuits FOUND & VERIFIED (0 false UNSATs)!
+
+=== 2. EXACT MONOTONE PROOFS ON 7-VARIABLE BENCHMARKS ===
+  F3_bare (7v, G=9 MON, all 16 Aut orbits): PROVED UNSAT => B_mon(F3_bare) = 10 EXACT!! (nodes=5424689322, 10.45s)
+  5v-7e deg=(4,4,2,2,2) |Aut|=12 orbits=8 UB=11: G=9 UNSAT (B_mon>=10!) (5.41s)
+
+========================================================================
+ALL ROUND-4 VERIFICATION CHECKS PASSED WITH EXIT CODE 0!
+========================================================================

@@ -1,0 +1,33 @@
+  UB VERIFIED OK: C_6 bare -> B_mon <= 8 (all 64/64 inputs match)
+VERIFIED OK [free_complement]: C_6 bare FC >= 7 (base LB for LRAT G=7) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+  BASE LB OK: c6_bare_fc_7.jsonl certifies B_mon >= B_FC >= 7 >= G=7 (graph-CNF iso checked)
+VERIFIED OK [TIER-A LRAT MON EXACT]: C_6 bare -> B_mon = 8 (|Aut|=12, 6/6 orbits UNSAT, 31,250 RUP steps checked!)
+  UB VERIFIED OK: K_4 bare -> B_mon <= 9 (all 64/64 inputs match)
+VERIFIED OK [free_complement]: K_4 bare FC >= 8 (base LB for LRAT G=8) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+  BASE LB OK: k4_bare_fc_8.jsonl certifies B_mon >= B_FC >= 8 >= G=8 (graph-CNF iso checked)
+VERIFIED OK [TIER-A LRAT MON EXACT]: K_4 bare -> B_mon = 9 (|Aut|=24, 4/4 orbits UNSAT, 111,721 RUP steps checked!)
+  UB VERIFIED OK: K_{2,3} bare -> B_mon <= 9 (all 64/64 inputs match)
+VERIFIED OK [free_complement]: K_{2,3} bare FC >= 8 (base LB for LRAT G=8) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+  BASE LB OK: k23_bare_fc_8.jsonl certifies B_mon >= B_FC >= 8 >= G=8 (graph-CNF iso checked)
+VERIFIED OK [TIER-A LRAT MON EXACT]: K_{2,3} bare -> B_mon = 9 (|Aut|=12, 6/6 orbits UNSAT, 172,146 RUP steps checked!)
+  UB VERIFIED OK: F3_bare -> B_mon <= 10 (all 128/128 inputs match)
+VERIFIED OK [free_complement]: F3_bare FC >= 9 (base LB for LRAT G=9) -> LB >= 9
+  Declarations: 2, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1, 'PIN_1': 1}
+  BASE LB OK: f3_bare_fc_9.jsonl certifies B_mon >= B_FC >= 9 >= G=9 (graph-CNF iso checked)
+VERIFIED OK [TIER-A LRAT MON EXACT]: F3_bare -> B_mon = 10 (|Aut|=4, 16/16 orbits UNSAT, 2,313,647 RUP steps checked!)
+  UB VERIFIED OK: K_{2,3} bare -> B_mon <= 9 (all 64/64 inputs match)
+VERIFIED OK [free_complement]: K_{2,3} bare FC >= 8 (base LB for LRAT G=8) -> LB >= 8
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+  BASE LB OK: k23_bare_fc_8.jsonl certifies B_mon >= B_FC >= 8 >= G=8 (graph-CNF iso checked)
+VERIFIED OK [TIER-A LRAT MON EXACT]: K_{2,3} bare -> B_mon = 9 (|Aut|=12, 6/6 orbits UNSAT, 172,146 RUP steps checked!)
+  UB VERIFIED OK: Book B_3 bare -> B_mon <= 11 (all 128/128 inputs match)
+  BASE LB OK: B_mon(Book B_3) >= B_mon(K_{2,3}) + 1 >= 10 = G (e_0 essential, Book|_{e_0=0} = K_{2,3})
+VERIFIED OK [TIER-A LRAT MON EXACT]: Book B_3 bare -> B_mon = 11 (via K_{2,3}=9 => fo(e_0)=1, |Aut|=12, 6/6 surviving orbits UNSAT, 1,919,395 RUP steps checked!)

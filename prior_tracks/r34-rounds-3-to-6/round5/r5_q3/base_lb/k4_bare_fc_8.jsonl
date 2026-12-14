@@ -1,0 +1,2 @@
+{"name":"K_4 bare FC >= 8 (base LB for LRAT G=8)","mode":"free_complement","target":8,"root_id":0,"root_clauses":[[0,1,2],[0,3,4],[1,3,5],[2,4,5]]}
+{"id":0,"lb":8,"rule":"BASE_E2_COLLAPSE","clauses":[[0,1,2],[0,3,4],[1,3,5],[2,4,5]]}

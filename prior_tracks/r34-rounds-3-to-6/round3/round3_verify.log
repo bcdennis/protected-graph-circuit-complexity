@@ -1,0 +1,68 @@
+=== [1/5] Exact Universal Fanout-1 Cascade Threshold Theorem (all r >= 1) ===
+VERIFIED OK [Layered Family]: Explicit anti-orphaning DAGs achieve max_single_del=2, all_del=F(r) for all r=1..16!
+VERIFIED OK [Lower-Bound Accounting]: Slot-conservation + anti-orphaning proves |D| >= F(r) for all r=1..50!
+VERIFIED OK [Exhaustive r=3, k=5]: Checked 184,320 DAG configurations — 0 valid DAGs below F(3)=6!
+
+=== [2/5] Universal Attachment Zoo (U2, U2b, U2c, U5, U6) & Bridge-C4 Omega(|V|) Circuits ===
+VERIFIED OK [Universal ZERO-FG]: U2: 2-Edge Protected Tail P_2(v) [B(G+P_2)=B(G)+5] -> 7 nodes, rules={'BASE_TAIL': 1, 'REDUCE_BND_DUP': 1, 'REDUCE_UNIT': 2, 'PIN_1': 2, 'SPLIT_2': 1}
+VERIFIED OK [Universal ZERO-FG]: U2b: 3-Edge Protected Tail P_3(v) [B(G+P_3)>=B(G)+7] -> 8 nodes, rules={'BASE_TAIL': 1, 'REDUCE_UNIT': 2, 'REDUCE_DUP': 1, 'REDUCE_RO_COMP': 1, 'SPLIT_2': 1, 'PIN_1': 2}
+VERIFIED OK [Universal ZERO-FG]: U2c: 4-Edge Protected Tail P_4(v) [B(G+P_4)=B(G)+10] -> 12 nodes, rules={'BASE_TAIL': 1, 'REDUCE_BND_DUP': 1, 'REDUCE_UNIT': 3, 'PIN_1': 5, 'SPLIT_2': 2}
+VERIFIED OK [Universal ZERO-FG]: U5: Bridge-C_4 Gadget(v) [EXACT +7 < +8 UB_match!] -> 20 nodes, rules={'BASE_TAIL': 1, 'REDUCE_BND_DUP': 4, 'REDUCE_UNIT': 7, 'PIN_1': 2, 'SPLIT_2': 2, 'REDUCE_RO_COMP': 2, 'REDUCE_DUP': 1, 'F1_PAIR_CASCADE': 1}
+VERIFIED OK [Universal ZERO-FG]: U6: Protected C_4(v) Sharing Vertex v [B>=B(G)+9] -> 16 nodes, rules={'BASE_TAIL': 1, 'REDUCE_UNIT': 4, 'PIN_1': 5, 'SPLIT_2': 3, 'REDUCE_BND_DUP': 2, 'REDUCE_DUP': 1}
+
+VERIFIED OK [Exhaustive 2^6=64]: H_1^+ext monotone circuit = 7 gates < UB_match = 8 (exact gap = 1)!
+VERIFIED OK [Exhaustive 2^11=2,048]: H_2^+ext monotone circuit = 14 gates < UB_match = 16 (exact gap = 2)!
+VERIFIED OK [Exhaustive 2^10=1,024]: H_2 bare monotone circuit = 13 gates < UB_match = 15 (exact gap = 2)!
+VERIFIED OK [Exhaustive 2^15=32,768]: H_3 bare monotone circuit = 20 gates < UB_match = 23 (exact gap = 3)!
+
+=== [3/5] Exact Cycles C_n, Protected Stars K_{1,m}, Topological Parity Twist (Y_k vs M_k), & Adversarial E=2 Boundary ===
+VERIFIED OK [Cycle Non-Degeneracy n=4..30]: C_4 is the UNIQUE cycle where a 1-edge restriction drops an edge's essentiality!
+VERIFIED OK [Star Non-Degeneracy m=3..20]: Every signed first gate of S_m has max(du, dv) = 2 and S_m|_{x_i=1} = K_{1,m-1}^{+ext}!
+VERIFIED OK [Exhaustive 2^n Circuits]: C_3..C_10, C_3..C_6^+ext, P_2..P_6^+ext, K_{1,1}..K_{1,5}^+ext, Diamond=7, K4=9, K2,3=9, House=9, Bowtie=9!
+VERIFIED OK [Topological Parity Twist k=3..20]: Constructive perfect matchings verified on ALL pairs for Y_3..Y_20 & M_3..M_20!
+VERIFIED OK [Adversarial E=2 Boundary n=4, G=5]: 15,000 opposite-polarity 5-gate formulas (957 hit all-8-cofactors-3-ess): 0 violations!
+VERIFIED OK [Adversarial E=2 Pigeonhole n=5, G=6]: 10,000 opposite-polarity 6-gate formulas: 0 achieve all-10-cofactors-4-ess (0 violations)!
+
+=== [4/5] Hostile 100,000-Circuit E=2 Formula-Collapse Audit ===
+Hostile 5-var 6-gate FC audit: 100,000 circuits tested (22210 on all 5 vars, 0 with all 10 cofactors 4-ess): 0 violations!
+VERIFIED OK: Diamond (K_4 - e) satisfies E=2 Formula-Collapse => B(Diamond) = B_mon(Diamond) = 7 EXACT!
+
+=== [5/5] Zero-Dependency v3 JSONL Proof Certificates (12 Round-3 Certificates) ===
+VERIFIED OK [free_complement]: Diamond (K4-e) bare FC >= 7 -> LB >= 7
+  Declarations: 1, First-gate cases checked: 0
+  Rules: {'BASE_E2_COLLAPSE': 1}
+VERIFIED OK [free_complement]: Complete K4 bare FC >= 9 -> LB >= 9
+  Declarations: 3, First-gate cases checked: 60
+  Rules: {'BASE_E2_COLLAPSE': 2, 'FIRST_GATE': 1}
+VERIFIED OK [free_complement]: Bridge-C4 Star H2 bare FC >= 13 -> LB >= 13
+  Declarations: 10, First-gate cases checked: 0
+  Rules: {'BASE_NON_RO': 2, 'SPLIT_2': 2, 'REDUCE_UNIT': 2, 'PIN_1': 1, 'REDUCE_RO_COMP': 1, 'REDUCE_DUP': 1, 'F1_PAIR_CASCADE': 1}
+VERIFIED OK [free_complement]: Bridge-C4 Star H3 bare FC >= 20 -> LB >= 20
+  Declarations: 18, First-gate cases checked: 0
+  Rules: {'BASE_NON_RO': 2, 'SPLIT_2': 3, 'REDUCE_UNIT': 4, 'PIN_1': 3, 'REDUCE_RO_COMP': 2, 'REDUCE_DUP': 2, 'F1_PAIR_CASCADE': 2}
+VERIFIED OK [free_complement]: Prism Y3 + 2 pend(0,1) FC >= 25 -> LB >= 25
+  Declarations: 776, First-gate cases checked: 11492
+  Rules: {'BASE_E2_COLLAPSE': 17, 'PIN_1': 333, 'BASE_NON_RO': 28, 'BASE_ESS': 9, 'F1_PAIR_CASCADE': 23, 'REDUCE_DUP': 60, 'SPLIT_2': 77, 'REDUCE_UNIT': 155, 'FIRST_GATE': 73, 'REDUCE_RO_COMP': 1}
+VERIFIED OK [free_complement]: Mobius M3 + 2 opp pend(0,1) FC >= 25 -> LB >= 25
+  Declarations: 370, First-gate cases checked: 6708
+  Rules: {'BASE_E2_COLLAPSE': 12, 'PIN_1': 163, 'BASE_NON_RO': 19, 'SPLIT_2': 41, 'REDUCE_UNIT': 63, 'FIRST_GATE': 38, 'BASE_ESS': 3, 'F1_PAIR_CASCADE': 9, 'REDUCE_DUP': 22}
+VERIFIED OK [free_complement]: Mobius M3 + 2 same pend(0,2) FC >= 26 -> LB >= 26
+  Declarations: 1409, First-gate cases checked: 34560
+  Rules: {'BASE_E2_COLLAPSE': 15, 'PIN_1': 670, 'BASE_NON_RO': 20, 'SPLIT_2': 127, 'REDUCE_UNIT': 202, 'FIRST_GATE': 142, 'BASE_ESS': 3, 'F1_PAIR_CASCADE': 22, 'REDUCE_DUP': 208}
+VERIFIED OK [free_complement]: Fork_2(F3) imbalance-2 FC >= 22 -> LB >= 22
+  Declarations: 144, First-gate cases checked: 1032
+  Rules: {'BASE_E2_COLLAPSE': 3, 'PIN_1': 46, 'REDUCE_UNIT': 31, 'BASE_NON_RO': 15, 'SPLIT_2': 19, 'REDUCE_DUP': 12, 'BASE_ESS': 3, 'F1_PAIR_CASCADE': 9, 'FIRST_GATE': 6}
+VERIFIED OK [free_complement]: D_same(F3) imbalance-2 FC >= 22 -> LB >= 22
+  Declarations: 188, First-gate cases checked: 1788
+  Rules: {'BASE_NON_RO': 12, 'SPLIT_2': 24, 'PIN_1': 84, 'REDUCE_UNIT': 23, 'BASE_ESS': 3, 'F1_PAIR_CASCADE': 10, 'REDUCE_DUP': 20, 'FIRST_GATE': 9, 'BASE_E2_COLLAPSE': 3}
+VERIFIED OK [free_complement]: Fork_3(F3) imbalance-3 FC >= 25 -> LB >= 25
+  Declarations: 228, First-gate cases checked: 3028
+  Rules: {'BASE_NON_RO': 15, 'BASE_ESS': 3, 'F1_PAIR_CASCADE': 12, 'REDUCE_UNIT': 57, 'PIN_1': 74, 'FIRST_GATE': 16, 'SPLIT_2': 27, 'BASE_E2_COLLAPSE': 4, 'REDUCE_DUP': 19, 'REDUCE_RO_COMP': 1}
+VERIFIED OK [free_complement]: T3(F3) imbalance-3 FC >= 25 -> LB >= 25
+  Declarations: 501, First-gate cases checked: 5388
+  Rules: {'BASE_NON_RO': 17, 'SPLIT_2': 60, 'PIN_1': 208, 'REDUCE_UNIT': 96, 'BASE_ESS': 3, 'F1_PAIR_CASCADE': 30, 'REDUCE_DUP': 58, 'FIRST_GATE': 24, 'BASE_E2_COLLAPSE': 4, 'REDUCE_RO_COMP': 1}
+VERIFIED OK [free_complement]: Fork_2(F4) imbalance-2 FC >= 29 -> LB >= 29
+  Declarations: 921, First-gate cases checked: 9720
+  Rules: {'BASE_NON_RO': 24, 'SPLIT_2': 119, 'PIN_1': 368, 'F1_PAIR_CASCADE': 52, 'BASE_ESS': 3, 'REDUCE_UNIT': 205, 'FIRST_GATE': 45, 'REDUCE_RO_COMP': 7, 'REDUCE_DUP': 93, 'BASE_E2_COLLAPSE': 5}
+
+ALL ROUND-3 STANDALONE PYTHON VERIFIERS PASSED WITH EXIT CODE 0!

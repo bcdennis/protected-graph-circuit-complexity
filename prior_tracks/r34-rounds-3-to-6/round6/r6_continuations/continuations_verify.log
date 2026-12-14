@@ -1,0 +1,49 @@
+=== R34 Round-6 Continuations Verifier ===
+Target dir    : /home/bcdennis/.gemini/antigravity/brain/2cbec655-a7e3-42bb-9ad4-039f6e29b772/scratch/r6_continuations
+Mode          : FULL (all 6 CUs + all 24 items)
+Indexed files : 2610 entries, 5 verified log bundle hashes
+
+[FAIL] CU1_lean4_and_journal.md: 5/5 sections | 6 items ['2.5', '3.2', '4.4', '4.5', '5.2', '5.3'] | 30 abs paths | 22 SHA-256s | 9 errors
+[PASS] CU2_mask_hoisting_and_tightness.md: 5/5 sections | 6 items ['2.4', '3.4', '4.1', '5.1', '6.2', '6.4'] | 25 abs paths | 24 SHA-256s | 0 errors
+[PASS] CU3_q4_lp_potential_petersen.md: 5/5 sections | 5 items ['2.1', '2.6', '4.2', '5.3', '6.3'] | 22 abs paths | 15 SHA-256s | 0 errors
+[PASS] CU4_full_b2_xor_and_separations.md: 5/5 sections | 6 items ['2.3', '2.6', '3.1', '4.3', '5.3', '6.1'] | 30 abs paths | 17 SHA-256s | 0 errors
+[PASS] CU5_q3_fc_and_lrat_structure.md: 5/5 sections | 4 items ['2.2', '3.3', '4.1', '5.4'] | 33 abs paths | 24 SHA-256s | 0 errors
+[PASS] CU6_asymptotic_delta2_ratios.md: 5/5 sections | 2 items ['2.5', '6.5'] | 31 abs paths | 17 SHA-256s | 0 errors
+
+=== 24-Item Traceability Matrix ===
+  2.1  -> CU3
+  2.2  -> CU5
+  2.3  -> CU4
+  2.4  -> CU2
+  2.5  -> CU1, CU6
+  2.6  -> CU3, CU4
+  3.1  -> CU4
+  3.2  -> CU1
+  3.3  -> CU5
+  3.4  -> CU2
+  4.1  -> CU2, CU5
+  4.2  -> CU3
+  4.3  -> CU4
+  4.4  -> CU1
+  4.5  -> CU1
+  5.1  -> CU2
+  5.2  -> CU1
+  5.3  -> CU1, CU3, CU4
+  5.4  -> CU5
+  6.1  -> CU4
+  6.2  -> CU2
+  6.3  -> CU3
+  6.4  -> CU2
+  6.5  -> CU6
+
+=== Summary ===
+FAILED with 9 error(s):
+  - CU1_lean4_and_journal.md:31: absolute path does not exist on disk: '/home/bcdennis/.elan/bin'
+  - CU1_lean4_and_journal.md:32: absolute path does not exist on disk: '/home/bcdennis/.elan/bin/lean'
+  - CU1_lean4_and_journal.md:33: absolute path does not exist on disk: '/home/bcdennis/.elan/bin/lake'
+  - CU1_lean4_and_journal.md:33: absolute path does not exist on disk: '/home/bcdennis/.elan/bin/elan'
+  - CU1_lean4_and_journal.md:34: absolute path does not exist on disk: '/home/bcdennis/.elan/bin'
+  - CU1_lean4_and_journal.md:200: absolute path does not exist on disk: '/home/bcdennis/.elan/bin'
+  - CU1_lean4_and_journal.md:237: absolute path does not exist on disk: '/home/bcdennis/.elan/bin/lean'
+  - CU1_lean4_and_journal.md:237: absolute path does not exist on disk: '/home/bcdennis/.elan/bin/lake'
+  - CU1_lean4_and_journal.md:237: absolute path does not exist on disk: '/home/bcdennis/.elan/bin'
