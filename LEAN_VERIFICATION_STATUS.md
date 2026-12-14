@@ -1,8 +1,8 @@
-# Lean 4 Verification Ledger (`221` Pure Lean 4.36.0 Theorems)
+# Lean 4 Verification Ledger (`249` Pure Lean 4.36.0 Headline Theorems)
 
 **Standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
-## 1. Pure Lean 4.36.0 Kernel Proofs (`221` Axiom-Checked Headline Theorems)
+## 1. Pure Lean 4.36.0 Kernel Proofs (`249` Axiom-Checked Headline Theorems)
 
 | Audit File | Theorems | Scope |
 |---|---:|---|
@@ -11,12 +11,14 @@
 | [`lean/fc_kernel/FcKernel/Phase4AxiomCheck.lean`](lean/fc_kernel/FcKernel/Phase4AxiomCheck.lean) | 49 | Universal Disjoint-`NON_RO`, Theorems 6–10 (all pseudoforests/unicyclic, roses, barbells, $d \ge 3$ hubs), Monotone 5-Gate Dichotomy, Kupitz 1-NOT Isolation & `C(S_4) >= 48` / `50`, Direct-Sum `P(A)`, Double-Pendant Parity UBs, `Oct^+`, `K_{3,4}^+`, `W_6^+`, `Petersen^+ = 34`, `PriorCerts` |
 | [`lean/fc_kernel/FcKernel/Phase5AxiomCheck.lean`](lean/fc_kernel/FcKernel/Phase5AxiomCheck.lean) | 53 | Exact Fanout-1 Cascade Threshold $F(r)$ (LB + tight DAG), $2r$ Semantic Cascade + JNC IFF, All Bare Cycles $C_n$ & Bare Paths $P_n$, `BASE_E2_COLLAPSE`, Attachment Zoo & Bridge-$C_4$ $7/8$ separation, Bare Spiders $2/3$ & Radius-2 Trees, **Full-$B_2$ (`XOR`) $\delta \ge 2$ $> 1/2$ barrier**, Clique Corona $\delta=1 \to 0$, $C_4$ read-once uniqueness, Prism/Möbius Parity Twist Dichotomy, `MON_OR_UNIT_PIVOT` soundness, Even-Cycle Petals `+5q-1`, $K_{2,5}^+=24$, $B_5^+=26$, $K_{2,m}^+ \ge 4m+4$, $B_m^+ \ge 4m+6$ |
 | [`lean/fc_kernel/FcKernel/Phase6AxiomCheck.lean`](lean/fc_kernel/FcKernel/Phase6AxiomCheck.lean) | 52 | **Full Corollary 10A** (ALL $K_4 \cdot T$ for any rooted tree $T$ at any vertex of $K_4$, replaying `K4_{4,5}w0_x0`), **17th & 18th Polyhedra** (`(Q_3+space diag)^+ = 29`, `(Q_3+face diag)^+ = 29` — closing **18/18** polyhedra), **All 8/8 Connected Cubic Graphs $n \le 8$** in $B_{\mathrm{mon}}$ (incl. `Wagner M_8 = 19` and 3 other 8v cubics), bare `Diamond = 7`, `K_4 = 9`, `Two_C4_bridge = 11 < 13`, 4 LRAT base-LB certs, **Proven-Sound `S_4` Certificate Checker** (`checkS4FcCert_sound`, `checkS4MonCert_sound`, `s4_counted_not_ge_50_of_checked_certs`), **Proven-Sound RUP/LRAT Checker & Circuit Bridge** (`checkLrat_sound`, `circuit_encoding_unsat_implies_lb`, `orbit_lrat_unsat_implies_*`) |
+| [`lean/universe_p_vs_np_mcsp/AxiomCheck.lean`](lean/universe_p_vs_np_mcsp/AxiomCheck.lean) | 28 *(151 public)* | **Proof Complexity & MCSP Foundation**: unconditional exact finite integer Ben-Sasson–Wigderson (2001) width-size theorem (`bsw_width_size_nat`, `bsw_exp_size_lower_bound`), Atserias–Dalmau (2008) pebble game (`atserias_dalmau_width_game`), parameterized 3-regular Tseitin expander exponential Resolution lower bound (`tseitin_expander_width_lb`, `tseitin_expander_exp_res_lb`, `tseitin_unsat`), concrete **Petersen graph** instantiation (`petersen_expansion_4`, `petersen_tseitin_width_lb` giving width $\ge 5$, `petersen_tseitin_res_lb`), $O(1)$ array-backed LRAT soundness (`checkLratFast_sound`), plus 6 kernel-checked invalid-proof rejection `rfl` self-tests (`4` Resolution + `2` LRAT) |
 
-## 2. Compiled Proven-Sound Lean 4 Binary Execution (Zero Python in TCB)
+## 2. Compiled Proven-Sound Lean 4 Binary Execution
 
 | Item | Verification Method & TCB Boundary | Location |
 |---|---|---|
 | `50 ≤ C(S_4) ≤ 56` (`cert_s4_fc48.jsonl` & `cert_s4_mon49.jsonl`, `211,640` decls each, `506 MB` total) | Step checkers (`checkS4FcStep_sound`, `checkS4MonStep_sound`) and assembly (`s4_counted_not_ge_50_of_checked_certs`) are **100% pure Lean 4 kernel proved**. Both real 253 MB certificates (`SHA-256` verified) pass the compiled native Lean 4 executable `lake exe check_s4_cert` in **`18.4s`** (`1,341,372` FC + `670,686` MON `FIRST_GATE` cases, zero Python in TCB; execution trusts Lean's C compiler + `P6_CheckS4Main` JSONL parser rather than kernel `rfl`). | [`lean/fc_kernel/FcKernel/P6_S4Checker.lean`](lean/fc_kernel/FcKernel/P6_S4Checker.lean), [`lean/fc_kernel/P6_CheckS4Main.lean`](lean/fc_kernel/P6_CheckS4Main.lean) |
+| `MCSP(n=4, s)` Proof-Complexity Lab (`61/61` UNSAT LRAT proofs across `17` canonical NPN-4 classes spanning $C_{B_2} \in \{2..7\}$, `264,183` LRAT steps, `9,192,209` hints) | Checker soundness (`checkLratFast_sound`) is **100% pure Lean 4 kernel proved**. All `61` UNSAT LRAT proofs emitted by `mcsp_cdcl_lrat.cpp` pass compiled native `check_lrat_cert` in **`1.66s`** (`~5.5M hints/s`, max proof width `71` on `Th3_4` at $s=6$); all `17` optimal SAT $B_2$ circuit witnesses match their truth tables; `3/3` tampered MCSP LRAT forgeries are rejected at runtime. Execution TCB: Lean C compiler/runtime, `CheckLratMain` ByteArray parser, and Python SSV $B_2$ SAT encoding (`mcsp_proof_lab.py`). | [`lean/universe_p_vs_np_mcsp/LratChecker.lean`](lean/universe_p_vs_np_mcsp/LratChecker.lean), [`lean/universe_p_vs_np_mcsp/CheckLratMain.lean`](lean/universe_p_vs_np_mcsp/CheckLratMain.lean), [`lean/universe_p_vs_np_mcsp/mcsp_proof_results.json`](lean/universe_p_vs_np_mcsp/mcsp_proof_results.json) |
 
 ## 3. Remaining External Execution Boundary
 

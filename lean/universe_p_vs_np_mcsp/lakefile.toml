@@ -1,0 +1,19 @@
+name = "universe_p_vs_np_mcsp"
+version = "0.1.0"
+defaultTargets = ["BswWidthSize", "WidthGame", "LratChecker", "AxiomCheck", "check_lrat_cert"]
+
+[[lean_lib]]
+name = "BswWidthSize"
+
+[[lean_lib]]
+name = "WidthGame"
+
+[[lean_lib]]
+name = "LratChecker"
+
+[[lean_lib]]
+name = "AxiomCheck"
+
+[[lean_exe]]
+name = "check_lrat_cert"
+root = "CheckLratMain"

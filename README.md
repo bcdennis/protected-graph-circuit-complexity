@@ -4,7 +4,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 
 - **Bases:** $B$ = free-complement De Morgan (`AND`/`OR`, free `NOT`), $C$ = counted `AND`/`OR`/`NOT`, $B_{\mathrm{mon}}$ = monotone `AND`/`OR`, $B_2$ = all 16 binary gates (incl. `XOR`/`XNOR`).
 - **Matching bound:** $\Phi(G) = 2|E| + |V| - 1 - \nu(G)$ for protected graphs $G^+$ ($S = V$); $\mathrm{UB}_{\mathrm{match}}(G) = 2|E| - 1 - \nu(G)$ for bare graphs ($S = \emptyset$).
-- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **221 axiom-clean theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **249 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
 ---
 
@@ -52,6 +52,17 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 | **Proven-Sound `S_4` Certificate Checker** | `checkS4FcCert_sound`, `checkS4MonCert_sound`, `s4_counted_not_ge_50_of_checked_certs` | $B, C, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`P6_S4Checker.lean`](lean/fc_kernel/FcKernel/P6_S4Checker.lean), [`P6_CheckS4Main.lean`](lean/fc_kernel/P6_CheckS4Main.lean) |
 | **Proven-Sound RUP/LRAT Checker & Circuit Bridge** | `checkLrat_sound`, `circuit_encoding_unsat_implies_lb`, `orbit_lrat_unsat_implies_*` | $B, B_{\mathrm{mon}}$ | ✅ **Lean 4** | [`P6_LratChecker.lean`](lean/fc_kernel/FcKernel/P6_LratChecker.lean) |
 
+### Proof Complexity & Meta-Complexity (`MCSP`)
+
+| Theorem / Artifact | Statement / Result | System / Basis | Verification | Proof |
+|---|---|---|---|---|
+| **Ben-Sasson–Wigderson (2001) Width-Size** | Exact `Nat` bound: $(2N - d)^r \cdot \mathrm{fatCount}(\Pi, d) < (2N)^r \implies \mathrm{minResWidth}(F) \le \max(k, d) + r$ (`bsw_width_size_nat`, `bsw_exp_size_lower_bound`) | Resolution | ✅ **Lean 4** | [`BswWidthSize.lean`](lean/universe_p_vs_np_mcsp/BswWidthSize.lean) |
+| **Atserias–Dalmau (2008) Pebble Width Game** | `DuplicatorWins F w → minResWidthGt F w` (`atserias_dalmau_width_game`) | Resolution | ✅ **Lean 4** | [`WidthGame.lean`](lean/universe_p_vs_np_mcsp/WidthGame.lean) |
+| **3-Regular Tseitin Expander Exp Resolution LB** | Connected 3-regular $G$ with subcritical expansion $c$: $\mathrm{width} > c$ & $(2|E|)^r \le (2|E|-d)^r |\Pi|$ (`tseitin_expander_exp_res_lb`) | Resolution | ✅ **Lean 4** | [`WidthGame.lean`](lean/universe_p_vs_np_mcsp/WidthGame.lean) |
+| **Petersen Graph Tseitin Instantiation** | 10v, 15e, 3-regular, expansion $> 4 \implies \mathrm{minResWidth} \ge 5$, $30 \le 27 \cdot \mathrm{fatCount}(\Pi, 3)$ (`petersen_tseitin_width_lb`, `petersen_tseitin_res_lb`) | Resolution | ✅ **Lean 4** | [`WidthGame.lean`](lean/universe_p_vs_np_mcsp/WidthGame.lean) |
+| **Fast $O(1)$ Array-Backed LRAT Verifier** | `checkLratFast_sound` + 6 kernel invalid-proof rejection tests (`4` Res + `2` LRAT) | RUP / LRAT | ✅ **Lean 4** | [`LratChecker.lean`](lean/universe_p_vs_np_mcsp/LratChecker.lean), [`CheckLratMain.lean`](lean/universe_p_vs_np_mcsp/CheckLratMain.lean) |
+| **`MCSP(n=4, s)` Proof-Complexity Lab** | 17 canonical NPN-4 classes ($C_{B_2} \in \{2..7\}$, incl. 3 max $C_{B_2}=7$): **61/61 UNSAT** (`264,183` LRAT steps, `9,192,209` hints, max $W=71$ on `Th3_4` at $s=6$), **17/17 SAT** witnesses, **3/3** forged-proof rejections | Full $B_2$ / LRAT | ✅ **Lean 4 Proven-Sound Binary** (`check_lrat_cert`, `1.66s`) | [`mcsp_proof_lab.py`](lean/universe_p_vs_np_mcsp/mcsp_proof_lab.py), [`mcsp_proof_results.json`](lean/universe_p_vs_np_mcsp/mcsp_proof_results.json) |
+
 ### Exact Polyhedra, Cubes, Cubics & R34 Benchmarks
 
 | Graph / Function | Vars | Exact / Bound | Basis | Verification | Proof |
@@ -83,6 +94,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 - **[`LEAN_VERIFICATION_STATUS.md`](LEAN_VERIFICATION_STATUS.md)** — Exact theorem-by-theorem Lean 4 kernel vs. compiled Lean checker vs. external replay ledger.
 - **[`lean/fc_ladder/`](lean/fc_ladder/)** — Pure Lean 4.36.0 project: all-$k$ Kupitz ladders, Star-Attachment, all Forests/Trees ([`AxiomCheck.lean`](lean/fc_ladder/AxiomCheck.lean)).
 - **[`lean/fc_kernel/`](lean/fc_kernel/)** — Pure Lean 4.36.0 project: reflective `FC` kernel, Theorems 1–10, full Corollary 10A ($K_4 \cdot T$), all 18/18 exact polyhedra, all 8/8 connected cubics $n \le 8$, `COVER(Q_3)=19`, Rounds 3–5 theorems, proven-sound `S_4` & LRAT checkers, and native `check_s4_cert` binary.
+- **[`lean/universe_p_vs_np_mcsp/`](lean/universe_p_vs_np_mcsp/)** — Standalone pure Lean 4.36.0 project: Ben-Sasson–Wigderson width-size theorem, Atserias–Dalmau pebble game, 3-regular Tseitin expander exponential Resolution lower bound + Petersen instantiation, fast $O(1)$ proven-sound `check_lrat_cert` binary, and offline `MCSP(n=4, s)` proof-complexity lab ([`AxiomCheck.lean`](lean/universe_p_vs_np_mcsp/AxiomCheck.lean)).
 - **[`docs/`](docs/)** — Self-contained mathematical writeups and adversarial audit report ([`AUDIT_REPORT.md`](docs/AUDIT_REPORT.md)).
 - **[`verifiers/`](verifiers/)** — Zero-dependency Python 3 verifiers, C++ proof exporters, and 314.8B-circuit falsification suite ([`fp_hunter.cpp`](verifiers/audit/fp_hunter.cpp)).
 - **[`prior_tracks/`](prior_tracks/)** — Consolidated standalone suites:
@@ -106,6 +118,11 @@ lake --dir lean/fc_kernel env lean lean/fc_kernel/FcKernel/Phase5AxiomCheck.lean
 # Build & run the formally proven-sound native Lean 4 S_4 certificate checker (~18s on both 253 MB certs):
 lake --dir lean/fc_kernel build check_s4_cert
 lake --dir lean/fc_kernel exe check_s4_cert cert_s4_fc48.jsonl cert_s4_mon49.jsonl
+
+# Proof Complexity & MCSP(n=4, s) Lab (BSW, Atserias-Dalmau, Tseitin, Petersen, check_lrat_cert):
+lake --dir lean/universe_p_vs_np_mcsp build
+lake --dir lean/universe_p_vs_np_mcsp env lean lean/universe_p_vs_np_mcsp/AxiomCheck.lean
+python3 lean/universe_p_vs_np_mcsp/mcsp_proof_lab.py
 ```
 
 ### Optional Large Pure-Kernel Lean Certs (`v1.1.0` & `v1.2.0` Releases)

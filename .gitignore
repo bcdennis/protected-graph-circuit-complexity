@@ -16,6 +16,7 @@ verifiers/climber/export_batch1_polyhedra
 verifiers/climber/export_batch2_recursive
 verifiers/climber/export_batch3_k4t_and_compact
 verifiers/audit/fp_hunter
+lean/universe_p_vs_np_mcsp/mcsp_cdcl_lrat
 
 # Large raw Batch 1-3 cert dirs (distributed via v1.0.0 GitHub Release tarball)
 verifiers/climber/certs_batch1/
