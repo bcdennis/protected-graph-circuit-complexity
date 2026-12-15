@@ -1,0 +1,1454 @@
+{
+  "metadata": {
+    "track": "Sunshot 2 Track 2: 32-Core C++20 Non-CW_q Base Tensor Searcher & Laser-Method Explorer",
+    "omp_threads": 32,
+    "elapsed_seconds": 11.2972,
+    "field": "F_2[eps]",
+    "cw_f2_minimal_error_degree_theorem": {
+      "minimal_h_over_F2": 3,
+      "minimal_h_over_Q_and_F4": 2,
+      "cw1_exhaustive_h2_rank1_checked": 1436827,
+      "cw1_exhaustive_h2_solutions_over_F2": 0,
+      "note": "Over F_2[eps], the dot product on the even-weight subspace E in F_2^{q+1} is degenerate (q odd) or alternating (q even), obstructing h=2 for CW_q; universal CW90 degeneration succeeds with 0 mismatches at h=3 for all q=1..8."
+    }
+  },
+  "verifier_negative_self_tests": [
+    {"test": "corrupted_strassen_bitflip", "mismatches": 4, "rejected": true},
+    {"test": "corrupted_schonhage_drop_term17", "mismatches": 16, "rejected": true},
+    {"test": "corrupted_schonhage_eps_shift", "mismatches": 4, "rejected": true},
+    {"test": "corrupted_cw5_drop_cancel", "mismatches": 5, "rejected": true}
+  ],
+  "schonhage_family_sweep": {
+    "optimal_pair": {"m": 4, "n": 4, "p": 9, "r": 17, "tau": 2.547992912},
+    "entries": [
+      {"m": 2, "n": 2, "p": 1, "r": 5, "h": 2, "na": 3, "nb": 3, "nc": 5, "mismatches": 0, "tau": 3.000000000},
+      {"m": 2, "n": 3, "p": 2, "r": 7, "h": 2, "na": 4, "nb": 5, "nc": 7, "mismatches": 0, "tau": 2.734163289},
+      {"m": 2, "n": 4, "p": 3, "r": 9, "h": 2, "na": 5, "nb": 7, "nc": 9, "mismatches": 0, "tau": 2.665760369},
+      {"m": 2, "n": 5, "p": 4, "r": 11, "h": 2, "na": 6, "nb": 9, "nc": 11, "mismatches": 0, "tau": 2.643682987},
+      {"m": 2, "n": 6, "p": 5, "r": 13, "h": 2, "na": 7, "nb": 11, "nc": 13, "mismatches": 0, "tau": 2.637097580},
+      {"m": 2, "n": 7, "p": 6, "r": 15, "h": 2, "na": 8, "nb": 13, "nc": 15, "mismatches": 0, "tau": 2.636706468},
+      {"m": 2, "n": 8, "p": 7, "r": 17, "h": 2, "na": 9, "nb": 15, "nc": 17, "mismatches": 0, "tau": 2.639020925},
+      {"m": 3, "n": 3, "p": 4, "r": 10, "h": 2, "na": 7, "nb": 7, "nc": 10, "mismatches": 0, "tau": 2.593883338},
+      {"m": 3, "n": 4, "p": 6, "r": 13, "h": 2, "na": 9, "nb": 10, "nc": 13, "mismatches": 0, "tau": 2.565338250},
+      {"m": 3, "n": 5, "p": 8, "r": 16, "h": 2, "na": 11, "nb": 13, "nc": 16, "mismatches": 0, "tau": 2.561495325},
+      {"m": 3, "n": 6, "p": 10, "r": 19, "h": 2, "na": 13, "nb": 16, "nc": 19, "mismatches": 0, "tau": 2.565066289},
+      {"m": 3, "n": 7, "p": 12, "r": 22, "h": 2, "na": 15, "nb": 19, "nc": 22, "mismatches": 0, "tau": 2.571058701},
+      {"m": 3, "n": 8, "p": 14, "r": 25, "h": 2, "na": 17, "nb": 22, "nc": 25, "mismatches": 0, "tau": 2.577726784},
+      {"m": 4, "n": 4, "p": 9, "r": 17, "h": 2, "na": 13, "nb": 13, "nc": 17, "mismatches": 0, "tau": 2.547992912},
+      {"m": 4, "n": 5, "p": 12, "r": 21, "h": 2, "na": 16, "nb": 17, "nc": 21, "mismatches": 0, "tau": 2.548626228},
+      {"m": 4, "n": 6, "p": 15, "r": 25, "h": 2, "na": 19, "nb": 21, "nc": 25, "mismatches": 0, "tau": 2.554330645},
+      {"m": 4, "n": 7, "p": 18, "r": 29, "h": 2, "na": 22, "nb": 25, "nc": 29, "mismatches": 0, "tau": 2.561444609},
+      {"m": 4, "n": 8, "p": 21, "r": 33, "h": 2, "na": 25, "nb": 29, "nc": 33, "mismatches": 0, "tau": 2.568735041},
+      {"m": 5, "n": 5, "p": 16, "r": 26, "h": 2, "na": 21, "nb": 21, "nc": 26, "mismatches": 0, "tau": 2.550687410},
+      {"m": 5, "n": 6, "p": 20, "r": 31, "h": 2, "na": 25, "nb": 26, "nc": 31, "mismatches": 0, "tau": 2.556838885},
+      {"m": 5, "n": 7, "p": 24, "r": 36, "h": 2, "na": 29, "nb": 31, "nc": 36, "mismatches": 0, "tau": 2.564020301},
+      {"m": 5, "n": 8, "p": 28, "r": 41, "h": 2, "na": 33, "nb": 36, "nc": 41, "mismatches": 0, "tau": 2.571217346},
+      {"m": 6, "n": 6, "p": 25, "r": 37, "h": 2, "na": 31, "nb": 31, "nc": 37, "mismatches": 0, "tau": 2.562940566},
+      {"m": 6, "n": 7, "p": 30, "r": 43, "h": 2, "na": 36, "nb": 37, "nc": 43, "mismatches": 0, "tau": 2.569906813},
+      {"m": 6, "n": 8, "p": 35, "r": 49, "h": 2, "na": 41, "nb": 43, "nc": 49, "mismatches": 0, "tau": 2.576836701},
+      {"m": 7, "n": 7, "p": 36, "r": 50, "h": 2, "na": 43, "nb": 43, "nc": 50, "mismatches": 0, "tau": 2.576581848},
+      {"m": 7, "n": 8, "p": 42, "r": 57, "h": 2, "na": 49, "nb": 50, "nc": 57, "mismatches": 0, "tau": 2.583210720},
+      {"m": 8, "n": 8, "p": 49, "r": 65, "h": 2, "na": 57, "nb": 57, "nc": 65, "mismatches": 0, "tau": 2.589546720}
+    ]
+  },
+  "verified_degenerations": [
+    {
+      "name": "Strassen_<2,2,2>",
+      "family": "strassen",
+      "notes": "Exact F_2 bilinear rank-7 algorithm for <2,2,2> (h=0)",
+      "na": 4, "nb": 4, "nc": 4, "r": 7, "h": 0,
+      "blocks": [[2,2,2]],
+      "target_nnz": 8, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.807354922,
+      "terms": [
+        {"u": [[0,1],[3,1]], "v": [[0,1],[3,1]], "w": [[0,1],[3,1]]},
+        {"u": [[2,1],[3,1]], "v": [[0,1]], "w": [[2,1],[3,1]]},
+        {"u": [[0,1]], "v": [[1,1],[3,1]], "w": [[1,1],[3,1]]},
+        {"u": [[3,1]], "v": [[0,1],[2,1]], "w": [[0,1],[2,1]]},
+        {"u": [[0,1],[1,1]], "v": [[3,1]], "w": [[0,1],[1,1]]},
+        {"u": [[0,1],[2,1]], "v": [[0,1],[1,1]], "w": [[3,1]]},
+        {"u": [[1,1],[3,1]], "v": [[2,1],[3,1]], "w": [[0,1]]}
+      ]
+    },
+    {
+      "name": "Schonhage_<2,1,2>_plus_<1,1,1>",
+      "family": "schonhage",
+      "notes": "Exact F_2[eps] degree-2 degeneration of <2,1,2> (+) <1,1,1> of border rank 5",
+      "na": 3, "nb": 3, "nc": 5, "r": 5, "h": 2,
+      "blocks": [[2,1,2], [1,1,1]],
+      "target_nnz": 5, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 3.000000000,
+      "terms": [
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[0,4],[4,1]]},
+        {"u": [[0,1]], "v": [[1,1],[2,2]], "w": [[1,4],[4,1]]},
+        {"u": [[1,1],[2,2]], "v": [[0,1]], "w": [[2,4],[4,1]]},
+        {"u": [[1,1]], "v": [[1,1]], "w": [[3,4],[4,1]]},
+        {"u": [[0,1],[1,1]], "v": [[0,1],[1,1]], "w": [[4,1]]}
+      ]
+    },
+    {
+      "name": "Schonhage_<3,1,3>_plus_<1,4,1>",
+      "family": "schonhage",
+      "notes": "Exact F_2[eps] degree-2 degeneration of <3,1,3> (+) <1,4,1> of border rank 10",
+      "na": 7, "nb": 7, "nc": 10, "r": 10, "h": 2,
+      "blocks": [[3,1,3], [1,4,1]],
+      "target_nnz": 13, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.593883338,
+      "terms": [
+        {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[0,4],[9,1]]},
+        {"u": [[0,1],[4,2]], "v": [[1,1],[4,2]], "w": [[1,4],[9,1]]},
+        {"u": [[0,1]], "v": [[2,1],[3,2],[4,2]], "w": [[2,4],[9,1]]},
+        {"u": [[1,1],[5,2]], "v": [[0,1],[5,2]], "w": [[3,4],[9,1]]},
+        {"u": [[1,1],[6,2]], "v": [[1,1],[6,2]], "w": [[4,4],[9,1]]},
+        {"u": [[1,1]], "v": [[2,1],[5,2],[6,2]], "w": [[5,4],[9,1]]},
+        {"u": [[2,1],[3,2],[5,2]], "v": [[0,1]], "w": [[6,4],[9,1]]},
+        {"u": [[2,1],[4,2],[6,2]], "v": [[1,1]], "w": [[7,4],[9,1]]},
+        {"u": [[2,1]], "v": [[2,1]], "w": [[8,4],[9,1]]},
+        {"u": [[0,1],[1,1],[2,1]], "v": [[0,1],[1,1],[2,1]], "w": [[9,1]]}
+      ]
+    },
+    {
+      "name": "Schonhage_<3,1,4>_plus_<1,6,1>",
+      "family": "schonhage",
+      "notes": "Exact F_2[eps] degree-2 degeneration of <3,1,4> (+) <1,6,1> of border rank 13",
+      "na": 9, "nb": 10, "nc": 13, "r": 13, "h": 2,
+      "blocks": [[3,1,4], [1,6,1]],
+      "target_nnz": 18, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.565338250,
+      "terms": [
+        {"u": [[0,1],[3,2]], "v": [[0,1],[4,2]], "w": [[0,4],[12,1]]},
+        {"u": [[0,1],[4,2]], "v": [[1,1],[5,2]], "w": [[1,4],[12,1]]},
+        {"u": [[0,1],[5,2]], "v": [[2,1],[6,2]], "w": [[2,4],[12,1]]},
+        {"u": [[0,1]], "v": [[3,1],[4,2],[5,2],[6,2]], "w": [[3,4],[12,1]]},
+        {"u": [[1,1],[6,2]], "v": [[0,1],[7,2]], "w": [[4,4],[12,1]]},
+        {"u": [[1,1],[7,2]], "v": [[1,1],[8,2]], "w": [[5,4],[12,1]]},
+        {"u": [[1,1],[8,2]], "v": [[2,1],[9,2]], "w": [[6,4],[12,1]]},
+        {"u": [[1,1]], "v": [[3,1],[7,2],[8,2],[9,2]], "w": [[7,4],[12,1]]},
+        {"u": [[2,1],[3,2],[6,2]], "v": [[0,1]], "w": [[8,4],[12,1]]},
+        {"u": [[2,1],[4,2],[7,2]], "v": [[1,1]], "w": [[9,4],[12,1]]},
+        {"u": [[2,1],[5,2],[8,2]], "v": [[2,1]], "w": [[10,4],[12,1]]},
+        {"u": [[2,1]], "v": [[3,1]], "w": [[11,4],[12,1]]},
+        {"u": [[0,1],[1,1],[2,1]], "v": [[0,1],[1,1],[2,1],[3,1]], "w": [[12,1]]}
+      ]
+    },
+    {
+      "name": "Schonhage_<4,1,4>_plus_<1,9,1>",
+      "family": "schonhage",
+      "notes": "Exact F_2[eps] degree-2 degeneration of <4,1,4> (+) <1,9,1> of border rank 17",
+      "na": 13, "nb": 13, "nc": 17, "r": 17, "h": 2,
+      "blocks": [[4,1,4], [1,9,1]],
+      "target_nnz": 25, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.547992912,
+      "terms": [
+        {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[0,4],[16,1]]},
+        {"u": [[0,1],[5,2]], "v": [[1,1],[5,2]], "w": [[1,4],[16,1]]},
+        {"u": [[0,1],[6,2]], "v": [[2,1],[6,2]], "w": [[2,4],[16,1]]},
+        {"u": [[0,1]], "v": [[3,1],[4,2],[5,2],[6,2]], "w": [[3,4],[16,1]]},
+        {"u": [[1,1],[7,2]], "v": [[0,1],[7,2]], "w": [[4,4],[16,1]]},
+        {"u": [[1,1],[8,2]], "v": [[1,1],[8,2]], "w": [[5,4],[16,1]]},
+        {"u": [[1,1],[9,2]], "v": [[2,1],[9,2]], "w": [[6,4],[16,1]]},
+        {"u": [[1,1]], "v": [[3,1],[7,2],[8,2],[9,2]], "w": [[7,4],[16,1]]},
+        {"u": [[2,1],[10,2]], "v": [[0,1],[10,2]], "w": [[8,4],[16,1]]},
+        {"u": [[2,1],[11,2]], "v": [[1,1],[11,2]], "w": [[9,4],[16,1]]},
+        {"u": [[2,1],[12,2]], "v": [[2,1],[12,2]], "w": [[10,4],[16,1]]},
+        {"u": [[2,1]], "v": [[3,1],[10,2],[11,2],[12,2]], "w": [[11,4],[16,1]]},
+        {"u": [[3,1],[4,2],[7,2],[10,2]], "v": [[0,1]], "w": [[12,4],[16,1]]},
+        {"u": [[3,1],[5,2],[8,2],[11,2]], "v": [[1,1]], "w": [[13,4],[16,1]]},
+        {"u": [[3,1],[6,2],[9,2],[12,2]], "v": [[2,1]], "w": [[14,4],[16,1]]},
+        {"u": [[3,1]], "v": [[3,1]], "w": [[15,4],[16,1]]},
+        {"u": [[0,1],[1,1],[2,1],[3,1]], "v": [[0,1],[1,1],[2,1],[3,1]], "w": [[16,1]]}
+      ]
+    },
+    {
+      "name": "Schonhage_<4,1,5>_plus_<1,12,1>",
+      "family": "schonhage",
+      "notes": "Exact F_2[eps] degree-2 degeneration of <4,1,5> (+) <1,12,1> of border rank 21",
+      "na": 16, "nb": 17, "nc": 21, "r": 21, "h": 2,
+      "blocks": [[4,1,5], [1,12,1]],
+      "target_nnz": 32, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.548626228,
+      "terms": [
+        {"u": [[0,1],[4,2]], "v": [[0,1],[5,2]], "w": [[0,4],[20,1]]},
+        {"u": [[0,1],[5,2]], "v": [[1,1],[6,2]], "w": [[1,4],[20,1]]},
+        {"u": [[0,1],[6,2]], "v": [[2,1],[7,2]], "w": [[2,4],[20,1]]},
+        {"u": [[0,1],[7,2]], "v": [[3,1],[8,2]], "w": [[3,4],[20,1]]},
+        {"u": [[0,1]], "v": [[4,1],[5,2],[6,2],[7,2],[8,2]], "w": [[4,4],[20,1]]},
+        {"u": [[1,1],[8,2]], "v": [[0,1],[9,2]], "w": [[5,4],[20,1]]},
+        {"u": [[1,1],[9,2]], "v": [[1,1],[10,2]], "w": [[6,4],[20,1]]},
+        {"u": [[1,1],[10,2]], "v": [[2,1],[11,2]], "w": [[7,4],[20,1]]},
+        {"u": [[1,1],[11,2]], "v": [[3,1],[12,2]], "w": [[8,4],[20,1]]},
+        {"u": [[1,1]], "v": [[4,1],[9,2],[10,2],[11,2],[12,2]], "w": [[9,4],[20,1]]},
+        {"u": [[2,1],[12,2]], "v": [[0,1],[13,2]], "w": [[10,4],[20,1]]},
+        {"u": [[2,1],[13,2]], "v": [[1,1],[14,2]], "w": [[11,4],[20,1]]},
+        {"u": [[2,1],[14,2]], "v": [[2,1],[15,2]], "w": [[12,4],[20,1]]},
+        {"u": [[2,1],[15,2]], "v": [[3,1],[16,2]], "w": [[13,4],[20,1]]},
+        {"u": [[2,1]], "v": [[4,1],[13,2],[14,2],[15,2],[16,2]], "w": [[14,4],[20,1]]},
+        {"u": [[3,1],[4,2],[8,2],[12,2]], "v": [[0,1]], "w": [[15,4],[20,1]]},
+        {"u": [[3,1],[5,2],[9,2],[13,2]], "v": [[1,1]], "w": [[16,4],[20,1]]},
+        {"u": [[3,1],[6,2],[10,2],[14,2]], "v": [[2,1]], "w": [[17,4],[20,1]]},
+        {"u": [[3,1],[7,2],[11,2],[15,2]], "v": [[3,1]], "w": [[18,4],[20,1]]},
+        {"u": [[3,1]], "v": [[4,1]], "w": [[19,4],[20,1]]},
+        {"u": [[0,1],[1,1],[2,1],[3,1]], "v": [[0,1],[1,1],[2,1],[3,1],[4,1]], "w": [[20,1]]}
+      ]
+    },
+    {
+      "name": "Schonhage_<3,1,4>_plus_<1,5,1>",
+      "family": "schonhage_generalized",
+      "notes": "Exact F_2[eps] degree-2 degeneration of <3,1,4> (+) <1,5,1> of border rank 13",
+      "na": 8, "nb": 9, "nc": 13, "r": 13, "h": 2,
+      "blocks": [[3,1,4], [1,5,1]],
+      "target_nnz": 17, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.637097580
+    },
+    {
+      "name": "Schonhage_<4,1,4>_plus_<1,8,1>",
+      "family": "schonhage_generalized",
+      "notes": "Exact F_2[eps] degree-2 degeneration of <4,1,4> (+) <1,8,1> of border rank 17",
+      "na": 12, "nb": 12, "nc": 17, "r": 17, "h": 2,
+      "blocks": [[4,1,4], [1,8,1]],
+      "target_nnz": 24, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.591776119
+    },
+    {
+      "name": "Schonhage_<4,1,5>_plus_<1,10,1>",
+      "family": "schonhage_generalized",
+      "notes": "Exact F_2[eps] degree-2 degeneration of <4,1,5> (+) <1,10,1> of border rank 21",
+      "na": 14, "nb": 15, "nc": 21, "r": 21, "h": 2,
+      "blocks": [[4,1,5], [1,10,1]],
+      "target_nnz": 30, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.611988121
+    },
+    {
+      "name": "CW_1",
+      "family": "cw",
+      "notes": "Exact universal F_2[eps] border-rank-(q+2) degeneration of big CW_1 at minimal F_2[eps] degree h=3",
+      "na": 3, "nb": 3, "nc": 3, "r": 3, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,1], [1,1,1], [1,1,1]],
+      "target_nnz": 6, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,1],[1,4]], "v": [[0,1],[1,4]], "w": [[0,1],[1,4]]},
+        {"u": [[0,1],[2,8]], "v": [[0,1],[2,8]], "w": [[0,3],[2,8]]}
+      ]
+    },
+    {
+      "name": "CW_2",
+      "family": "cw",
+      "notes": "Exact universal F_2[eps] border-rank-(q+2) degeneration of big CW_2 at minimal F_2[eps] degree h=3",
+      "na": 4, "nb": 4, "nc": 4, "r": 4, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,2], [2,1,1], [1,2,1]],
+      "target_nnz": 9, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,1],[1,4],[2,4]], "v": [[0,1],[1,4],[2,4]], "w": [[0,1],[1,4],[2,4]]},
+        {"u": [[0,1],[3,8]], "v": [[0,1],[3,8]], "w": [[0,1],[3,8]]}
+      ]
+    },
+    {
+      "name": "CW_3",
+      "family": "cw",
+      "notes": "Exact universal F_2[eps] border-rank-(q+2) degeneration of big CW_3 at minimal F_2[eps] degree h=3",
+      "na": 5, "nb": 5, "nc": 5, "r": 5, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,3], [3,1,1], [1,3,1]],
+      "target_nnz": 12, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4]], "v": [[0,1],[1,4],[2,4],[3,4]], "w": [[0,1],[1,4],[2,4],[3,4]]},
+        {"u": [[0,1],[4,8]], "v": [[0,1],[4,8]], "w": [[0,3],[4,8]]}
+      ]
+    },
+    {
+      "name": "CW_4",
+      "family": "cw",
+      "notes": "Exact universal F_2[eps] border-rank-(q+2) degeneration of big CW_4 at minimal F_2[eps] degree h=3",
+      "na": 6, "nb": 6, "nc": 6, "r": 6, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,4], [4,1,1], [1,4,1]],
+      "target_nnz": 15, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,2],[4,4]], "v": [[0,1],[4,2]], "w": [[0,1],[4,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4],[4,4]], "v": [[0,1],[1,4],[2,4],[3,4],[4,4]], "w": [[0,1],[1,4],[2,4],[3,4],[4,4]]},
+        {"u": [[0,1],[5,8]], "v": [[0,1],[5,8]], "w": [[0,1],[5,8]]}
+      ]
+    },
+    {
+      "name": "CW_5",
+      "family": "cw",
+      "notes": "Exact universal F_2[eps] border-rank-(q+2) degeneration of big CW_5 at minimal F_2[eps] degree h=3",
+      "na": 7, "nb": 7, "nc": 7, "r": 7, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,5], [5,1,1], [1,5,1]],
+      "target_nnz": 18, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,2],[4,4]], "v": [[0,1],[4,2]], "w": [[0,1],[4,2]]},
+        {"u": [[0,2],[5,4]], "v": [[0,1],[5,2]], "w": [[0,1],[5,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]], "v": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]], "w": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]]},
+        {"u": [[0,1],[6,8]], "v": [[0,1],[6,8]], "w": [[0,3],[6,8]]}
+      ]
+    },
+    {
+      "name": "CW_6",
+      "family": "cw",
+      "notes": "Exact universal F_2[eps] border-rank-(q+2) degeneration of big CW_6 at minimal F_2[eps] degree h=3",
+      "na": 8, "nb": 8, "nc": 8, "r": 8, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,6], [6,1,1], [1,6,1]],
+      "target_nnz": 21, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,2],[4,4]], "v": [[0,1],[4,2]], "w": [[0,1],[4,2]]},
+        {"u": [[0,2],[5,4]], "v": [[0,1],[5,2]], "w": [[0,1],[5,2]]},
+        {"u": [[0,2],[6,4]], "v": [[0,1],[6,2]], "w": [[0,1],[6,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4]], "v": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4]], "w": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4]]},
+        {"u": [[0,1],[7,8]], "v": [[0,1],[7,8]], "w": [[0,1],[7,8]]}
+      ]
+    },
+    {
+      "name": "CW_7",
+      "family": "cw",
+      "notes": "Exact universal F_2[eps] border-rank-(q+2) degeneration of big CW_7 at minimal F_2[eps] degree h=3",
+      "na": 9, "nb": 9, "nc": 9, "r": 9, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,7], [7,1,1], [1,7,1]],
+      "target_nnz": 24, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,2],[4,4]], "v": [[0,1],[4,2]], "w": [[0,1],[4,2]]},
+        {"u": [[0,2],[5,4]], "v": [[0,1],[5,2]], "w": [[0,1],[5,2]]},
+        {"u": [[0,2],[6,4]], "v": [[0,1],[6,2]], "w": [[0,1],[6,2]]},
+        {"u": [[0,2],[7,4]], "v": [[0,1],[7,2]], "w": [[0,1],[7,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4]], "v": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4]], "w": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4]]},
+        {"u": [[0,1],[8,8]], "v": [[0,1],[8,8]], "w": [[0,3],[8,8]]}
+      ]
+    },
+    {
+      "name": "CW_8",
+      "family": "cw",
+      "notes": "Exact universal F_2[eps] border-rank-(q+2) degeneration of big CW_8 at minimal F_2[eps] degree h=3",
+      "na": 10, "nb": 10, "nc": 10, "r": 10, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,8], [8,1,1], [1,8,1]],
+      "target_nnz": 27, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,2],[4,4]], "v": [[0,1],[4,2]], "w": [[0,1],[4,2]]},
+        {"u": [[0,2],[5,4]], "v": [[0,1],[5,2]], "w": [[0,1],[5,2]]},
+        {"u": [[0,2],[6,4]], "v": [[0,1],[6,2]], "w": [[0,1],[6,2]]},
+        {"u": [[0,2],[7,4]], "v": [[0,1],[7,2]], "w": [[0,1],[7,2]]},
+        {"u": [[0,2],[8,4]], "v": [[0,1],[8,2]], "w": [[0,1],[8,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4],[8,4]], "v": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4],[8,4]], "w": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4],[8,4]]},
+        {"u": [[0,1],[9,8]], "v": [[0,1],[9,8]], "w": [[0,1],[9,8]]}
+      ]
+    },
+    {
+      "name": "cw_small_1",
+      "family": "cw_small",
+      "notes": "Small Coppersmith-Winograd cw_1 (no corners) over F_2[eps]",
+      "na": 2, "nb": 2, "nc": 2, "r": 2, "h": 1,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1]],
+      "target_nnz": 3, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,1]], "v": [[0,2],[1,1]], "w": [[0,2],[1,1]]},
+        {"u": [[1,1]], "v": [[1,1]], "w": [[1,1]]}
+      ]
+    },
+    {
+      "name": "cw_small_2",
+      "family": "cw_small",
+      "notes": "Small Coppersmith-Winograd cw_2 (no corners) over F_2[eps]",
+      "na": 3, "nb": 3, "nc": 3, "r": 4, "h": 3,
+      "blocks": [[1,1,2], [2,1,1], [1,2,1]],
+      "target_nnz": 6, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,1],[1,4],[2,4]], "v": [[0,1],[1,4],[2,4]], "w": [[0,1],[1,4],[2,4]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1]]}
+      ]
+    },
+    {
+      "name": "cw_small_3",
+      "family": "cw_small",
+      "notes": "Small Coppersmith-Winograd cw_3 (no corners) over F_2[eps]",
+      "na": 4, "nb": 4, "nc": 4, "r": 5, "h": 3,
+      "blocks": [[1,1,3], [3,1,1], [1,3,1]],
+      "target_nnz": 9, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4]], "v": [[0,1],[1,4],[2,4],[3,4]], "w": [[0,1],[1,4],[2,4],[3,4]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,3]]}
+      ]
+    },
+    {
+      "name": "cw_small_4",
+      "family": "cw_small",
+      "notes": "Small Coppersmith-Winograd cw_4 (no corners) over F_2[eps]",
+      "na": 5, "nb": 5, "nc": 5, "r": 6, "h": 3,
+      "blocks": [[1,1,4], [4,1,1], [1,4,1]],
+      "target_nnz": 12, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,2],[4,4]], "v": [[0,1],[4,2]], "w": [[0,1],[4,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4],[4,4]], "v": [[0,1],[1,4],[2,4],[3,4],[4,4]], "w": [[0,1],[1,4],[2,4],[3,4],[4,4]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1]]}
+      ]
+    },
+    {
+      "name": "cw_small_5",
+      "family": "cw_small",
+      "notes": "Small Coppersmith-Winograd cw_5 (no corners) over F_2[eps]",
+      "na": 6, "nb": 6, "nc": 6, "r": 7, "h": 3,
+      "blocks": [[1,1,5], [5,1,1], [1,5,1]],
+      "target_nnz": 15, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "cw_small_6",
+      "family": "cw_small",
+      "notes": "Small Coppersmith-Winograd cw_6 (no corners) over F_2[eps]",
+      "na": 7, "nb": 7, "nc": 7, "r": 8, "h": 3,
+      "blocks": [[1,1,6], [6,1,1], [1,6,1]],
+      "target_nnz": 18, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "cw_small_7",
+      "family": "cw_small",
+      "notes": "Small Coppersmith-Winograd cw_7 (no corners) over F_2[eps]",
+      "na": 8, "nb": 8, "nc": 8, "r": 9, "h": 3,
+      "blocks": [[1,1,7], [7,1,1], [1,7,1]],
+      "target_nnz": 21, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "cw_small_8",
+      "family": "cw_small",
+      "notes": "Small Coppersmith-Winograd cw_8 (no corners) over F_2[eps]",
+      "na": 9, "nb": 9, "nc": 9, "r": 10, "h": 3,
+      "blocks": [[1,1,8], [8,1,1], [1,8,1]],
+      "target_nnz": 24, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "CW_asym_1_3",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{1,3} with block sizes <1,1,3>, <1,1,1>, <1,1,1> (corner_mask=7)",
+      "na": 3, "nb": 5, "nc": 5, "r": 5, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,3], [1,1,1], [1,1,1]],
+      "target_nnz": 8, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "CW_asym_2_4",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{2,4} with block sizes <1,1,4>, <2,1,1>, <1,2,1> (corner_mask=7)",
+      "na": 4, "nb": 6, "nc": 6, "r": 6, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,4], [2,1,1], [1,2,1]],
+      "target_nnz": 11, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "CW_asym_2_5",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{2,5} with block sizes <1,1,5>, <2,1,1>, <1,2,1> (corner_mask=7)",
+      "na": 4, "nb": 7, "nc": 7, "r": 7, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,5], [2,1,1], [1,2,1]],
+      "target_nnz": 12, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "CW_asym_3_5",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{3,5} with block sizes <1,1,5>, <3,1,1>, <1,3,1> (corner_mask=7)",
+      "na": 5, "nb": 7, "nc": 7, "r": 7, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,5], [3,1,1], [1,3,1]],
+      "target_nnz": 14, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,2]], "v": [[0,1],[4,2]], "w": [[0,1],[4,2]]},
+        {"u": [[0,2]], "v": [[0,1],[5,2]], "w": [[0,1],[5,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4]], "v": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]], "w": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]]},
+        {"u": [[0,1],[4,8]], "v": [[0,1],[6,8]], "w": [[0,3],[6,8]]}
+      ]
+    },
+    {
+      "name": "CW_asym_3_6",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{3,6} with block sizes <1,1,6>, <3,1,1>, <1,3,1> (corner_mask=7)",
+      "na": 5, "nb": 8, "nc": 8, "r": 8, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,6], [3,1,1], [1,3,1]],
+      "target_nnz": 15, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "CW_asym_4_5",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{4,5} with block sizes <1,1,5>, <4,1,1>, <1,4,1> (corner_mask=7)",
+      "na": 6, "nb": 7, "nc": 7, "r": 7, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,5], [4,1,1], [1,4,1]],
+      "target_nnz": 16, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,2],[4,4]], "v": [[0,1],[4,2]], "w": [[0,1],[4,2]]},
+        {"u": [[0,2]], "v": [[0,1],[5,2]], "w": [[0,1],[5,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4],[4,4]], "v": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]], "w": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]]},
+        {"u": [[0,1],[5,8]], "v": [[0,1],[6,8]], "w": [[0,3],[6,8]]}
+      ]
+    },
+    {
+      "name": "CW_asym_4_6",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{4,6} with block sizes <1,1,6>, <4,1,1>, <1,4,1> (corner_mask=7)",
+      "na": 6, "nb": 8, "nc": 8, "r": 8, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,6], [4,1,1], [1,4,1]],
+      "target_nnz": 17, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "CW_asym_5_6",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{5,6} with block sizes <1,1,6>, <5,1,1>, <1,5,1> (corner_mask=7)",
+      "na": 7, "nb": 8, "nc": 8, "r": 8, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,6], [5,1,1], [1,5,1]],
+      "target_nnz": 19, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "CW_asym_4_7",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{4,7} with block sizes <1,1,7>, <4,1,1>, <1,4,1> (corner_mask=7)",
+      "na": 6, "nb": 9, "nc": 9, "r": 9, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,7], [4,1,1], [1,4,1]],
+      "target_nnz": 18, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "CW_asym_5_7",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{5,7} with block sizes <1,1,7>, <5,1,1>, <1,5,1> (corner_mask=7)",
+      "na": 7, "nb": 9, "nc": 9, "r": 9, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,1], [1,1,7], [5,1,1], [1,5,1]],
+      "target_nnz": 20, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "CW_asym_5_5_c3",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{5,5} with block sizes <1,1,5>, <5,1,1>, <1,5,1> (corner_mask=3)",
+      "na": 6, "nb": 7, "nc": 7, "r": 7, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,5], [5,1,1], [1,5,1]],
+      "target_nnz": 17, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,2],[4,4]], "v": [[0,1],[4,2]], "w": [[0,1],[4,2]]},
+        {"u": [[0,2],[5,4]], "v": [[0,1],[5,2]], "w": [[0,1],[5,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]], "v": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]], "w": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]]},
+        {"u": [[0,1]], "v": [[0,1],[6,8]], "w": [[0,3],[6,8]]}
+      ]
+    },
+    {
+      "name": "CW_asym_5_5_c1",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{5,5} with block sizes <1,1,5>, <5,1,1>, <1,5,1> (corner_mask=1)",
+      "na": 6, "nb": 6, "nc": 7, "r": 7, "h": 3,
+      "blocks": [[1,1,1], [1,1,5], [5,1,1], [1,5,1]],
+      "target_nnz": 16, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,2],[1,4]], "v": [[0,1],[1,2]], "w": [[0,1],[1,2]]},
+        {"u": [[0,2],[2,4]], "v": [[0,1],[2,2]], "w": [[0,1],[2,2]]},
+        {"u": [[0,2],[3,4]], "v": [[0,1],[3,2]], "w": [[0,1],[3,2]]},
+        {"u": [[0,2],[4,4]], "v": [[0,1],[4,2]], "w": [[0,1],[4,2]]},
+        {"u": [[0,2],[5,4]], "v": [[0,1],[5,2]], "w": [[0,1],[5,2]]},
+        {"u": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]], "v": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]], "w": [[0,1],[1,4],[2,4],[3,4],[4,4],[5,4]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,3],[6,8]]}
+      ]
+    },
+    {
+      "name": "CW_asym_6_6_c3",
+      "family": "cw_asymmetric",
+      "notes": "Asymmetric CW_{6,6} with block sizes <1,1,6>, <6,1,1>, <1,6,1> (corner_mask=3)",
+      "na": 7, "nb": 8, "nc": 8, "r": 8, "h": 3,
+      "blocks": [[1,1,1], [1,1,1], [1,1,6], [6,1,1], [1,6,1]],
+      "target_nnz": 20, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "Strassen_T_2",
+      "family": "strassen_laser",
+      "notes": "Strassen (1986) laser tensor T_q of border rank r=q+1, h=1 over F_2[eps]",
+      "na": 3, "nb": 3, "nc": 2, "r": 3, "h": 1,
+      "blocks": [[1,1,2], [2,1,1]],
+      "target_nnz": 4, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1]]}
+      ]
+    },
+    {
+      "name": "Strassen_T_3",
+      "family": "strassen_laser",
+      "notes": "Strassen (1986) laser tensor T_q of border rank r=q+1, h=1 over F_2[eps]",
+      "na": 4, "nb": 4, "nc": 3, "r": 4, "h": 1,
+      "blocks": [[1,1,3], [3,1,1]],
+      "target_nnz": 6, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+        {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1]]}
+      ]
+    },
+    {
+      "name": "Strassen_T_4",
+      "family": "strassen_laser",
+      "notes": "Strassen (1986) laser tensor T_q of border rank r=q+1, h=1 over F_2[eps]",
+      "na": 5, "nb": 5, "nc": 4, "r": 5, "h": 1,
+      "blocks": [[1,1,4], [4,1,1]],
+      "target_nnz": 8, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+        {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+        {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1]]}
+      ]
+    },
+    {
+      "name": "Strassen_T_5",
+      "family": "strassen_laser",
+      "notes": "Strassen (1986) laser tensor T_q of border rank r=q+1, h=1 over F_2[eps]",
+      "na": 6, "nb": 6, "nc": 5, "r": 6, "h": 1,
+      "blocks": [[1,1,5], [5,1,1]],
+      "target_nnz": 10, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+        {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+        {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+        {"u": [[0,1],[5,2]], "v": [[0,1],[5,2]], "w": [[4,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1]]}
+      ]
+    },
+    {
+      "name": "Strassen_T_6",
+      "family": "strassen_laser",
+      "notes": "Strassen (1986) laser tensor T_q of border rank r=q+1, h=1 over F_2[eps]",
+      "na": 7, "nb": 7, "nc": 6, "r": 7, "h": 1,
+      "blocks": [[1,1,6], [6,1,1]],
+      "target_nnz": 12, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+        {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+        {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+        {"u": [[0,1],[5,2]], "v": [[0,1],[5,2]], "w": [[4,1]]},
+        {"u": [[0,1],[6,2]], "v": [[0,1],[6,2]], "w": [[5,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1],[5,1]]}
+      ]
+    },
+    {
+      "name": "Strassen_T_7",
+      "family": "strassen_laser",
+      "notes": "Strassen (1986) laser tensor T_q of border rank r=q+1, h=1 over F_2[eps]",
+      "na": 8, "nb": 8, "nc": 7, "r": 8, "h": 1,
+      "blocks": [[1,1,7], [7,1,1]],
+      "target_nnz": 14, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "Strassen_T_8",
+      "family": "strassen_laser",
+      "notes": "Strassen (1986) laser tensor T_q of border rank r=q+1, h=1 over F_2[eps]",
+      "na": 9, "nb": 9, "nc": 8, "r": 9, "h": 1,
+      "blocks": [[1,1,8], [8,1,1]],
+      "target_nnz": 16, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "Strassen_Tplus_2",
+      "family": "strassen_augmented",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 3, "nb": 3, "nc": 3, "r": 3, "h": 1,
+      "blocks": [[1,1,2], [2,1,1], [1,1,1]],
+      "target_nnz": 5, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,2]]}
+      ]
+    },
+    {
+      "name": "Strassen_Tplus_3",
+      "family": "strassen_augmented",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 4, "nb": 4, "nc": 4, "r": 4, "h": 1,
+      "blocks": [[1,1,3], [3,1,1], [1,1,1]],
+      "target_nnz": 7, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+        {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,2]]}
+      ]
+    },
+    {
+      "name": "Strassen_Tplus_4",
+      "family": "strassen_augmented",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 5, "nb": 5, "nc": 5, "r": 5, "h": 1,
+      "blocks": [[1,1,4], [4,1,1], [1,1,1]],
+      "target_nnz": 9, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+        {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+        {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,2]]}
+      ]
+    },
+    {
+      "name": "Strassen_Tplus_5",
+      "family": "strassen_augmented",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 6, "nb": 6, "nc": 6, "r": 6, "h": 1,
+      "blocks": [[1,1,5], [5,1,1], [1,1,1]],
+      "target_nnz": 11, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+        {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+        {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+        {"u": [[0,1],[5,2]], "v": [[0,1],[5,2]], "w": [[4,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1],[5,2]]}
+      ]
+    },
+    {
+      "name": "Strassen_Tplus_6",
+      "family": "strassen_augmented",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 7, "nb": 7, "nc": 7, "r": 7, "h": 1,
+      "blocks": [[1,1,6], [6,1,1], [1,1,1]],
+      "target_nnz": 13, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+        {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+        {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+        {"u": [[0,1],[5,2]], "v": [[0,1],[5,2]], "w": [[4,1]]},
+        {"u": [[0,1],[6,2]], "v": [[0,1],[6,2]], "w": [[5,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,2]]}
+      ]
+    },
+    {
+      "name": "Strassen_Tplus_7",
+      "family": "strassen_augmented",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 8, "nb": 8, "nc": 8, "r": 8, "h": 1,
+      "blocks": [[1,1,7], [7,1,1], [1,1,1]],
+      "target_nnz": 15, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "Strassen_Tplus_8",
+      "family": "strassen_augmented",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 9, "nb": 9, "nc": 9, "r": 9, "h": 1,
+      "blocks": [[1,1,8], [8,1,1], [1,1,1]],
+      "target_nnz": 17, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "Strassen_Tplus_asym_2_4",
+      "family": "strassen_augmented_asym",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 3, "nb": 5, "nc": 5, "r": 5, "h": 1,
+      "blocks": [[1,1,4], [2,1,1], [1,1,1]],
+      "target_nnz": 7, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "Strassen_Tplus_asym_3_5",
+      "family": "strassen_augmented_asym",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 4, "nb": 6, "nc": 6, "r": 6, "h": 1,
+      "blocks": [[1,1,5], [3,1,1], [1,1,1]],
+      "target_nnz": 9, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "Strassen_Tplus_asym_4_5",
+      "family": "strassen_augmented_asym",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 5, "nb": 6, "nc": 6, "r": 6, "h": 1,
+      "blocks": [[1,1,5], [4,1,1], [1,1,1]],
+      "target_nnz": 10, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+        {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+        {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+        {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+        {"u": [[0,1]], "v": [[0,1],[5,2]], "w": [[4,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1],[5,2]]}
+      ]
+    },
+    {
+      "name": "Strassen_Tplus_asym_4_6",
+      "family": "strassen_augmented_asym",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 5, "nb": 7, "nc": 7, "r": 7, "h": 1,
+      "blocks": [[1,1,6], [4,1,1], [1,1,1]],
+      "target_nnz": 11, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "Strassen_Tplus_asym_5_6",
+      "family": "strassen_augmented_asym",
+      "notes": "Augmented Strassen laser tensor adding free corner a0*b0*c* at identical border rank r=q+1, h=1",
+      "na": 6, "nb": 7, "nc": 7, "r": 7, "h": 1,
+      "blocks": [[1,1,6], [5,1,1], [1,1,1]],
+      "target_nnz": 12, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null
+    },
+    {
+      "name": "Laderman_<3,3,3>",
+      "family": "matmul_3x3",
+      "notes": "Laderman (1976) exact bilinear rank-23 algorithm for <3,3,3> reduced mod 2 (h=0)",
+      "na": 9, "nb": 9, "nc": 9, "r": 23, "h": 0,
+      "blocks": [[3,3,3]],
+      "target_nnz": 27, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.854049830,
+      "terms": [
+        {"u": [[0,1],[1,1],[2,1],[3,1],[4,1],[7,1],[8,1]], "v": [[4,1]], "w": [[1,1]]},
+        {"u": [[0,1],[3,1]], "v": [[1,1],[4,1]], "w": [[3,1],[4,1]]},
+        {"u": [[4,1]], "v": [[0,1],[1,1],[3,1],[4,1],[5,1],[6,1],[8,1]], "w": [[3,1]]},
+        {"u": [[0,1],[3,1],[4,1]], "v": [[0,1],[1,1],[4,1]], "w": [[1,1],[3,1],[4,1]]},
+        {"u": [[3,1],[4,1]], "v": [[0,1],[1,1]], "w": [[1,1],[4,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1],[6,1],[8,1]]},
+        {"u": [[0,1],[6,1],[7,1]], "v": [[0,1],[2,1],[5,1]], "w": [[2,1],[6,1],[8,1]]},
+        {"u": [[0,1],[6,1]], "v": [[2,1],[5,1]], "w": [[6,1],[8,1]]},
+        {"u": [[6,1],[7,1]], "v": [[0,1],[2,1]], "w": [[2,1],[8,1]]},
+        {"u": [[0,1],[1,1],[2,1],[4,1],[5,1],[6,1],[7,1]], "v": [[5,1]], "w": [[2,1]]},
+        {"u": [[7,1]], "v": [[0,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1]], "w": [[6,1]]},
+        {"u": [[2,1],[7,1],[8,1]], "v": [[4,1],[6,1],[7,1]], "w": [[1,1],[6,1],[7,1]]},
+        {"u": [[2,1],[8,1]], "v": [[4,1],[7,1]], "w": [[6,1],[7,1]]},
+        {"u": [[2,1]], "v": [[6,1]], "w": [[0,1],[1,1],[2,1],[3,1],[5,1],[6,1],[7,1]]},
+        {"u": [[7,1],[8,1]], "v": [[6,1],[7,1]], "w": [[1,1],[7,1]]},
+        {"u": [[2,1],[4,1],[5,1]], "v": [[5,1],[6,1],[8,1]], "w": [[2,1],[3,1],[5,1]]},
+        {"u": [[2,1],[5,1]], "v": [[5,1],[8,1]], "w": [[3,1],[5,1]]},
+        {"u": [[4,1],[5,1]], "v": [[6,1],[8,1]], "w": [[2,1],[5,1]]},
+        {"u": [[1,1]], "v": [[3,1]], "w": [[0,1]]},
+        {"u": [[5,1]], "v": [[7,1]], "w": [[4,1]]},
+        {"u": [[3,1]], "v": [[2,1]], "w": [[5,1]]},
+        {"u": [[6,1]], "v": [[1,1]], "w": [[7,1]]},
+        {"u": [[8,1]], "v": [[8,1]], "w": [[8,1]]}
+      ]
+    },
+    {
+      "name": "FlipGraph_HopcroftKerr_<3,2,3>",
+      "family": "matmul_3x3_sub",
+      "notes": "Exact rank-15 F_2 algorithm for <3,2,3> discovered via Kauers-Moosbauer flip-graph from Laderman (matching Hopcroft-Kerr minimum 15!)",
+      "na": 6, "nb": 6, "nc": 9, "r": 15, "h": 0,
+      "blocks": [[3,2,3]],
+      "target_nnz": 18, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.810763211,
+      "terms": [
+        {"u": [[0,1],[2,1],[5,1]], "v": [[0,1],[2,1],[4,1]], "w": [[7,1]]},
+        {"u": [[5,1]], "v": [[0,1],[2,1],[3,1],[5,1]], "w": [[6,1]]},
+        {"u": [[0,1],[4,1]], "v": [[2,1],[5,1]], "w": [[5,1],[6,1],[8,1]]},
+        {"u": [[0,1],[2,1],[3,1]], "v": [[0,1],[1,1],[4,1]], "w": [[1,1],[3,1],[4,1]]},
+        {"u": [[3,1]], "v": [[0,1],[1,1],[3,1],[4,1]], "w": [[3,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1],[6,1],[8,1]]},
+        {"u": [[0,1],[4,1],[5,1]], "v": [[0,1],[2,1],[5,1]], "w": [[2,1],[6,1],[8,1]]},
+        {"u": [[0,1],[3,1],[4,1]], "v": [[0,1],[1,1],[5,1]], "w": [[5,1]]},
+        {"u": [[2,1],[3,1]], "v": [[0,1],[1,1]], "w": [[1,1],[4,1],[5,1]]},
+        {"u": [[0,1],[1,1],[4,1],[5,1]], "v": [[5,1]], "w": [[2,1]]},
+        {"u": [[0,1],[2,1]], "v": [[1,1],[4,1]], "w": [[3,1],[4,1],[7,1]]},
+        {"u": [[0,1],[2,1],[4,1]], "v": [[0,1],[1,1],[2,1]], "w": [[5,1],[7,1]]},
+        {"u": [[4,1],[5,1]], "v": [[0,1],[2,1]], "w": [[2,1],[7,1],[8,1]]},
+        {"u": [[1,1]], "v": [[3,1]], "w": [[0,1]]},
+        {"u": [[0,1],[1,1],[2,1],[3,1]], "v": [[4,1]], "w": [[1,1]]}
+      ]
+    },
+    {
+      "name": "Laderman_sub_<2,3,2>",
+      "family": "matmul_3x3_sub",
+      "notes": "Exact <2,3,2> sub-tensor of Laderman <3,3,3> (dropping row i=2, col k=2, r=11, h=0)",
+      "na": 6, "nb": 6, "nc": 4, "r": 11, "h": 0,
+      "blocks": [[2,3,2]],
+      "target_nnz": 12, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.894952138,
+      "terms": [
+        {"u": [[0,1],[1,1],[2,1],[3,1],[4,1]], "v": [[3,1]], "w": [[1,1]]},
+        {"u": [[0,1],[3,1]], "v": [[1,1],[3,1]], "w": [[2,1],[3,1]]},
+        {"u": [[4,1]], "v": [[0,1],[1,1],[2,1],[3,1],[4,1]], "w": [[2,1]]},
+        {"u": [[0,1],[3,1],[4,1]], "v": [[0,1],[1,1],[3,1]], "w": [[1,1],[2,1],[3,1]]},
+        {"u": [[3,1],[4,1]], "v": [[0,1],[1,1]], "w": [[1,1],[3,1]]},
+        {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1]]},
+        {"u": [[2,1]], "v": [[3,1],[4,1],[5,1]], "w": [[1,1]]},
+        {"u": [[2,1]], "v": [[4,1]], "w": [[0,1],[1,1],[2,1]]},
+        {"u": [[2,1],[4,1],[5,1]], "v": [[4,1]], "w": [[2,1]]},
+        {"u": [[1,1]], "v": [[2,1]], "w": [[0,1]]},
+        {"u": [[5,1]], "v": [[5,1]], "w": [[3,1]]}
+      ]
+    },
+    {
+      "name": "Bini_<2,2,2>_partial_a11_zero",
+      "family": "matmul_3x3_border",
+      "notes": "Exact F_2[eps] border-rank-5 degeneration (h=3) of <2,2,2> with a11=0 (building block of Bini <3,2,2>)",
+      "na": 3, "nb": 4, "nc": 4, "r": 5, "h": 3,
+      "blocks": [],
+      "target_nnz": 6, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": null,
+      "terms": [
+        {"u": [[2,2]], "v": [[1,1]], "w": [[0,2],[1,1],[3,4]]},
+        {"u": [[1,2]], "v": [[0,1],[1,2],[2,4]], "w": [[0,1]]},
+        {"u": [[0,4],[2,1]], "v": [[0,1]], "w": [[0,2],[1,1],[2,8]]},
+        {"u": [[0,4],[1,1]], "v": [[0,1],[1,2],[3,8]], "w": [[1,1]]},
+        {"u": [[1,1],[2,1]], "v": [[0,1],[1,2]], "w": [[0,2],[1,1]]}
+      ]
+    },
+    {
+      "name": "Bini_<3,2,2>_border_r10",
+      "family": "matmul_3x3_border",
+      "notes": "Exact F_2[eps] border-rank-10 degeneration (h=3) of <3,2,2> sub-tensor of <3,3,3> (tau=2.779888 < Strassen 2.807355!)",
+      "na": 6, "nb": 4, "nc": 6, "r": 10, "h": 3,
+      "blocks": [[3,2,2]],
+      "target_nnz": 12, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.779885224,
+      "terms": [
+        {"u": [[2,2]], "v": [[1,1]], "w": [[0,2],[1,1],[3,4]]},
+        {"u": [[1,2]], "v": [[0,1],[1,2],[2,4]], "w": [[0,1]]},
+        {"u": [[0,4],[2,1]], "v": [[0,1]], "w": [[0,2],[1,1],[2,8]]},
+        {"u": [[0,4],[1,1]], "v": [[0,1],[1,2],[3,8]], "w": [[1,1]]},
+        {"u": [[1,1],[2,1]], "v": [[0,1],[1,2]], "w": [[0,2],[1,1]]},
+        {"u": [[3,2]], "v": [[3,1]], "w": [[3,4],[4,2],[5,1]]},
+        {"u": [[4,2]], "v": [[0,4],[2,1],[3,2]], "w": [[4,1]]},
+        {"u": [[3,1],[5,4]], "v": [[2,1]], "w": [[2,8],[4,2],[5,1]]},
+        {"u": [[4,1],[5,4]], "v": [[1,8],[2,1],[3,2]], "w": [[5,1]]},
+        {"u": [[3,1],[4,1]], "v": [[2,1],[3,2]], "w": [[4,2],[5,1]]}
+      ]
+    },
+    {
+      "name": "Bini_subblock_<3,2,3>_border_r16",
+      "family": "matmul_3x3_border",
+      "notes": "Exact F_2[eps] border-rank-16 (h=3) degeneration of <3,2,3> combining Bini <3,2,2> (r=10, h=3) + <3,2,1> (r=6)",
+      "na": 6, "nb": 6, "nc": 9, "r": 16, "h": 3,
+      "blocks": [[3,2,3]],
+      "target_nnz": 18, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+      "schonhage_tau": 2.877749599
+    }
+  ],
+  "cohn_umans_tpp_search": [
+    {
+      "group": "S3", "order": 6, "irreps": [1,1,2],
+      "distinct_qmasks_searched": 4,
+      "best_tpp": {
+        "sizes": [2,2,2],
+        "volume": 8,
+        "S": [0,5], "T": [0,2], "U": [0,1],
+        "tpp_violations": 0,
+        "cohn_umans_tau": null,
+        "group_rank_tau": 3.169925001
+      },
+      "top_shapes": [{"vol": 8, "sizes": [2,2,2]}],
+      "best_stpp2": null
+    },
+    {
+      "group": "D4", "order": 8, "irreps": [1,1,1,1,2],
+      "distinct_qmasks_searched": 17,
+      "best_tpp": {
+        "sizes": [2,2,2],
+        "volume": 8,
+        "S": [0,1], "T": [0,6], "U": [0,2],
+        "tpp_violations": 0,
+        "cohn_umans_tau": null,
+        "group_rank_tau": 3.459431619
+      },
+      "top_shapes": [{"vol": 8, "sizes": [2,2,2]}],
+      "best_stpp2": null
+    },
+    {
+      "group": "A4", "order": 12, "irreps": [1,1,1,3],
+      "distinct_qmasks_searched": 49,
+      "best_tpp": {
+        "sizes": [3,3,2],
+        "volume": 18,
+        "S": [0,5,9], "T": [0,4,6], "U": [0,3],
+        "tpp_violations": 0,
+        "cohn_umans_tau": null,
+        "group_rank_tau": 3.381672128
+      },
+      "top_shapes": [{"vol": 18, "sizes": [3,3,2]}, {"vol": 12, "sizes": [3,2,2]}],
+      "best_stpp2": null
+    },
+    {
+      "group": "D6", "order": 12, "irreps": [1,1,1,1,2,2],
+      "distinct_qmasks_searched": 86,
+      "best_tpp": {
+        "sizes": [2,2,4],
+        "volume": 16,
+        "S": [0,10], "T": [0,8], "U": [0,1,6,11],
+        "tpp_violations": 0,
+        "cohn_umans_tau": 3.642808202,
+        "group_rank_tau": 3.127443751
+      },
+      "top_shapes": [{"vol": 16, "sizes": [4,2,2]}, {"vol": 12, "sizes": [3,2,2]}, {"vol": 8, "sizes": [2,2,2]}],
+      "best_stpp2": null
+    },
+    {
+      "group": "S4", "order": 24, "irreps": [1,1,2,3,3],
+      "distinct_qmasks_searched": 4921,
+      "best_tpp": {
+        "sizes": [4,3,3],
+        "volume": 36,
+        "S": [0,5,14,16], "T": [0,15,20], "U": [0,2,6],
+        "tpp_violations": 0,
+        "cohn_umans_tau": 7.479301686,
+        "group_rank_tau": 3.354802852
+      },
+      "top_shapes": [{"vol": 36, "sizes": [4,3,3]}, {"vol": 36, "sizes": [6,3,2]}, {"vol": 32, "sizes": [4,4,2]}, {"vol": 32, "sizes": [8,2,2]}, {"vol": 30, "sizes": [5,3,2]}, {"vol": 28, "sizes": [7,2,2]}, {"vol": 24, "sizes": [4,3,2]}, {"vol": 24, "sizes": [6,2,2]}],
+      "best_stpp2": null
+    }
+  ],
+  "laser_method_matched_k_comparison": {
+    "best_cw_by_k": {
+      "k1": {"name": "CW_6", "tau": 2.387189908},
+      "k2": {"name": "CW_6", "tau": 2.375476913},
+      "k3": {"name": "CW_5", "tau": 2.374988702},
+      "k4": {"name": "CW_5", "tau": 2.372925318}
+    },
+    "best_non_cw_by_k": {
+      "k1": {"name": "CW_6_2corners", "tau": 2.396686413, "delta_vs_best_cw": 0.009496505},
+      "k2": {"name": "CW_6_2corners", "tau": 2.392378294, "delta_vs_best_cw": 0.016901381},
+      "k3": {"name": "CW_6_2corners", "tau": 2.392515475, "delta_vs_best_cw": 0.017526773},
+      "k4": {"name": "CW_6_2corners", "tau": 2.392002946, "delta_vs_best_cw": 0.019077628}
+    },
+    "table": [
+      {"name": "CW_2", "family": "cw", "border_rank": 4, "tau_k1": 2.698562159, "tau_k2": 2.496728173, "tau_k3": 2.486878277, "tau_k4": 2.470580607, "delta_k1_vs_cw": 0.311372251, "delta_k2_vs_cw": 0.121251260, "delta_k3_vs_cw": 0.111889575, "delta_k4_vs_cw": 0.097655289},
+      {"name": "CW_3", "family": "cw", "border_rank": 5, "tau_k1": 2.473904323, "tau_k2": 2.411590000, "tau_k3": 2.409610981, "tau_k4": 2.402984525, "delta_k1_vs_cw": 0.086714415, "delta_k2_vs_cw": 0.036113087, "delta_k3_vs_cw": 0.034622279, "delta_k4_vs_cw": 0.030059207},
+      {"name": "CW_4", "family": "cw", "border_rank": 6, "tau_k1": 2.414101692, "tau_k2": 2.383775965, "tau_k3": 2.382949048, "tau_k4": 2.379503209, "delta_k1_vs_cw": 0.026911783, "delta_k2_vs_cw": 0.008299052, "delta_k3_vs_cw": 0.007960346, "delta_k4_vs_cw": 0.006577891},
+      {"name": "CW_5", "family": "cw", "border_rank": 7, "tau_k1": 2.393410051, "tau_k2": 2.375537443, "tau_k3": 2.374988702, "tau_k4": 2.372925318, "delta_k1_vs_cw": 0.006220143, "delta_k2_vs_cw": 0.000060531, "delta_k3_vs_cw": 0.000000000, "delta_k4_vs_cw": 0.000000000},
+      {"name": "CW_6", "family": "cw", "border_rank": 8, "tau_k1": 2.387189908, "tau_k2": 2.375476913, "tau_k3": 2.375046189, "tau_k4": 2.373689700, "delta_k1_vs_cw": 0.000000000, "delta_k2_vs_cw": 0.000000000, "delta_k3_vs_cw": 0.000057487, "delta_k4_vs_cw": 0.000764382},
+      {"name": "CW_7", "family": "cw", "border_rank": 9, "tau_k1": 2.387427468, "tau_k2": 2.379206500, "tau_k3": 2.378851951, "tau_k4": 2.377899210, "delta_k1_vs_cw": 0.000237560, "delta_k2_vs_cw": 0.003729587, "delta_k3_vs_cw": 0.003863249, "delta_k4_vs_cw": 0.004973892},
+      {"name": "cw_small_2", "family": "cw_small", "border_rank": 4, "tau_k1": 3.245112498, "tau_k2": 3.245112498, "tau_k3": 3.245112498, "tau_k4": 3.245112498, "delta_k1_vs_cw": 0.857922590, "delta_k2_vs_cw": 0.869635585, "delta_k3_vs_cw": 0.870123796, "delta_k4_vs_cw": 0.872187180},
+      {"name": "cw_small_3", "family": "cw_small", "border_rank": 5, "tau_k1": 2.656780069, "tau_k2": 2.656780069, "tau_k3": 2.656780069, "tau_k4": 2.656780069, "delta_k1_vs_cw": 0.269590161, "delta_k2_vs_cw": 0.281303157, "delta_k3_vs_cw": 0.281791367, "delta_k4_vs_cw": 0.283854751},
+      {"name": "cw_small_4", "family": "cw_small", "border_rank": 6, "tau_k1": 2.500000000, "tau_k2": 2.500000000, "tau_k3": 2.500000000, "tau_k4": 2.500000000, "delta_k1_vs_cw": 0.112810092, "delta_k2_vs_cw": 0.124523087, "delta_k3_vs_cw": 0.125011298, "delta_k4_vs_cw": 0.127074682},
+      {"name": "cw_small_5", "family": "cw_small", "border_rank": 7, "tau_k1": 2.440720398, "tau_k2": 2.440720398, "tau_k3": 2.440720398, "tau_k4": 2.440720398, "delta_k1_vs_cw": 0.053530490, "delta_k2_vs_cw": 0.065243485, "delta_k3_vs_cw": 0.065731696, "delta_k4_vs_cw": 0.067795080},
+      {"name": "cw_small_6", "family": "cw_small", "border_rank": 8, "tau_k1": 2.415939301, "tau_k2": 2.415939301, "tau_k3": 2.415939301, "tau_k4": 2.415939301, "delta_k1_vs_cw": 0.028749393, "delta_k2_vs_cw": 0.040462389, "delta_k3_vs_cw": 0.040950599, "delta_k4_vs_cw": 0.043013983},
+      {"name": "CW_asym_2_4", "family": "cw_asymmetric", "border_rank": 6, "tau_k1": 3.154573982, "tau_k2": 3.037898247, "tau_k3": 3.007481583, "tau_k4": 2.986062018, "delta_k1_vs_cw": 0.767384074, "delta_k2_vs_cw": 0.662421334, "delta_k3_vs_cw": 0.632492881, "delta_k4_vs_cw": 0.613136700},
+      {"name": "CW_asym_2_5", "family": "cw_asymmetric", "border_rank": 7, "tau_k1": 3.151743648, "tau_k2": 3.073936715, "tau_k3": 3.045760948, "tau_k4": 3.026260083, "delta_k1_vs_cw": 0.764553740, "delta_k2_vs_cw": 0.698459802, "delta_k3_vs_cw": 0.670772246, "delta_k4_vs_cw": 0.653334765},
+      {"name": "CW_asym_3_5", "family": "cw_asymmetric", "border_rank": 7, "tau_k1": 2.888174821, "tau_k2": 2.834711698, "tau_k3": 2.825960707, "tau_k4": 2.817734667, "delta_k1_vs_cw": 0.500984912, "delta_k2_vs_cw": 0.459234785, "delta_k3_vs_cw": 0.450972005, "delta_k4_vs_cw": 0.444809349},
+      {"name": "CW_asym_3_6", "family": "cw_asymmetric", "border_rank": 8, "tau_k1": 2.955448622, "tau_k2": 2.915314717, "tau_k3": 2.904901103, "tau_k4": 2.896242304, "delta_k1_vs_cw": 0.568258714, "delta_k2_vs_cw": 0.539837804, "delta_k3_vs_cw": 0.529912401, "delta_k4_vs_cw": 0.523316986},
+      {"name": "CW_asym_4_5", "family": "cw_asymmetric", "border_rank": 7, "tau_k1": 2.617233450, "tau_k2": 2.584455673, "tau_k3": 2.582481368, "tau_k4": 2.578565923, "delta_k1_vs_cw": 0.230043542, "delta_k2_vs_cw": 0.208978760, "delta_k3_vs_cw": 0.207492666, "delta_k4_vs_cw": 0.205640605},
+      {"name": "CW_asym_4_6", "family": "cw_asymmetric", "border_rank": 8, "tau_k1": 2.743876051, "tau_k2": 2.715139914, "tau_k3": 2.711870737, "tau_k4": 2.707842390, "delta_k1_vs_cw": 0.356686143, "delta_k2_vs_cw": 0.339663001, "delta_k3_vs_cw": 0.336882035, "delta_k4_vs_cw": 0.334917072},
+      {"name": "CW_asym_5_6", "family": "cw_asymmetric", "border_rank": 8, "tau_k1": 2.550281680, "tau_k2": 2.531333368, "tau_k3": 2.530283696, "tau_k4": 2.528030828, "delta_k1_vs_cw": 0.163091772, "delta_k2_vs_cw": 0.155856455, "delta_k3_vs_cw": 0.155294994, "delta_k4_vs_cw": 0.155105509},
+      {"name": "CW_asym_4_7", "family": "cw_asymmetric", "border_rank": 9, "tau_k1": 2.824987121, "tau_k2": 2.801342972, "tau_k3": 2.797127141, "tau_k4": 2.792944630, "delta_k1_vs_cw": 0.437797213, "delta_k2_vs_cw": 0.425866060, "delta_k3_vs_cw": 0.422138439, "delta_k4_vs_cw": 0.420019312},
+      {"name": "CW_asym_5_7", "family": "cw_asymmetric", "border_rank": 9, "tau_k1": 2.660895199, "tau_k2": 2.643516760, "tau_k3": 2.641926801, "tau_k4": 2.639621407, "delta_k1_vs_cw": 0.273705291, "delta_k2_vs_cw": 0.268039847, "delta_k3_vs_cw": 0.266938099, "delta_k4_vs_cw": 0.266696089},
+      {"name": "CW_5_2corners", "family": "cw_asymmetric", "border_rank": 7, "tau_k1": 2.408991456, "tau_k2": 2.402259958, "tau_k3": 2.402481507, "tau_k4": 2.401661601, "delta_k1_vs_cw": 0.021801548, "delta_k2_vs_cw": 0.026783046, "delta_k3_vs_cw": 0.027492805, "delta_k4_vs_cw": 0.028736283},
+      {"name": "CW_5_1corner", "family": "cw_asymmetric", "border_rank": 7, "tau_k1": 2.424749078, "tau_k2": 2.423846369, "tau_k3": 2.424145685, "tau_k4": 2.423846369, "delta_k1_vs_cw": 0.037559170, "delta_k2_vs_cw": 0.048369456, "delta_k3_vs_cw": 0.049156983, "delta_k4_vs_cw": 0.050921051},
+      {"name": "CW_6_2corners", "family": "cw_asymmetric", "border_rank": 8, "tau_k1": 2.396686413, "tau_k2": 2.392378294, "tau_k3": 2.392515475, "tau_k4": 2.392002946, "delta_k1_vs_cw": 0.009496505, "delta_k2_vs_cw": 0.016901381, "delta_k3_vs_cw": 0.017526773, "delta_k4_vs_cw": 0.019077628},
+      {"name": "CW_6_1corner", "family": "cw_asymmetric", "border_rank": 8, "tau_k1": 2.406265637, "tau_k2": 2.405810139, "tau_k3": 2.405961477, "tau_k4": 2.405810139, "delta_k1_vs_cw": 0.019075729, "delta_k2_vs_cw": 0.030333226, "delta_k3_vs_cw": 0.030972775, "delta_k4_vs_cw": 0.032884821},
+      {"name": "Strassen_T_2", "family": "strassen_laser", "border_rank": 3, "tau_k1": 2.754887502, "tau_k2": 2.754887502, "tau_k3": 2.754887502, "tau_k4": 2.754887502, "delta_k1_vs_cw": 0.367697594, "delta_k2_vs_cw": 0.379410589, "delta_k3_vs_cw": 0.379898800, "delta_k4_vs_cw": 0.381962184},
+      {"name": "Strassen_T_3", "family": "strassen_laser", "border_rank": 4, "tau_k1": 2.523719014, "tau_k2": 2.523719014, "tau_k3": 2.523719014, "tau_k4": 2.523719014, "delta_k1_vs_cw": 0.136529106, "delta_k2_vs_cw": 0.148242102, "delta_k3_vs_cw": 0.148730312, "delta_k4_vs_cw": 0.150793696},
+      {"name": "Strassen_T_4", "family": "strassen_laser", "border_rank": 5, "tau_k1": 2.482892142, "tau_k2": 2.482892142, "tau_k3": 2.482892142, "tau_k4": 2.482892142, "delta_k1_vs_cw": 0.095702234, "delta_k2_vs_cw": 0.107415230, "delta_k3_vs_cw": 0.107903440, "delta_k4_vs_cw": 0.109966824},
+      {"name": "Strassen_T_5", "family": "strassen_laser", "border_rank": 6, "tau_k1": 2.478495142, "tau_k2": 2.478495142, "tau_k3": 2.478495142, "tau_k4": 2.478495142, "delta_k1_vs_cw": 0.091305233, "delta_k2_vs_cw": 0.103018229, "delta_k3_vs_cw": 0.103506440, "delta_k4_vs_cw": 0.105569823},
+      {"name": "Strassen_T_6", "family": "strassen_laser", "border_rank": 7, "tau_k1": 2.484393783, "tau_k2": 2.484393783, "tau_k3": 2.484393783, "tau_k4": 2.484393783, "delta_k1_vs_cw": 0.097203875, "delta_k2_vs_cw": 0.108916870, "delta_k3_vs_cw": 0.109405081, "delta_k4_vs_cw": 0.111468465},
+      {"name": "Strassen_T_7", "family": "strassen_laser", "border_rank": 8, "tau_k1": 2.493450310, "tau_k2": 2.493450310, "tau_k3": 2.493450310, "tau_k4": 2.493450310, "delta_k1_vs_cw": 0.106260402, "delta_k2_vs_cw": 0.117973397, "delta_k3_vs_cw": 0.118461608, "delta_k4_vs_cw": 0.120524992},
+      {"name": "Strassen_Tplus_2", "family": "strassen_augmented", "border_rank": 3, "tau_k1": 2.552649002, "tau_k2": 2.486109375, "tau_k3": 2.472232420, "tau_k4": 2.464556418, "delta_k1_vs_cw": 0.165459093, "delta_k2_vs_cw": 0.110632462, "delta_k3_vs_cw": 0.097243718, "delta_k4_vs_cw": 0.091631100},
+      {"name": "Strassen_Tplus_3", "family": "strassen_augmented", "border_rank": 4, "tau_k1": 2.468358445, "tau_k2": 2.449977698, "tau_k3": 2.445369563, "tau_k4": 2.443026633, "delta_k1_vs_cw": 0.081168537, "delta_k2_vs_cw": 0.074500785, "delta_k3_vs_cw": 0.070380861, "delta_k4_vs_cw": 0.070101315},
+      {"name": "Strassen_Tplus_4", "family": "strassen_augmented", "border_rank": 5, "tau_k1": 2.460149704, "tau_k2": 2.452218061, "tau_k3": 2.449695713, "tau_k4": 2.448683626, "delta_k1_vs_cw": 0.072959796, "delta_k2_vs_cw": 0.076741148, "delta_k3_vs_cw": 0.074707011, "delta_k4_vs_cw": 0.075758308},
+      {"name": "Strassen_Tplus_5", "family": "strassen_augmented", "border_rank": 6, "tau_k1": 2.467090507, "tau_k2": 2.462914795, "tau_k3": 2.461154296, "tau_k4": 2.460630853, "delta_k1_vs_cw": 0.079900599, "delta_k2_vs_cw": 0.087437882, "delta_k3_vs_cw": 0.086165594, "delta_k4_vs_cw": 0.087705535},
+      {"name": "Strassen_Tplus_6", "family": "strassen_augmented", "border_rank": 7, "tau_k1": 2.477922017, "tau_k2": 2.475448728, "tau_k3": 2.474197836, "tau_k4": 2.473737874, "delta_k1_vs_cw": 0.090732109, "delta_k2_vs_cw": 0.099971815, "delta_k3_vs_cw": 0.099209134, "delta_k4_vs_cw": 0.100812556},
+      {"name": "Strassen_Tplus_7", "family": "strassen_augmented", "border_rank": 8, "tau_k1": 2.489450843, "tau_k2": 2.487864697, "tau_k3": 2.486992848, "tau_k4": 2.486517223, "delta_k1_vs_cw": 0.102260935, "delta_k2_vs_cw": 0.112387784, "delta_k3_vs_cw": 0.112004146, "delta_k4_vs_cw": 0.113591905},
+      {"name": "Strassen_Tplus_asym_3_5", "family": "strassen_augmented_asym", "border_rank": 6, "tau_k1": 2.835847867, "tau_k2": 2.825268359, "tau_k3": 2.819161880, "tau_k4": 2.815911725, "delta_k1_vs_cw": 0.448657959, "delta_k2_vs_cw": 0.449791446, "delta_k3_vs_cw": 0.444173178, "delta_k4_vs_cw": 0.442986407},
+      {"name": "Strassen_Tplus_asym_4_5", "family": "strassen_augmented_asym", "border_rank": 6, "tau_k1": 2.636210136, "tau_k2": 2.629681842, "tau_k3": 2.626451588, "tau_k4": 2.625336716, "delta_k1_vs_cw": 0.249020227, "delta_k2_vs_cw": 0.254204930, "delta_k3_vs_cw": 0.251462886, "delta_k4_vs_cw": 0.252411398},
+      {"name": "Strassen_Tplus_asym_4_6", "family": "strassen_augmented_asym", "border_rank": 7, "tau_k1": 2.745372925, "tau_k2": 2.740415169, "tau_k3": 2.737332814, "tau_k4": 2.735590967, "delta_k1_vs_cw": 0.358183017, "delta_k2_vs_cw": 0.364938256, "delta_k3_vs_cw": 0.362344112, "delta_k4_vs_cw": 0.362665649},
+      {"name": "Strassen_Tplus_asym_5_6", "family": "strassen_augmented_asym", "border_rank": 7, "tau_k1": 2.602402135, "tau_k2": 2.598947674, "tau_k3": 2.597015708, "tau_k4": 2.596164368, "delta_k1_vs_cw": 0.215212227, "delta_k2_vs_cw": 0.223470762, "delta_k3_vs_cw": 0.222027006, "delta_k4_vs_cw": 0.223239050},
+      {"name": "Schonhage_<2,1,2>_plus_<1,1,1>", "family": "schonhage", "border_rank": 5, "tau_k1": 3.000000000, "tau_k2": 3.000000000, "tau_k3": 3.000000000, "tau_k4": 3.000000000, "delta_k1_vs_cw": 0.612810092, "delta_k2_vs_cw": 0.624523087, "delta_k3_vs_cw": 0.625011298, "delta_k4_vs_cw": 0.627074682},
+      {"name": "Schonhage_<3,1,3>_plus_<1,4,1>", "family": "schonhage", "border_rank": 10, "tau_k1": 2.593883338, "tau_k2": 2.593883338, "tau_k3": 2.593883338, "tau_k4": 2.593883338, "delta_k1_vs_cw": 0.206693430, "delta_k2_vs_cw": 0.218406426, "delta_k3_vs_cw": 0.218894637, "delta_k4_vs_cw": 0.220958020},
+      {"name": "Schonhage_<3,1,4>_plus_<1,6,1>", "family": "schonhage", "border_rank": 13, "tau_k1": 2.565338250, "tau_k2": 2.565338250, "tau_k3": 2.565338250, "tau_k4": 2.565338250, "delta_k1_vs_cw": 0.178148342, "delta_k2_vs_cw": 0.189861338, "delta_k3_vs_cw": 0.190349548, "delta_k4_vs_cw": 0.192412932},
+      {"name": "Schonhage_<4,1,4>_plus_<1,9,1>", "family": "schonhage", "border_rank": 17, "tau_k1": 2.547992912, "tau_k2": 2.547992912, "tau_k3": 2.547992912, "tau_k4": 2.547992912, "delta_k1_vs_cw": 0.160803004, "delta_k2_vs_cw": 0.172515999, "delta_k3_vs_cw": 0.173004210, "delta_k4_vs_cw": 0.175067594},
+      {"name": "Schonhage_<4,1,5>_plus_<1,12,1>", "family": "schonhage", "border_rank": 21, "tau_k1": 2.548626228, "tau_k2": 2.548626228, "tau_k3": 2.548626228, "tau_k4": 2.548626228, "delta_k1_vs_cw": 0.161436319, "delta_k2_vs_cw": 0.173149315, "delta_k3_vs_cw": 0.173637526, "delta_k4_vs_cw": 0.175700909},
+      {"name": "TPP_S3_<2,2,2>", "family": "cohn_umans_tpp", "border_rank": 9, "tau_k1": 3.169925001, "tau_k2": 3.169925001, "tau_k3": 3.169925001, "tau_k4": 3.169925001, "delta_k1_vs_cw": 0.782735093, "delta_k2_vs_cw": 0.794448089, "delta_k3_vs_cw": 0.794936300, "delta_k4_vs_cw": 0.796999683},
+      {"name": "TPP_D4_<2,2,2>", "family": "cohn_umans_tpp", "border_rank": 11, "tau_k1": 3.459431619, "tau_k2": 3.459431619, "tau_k3": 3.459431619, "tau_k4": 3.459431619, "delta_k1_vs_cw": 1.072241710, "delta_k2_vs_cw": 1.083954706, "delta_k3_vs_cw": 1.084442917, "delta_k4_vs_cw": 1.086506301},
+      {"name": "TPP_A4_<3,3,2>", "family": "cohn_umans_tpp", "border_rank": 26, "tau_k1": 3.381672128, "tau_k2": 3.381672128, "tau_k3": 3.381672128, "tau_k4": 3.381672128, "delta_k1_vs_cw": 0.994482220, "delta_k2_vs_cw": 1.006195216, "delta_k3_vs_cw": 1.006683426, "delta_k4_vs_cw": 1.008746810},
+      {"name": "TPP_D6_<2,2,4>", "family": "cohn_umans_tpp", "border_rank": 18, "tau_k1": 3.127443751, "tau_k2": 3.127443751, "tau_k3": 3.127443751, "tau_k4": 3.127443751, "delta_k1_vs_cw": 0.740253843, "delta_k2_vs_cw": 0.751966838, "delta_k3_vs_cw": 0.752455049, "delta_k4_vs_cw": 0.754518433},
+      {"name": "TPP_S4_<4,3,3>", "family": "cohn_umans_tpp", "border_rank": 55, "tau_k1": 3.354802852, "tau_k2": 3.354802852, "tau_k3": 3.354802852, "tau_k4": 3.354802852, "delta_k1_vs_cw": 0.967612944, "delta_k2_vs_cw": 0.979325939, "delta_k3_vs_cw": 0.979814150, "delta_k4_vs_cw": 0.981877534}
+    ]
+  },
+  "sparse_f2_search_discoveries": {
+    "total_candidates_generated": 12800,
+    "total_verified_zero_mismatch": 12800,
+    "total_nontrivial_non_cw_found": 5426,
+    "top_discoveries": [
+      {
+        "structure_type": "glued_2hub_non_cw",
+        "flattening_ranks": [4,4,4],
+        "num_components": 1,
+        "laser_tau_k1": 2.468358445, "laser_tau_k2": 2.449977698, "laser_tau_k3": 2.445369563, "laser_tau_k4": 2.443026633,
+        "degeneration": 
+        {
+          "name": "SparseDisc_h1_r4_t1756",
+          "family": "discovered_sparse_f2",
+          "notes": "",
+          "na": 4, "nb": 4, "nc": 4, "r": 4, "h": 1,
+          "blocks": [[1,1,1], [1,1,3], [3,1,1]],
+          "target_nnz": 7, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": null,
+          "terms": [
+            {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+            {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+            {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+            {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,2]]}
+          ]
+        }
+      },
+      {
+        "structure_type": "glued_2hub_non_cw",
+        "flattening_ranks": [5,5,5],
+        "num_components": 1,
+        "laser_tau_k1": 2.460149704, "laser_tau_k2": 2.452218061, "laser_tau_k3": 2.449695713, "laser_tau_k4": 2.448683626,
+        "degeneration": 
+        {
+          "name": "SparseDisc_h1_r5_t8180",
+          "family": "discovered_sparse_f2",
+          "notes": "",
+          "na": 5, "nb": 5, "nc": 5, "r": 5, "h": 1,
+          "blocks": [[1,1,1], [1,1,4], [4,1,1]],
+          "target_nnz": 9, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": null,
+          "terms": [
+            {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+            {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+            {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+            {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+            {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,2]]}
+          ]
+        }
+      },
+      {
+        "structure_type": "glued_2hub_non_cw",
+        "flattening_ranks": [6,6,6],
+        "num_components": 1,
+        "laser_tau_k1": 2.467090507, "laser_tau_k2": 2.462914795, "laser_tau_k3": 2.461154296, "laser_tau_k4": 2.460630853,
+        "degeneration": 
+        {
+          "name": "SparseDisc_h1_r6_t2648",
+          "family": "discovered_sparse_f2",
+          "notes": "",
+          "na": 6, "nb": 6, "nc": 6, "r": 6, "h": 1,
+          "blocks": [[1,1,1], [1,1,5], [5,1,1]],
+          "target_nnz": 11, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": null,
+          "terms": [
+            {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+            {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+            {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+            {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+            {"u": [[0,1],[5,2]], "v": [[0,1],[5,2]], "w": [[4,1]]},
+            {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1],[5,2]]}
+          ]
+        }
+      },
+      {
+        "structure_type": "glued_2hub_non_cw",
+        "flattening_ranks": [7,7,7],
+        "num_components": 1,
+        "laser_tau_k1": 2.477922017, "laser_tau_k2": 2.475448728, "laser_tau_k3": 2.474197836, "laser_tau_k4": 2.473737874,
+        "degeneration": 
+        {
+          "name": "SparseDisc_h1_r7_t8660",
+          "family": "discovered_sparse_f2",
+          "notes": "",
+          "na": 7, "nb": 7, "nc": 7, "r": 7, "h": 1,
+          "blocks": [[1,1,1], [1,1,6], [6,1,1]],
+          "target_nnz": 13, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": null,
+          "terms": [
+            {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+            {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+            {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+            {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+            {"u": [[0,1],[5,2]], "v": [[0,1],[5,2]], "w": [[4,1]]},
+            {"u": [[0,1],[6,2]], "v": [[0,1],[6,2]], "w": [[5,1]]},
+            {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,2]]}
+          ]
+        }
+      },
+      {
+        "structure_type": "glued_2hub_non_cw",
+        "flattening_ranks": [6,6,5],
+        "num_components": 1,
+        "laser_tau_k1": 2.478495142, "laser_tau_k2": 2.478495142, "laser_tau_k3": 2.478495142, "laser_tau_k4": 2.478495142,
+        "degeneration": 
+        {
+          "name": "SparseDisc_h1_r6_t8228",
+          "family": "discovered_sparse_f2",
+          "notes": "",
+          "na": 6, "nb": 6, "nc": 5, "r": 6, "h": 1,
+          "blocks": [[1,1,5], [5,1,1]],
+          "target_nnz": 10, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": null,
+          "terms": [
+            {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+            {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+            {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+            {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+            {"u": [[0,1],[5,2]], "v": [[0,1],[5,2]], "w": [[4,1]]},
+            {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1]]}
+          ]
+        }
+      },
+      {
+        "structure_type": "glued_2hub_non_cw",
+        "flattening_ranks": [5,5,4],
+        "num_components": 1,
+        "laser_tau_k1": 2.482892142, "laser_tau_k2": 2.482892142, "laser_tau_k3": 2.482892142, "laser_tau_k4": 2.482892142,
+        "degeneration": 
+        {
+          "name": "SparseDisc_h1_r5_t3164",
+          "family": "discovered_sparse_f2",
+          "notes": "",
+          "na": 5, "nb": 5, "nc": 4, "r": 5, "h": 1,
+          "blocks": [[1,1,4], [4,1,1]],
+          "target_nnz": 8, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": null,
+          "terms": [
+            {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+            {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+            {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+            {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+            {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1]]}
+          ]
+        }
+      },
+      {
+        "structure_type": "glued_2hub_non_cw",
+        "flattening_ranks": [7,7,6],
+        "num_components": 1,
+        "laser_tau_k1": 2.484393783, "laser_tau_k2": 2.484393783, "laser_tau_k3": 2.484393783, "laser_tau_k4": 2.484393783,
+        "degeneration": 
+        {
+          "name": "SparseDisc_h1_r7_t2388",
+          "family": "discovered_sparse_f2",
+          "notes": "",
+          "na": 7, "nb": 7, "nc": 6, "r": 7, "h": 1,
+          "blocks": [[1,1,6], [6,1,1]],
+          "target_nnz": 12, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": null,
+          "terms": [
+            {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+            {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+            {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+            {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+            {"u": [[0,1],[5,2]], "v": [[0,1],[5,2]], "w": [[4,1]]},
+            {"u": [[0,1],[6,2]], "v": [[0,1],[6,2]], "w": [[5,1]]},
+            {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1],[5,1]]}
+          ]
+        }
+      },
+      {
+        "structure_type": "glued_2hub_non_cw",
+        "flattening_ranks": [8,8,8],
+        "num_components": 1,
+        "laser_tau_k1": 2.489450843, "laser_tau_k2": 2.487864697, "laser_tau_k3": 2.486992848, "laser_tau_k4": 2.486517223,
+        "degeneration": 
+        {
+          "name": "SparseDisc_h1_r8_t7596",
+          "family": "discovered_sparse_f2",
+          "notes": "",
+          "na": 8, "nb": 8, "nc": 8, "r": 8, "h": 1,
+          "blocks": [[1,1,1], [1,1,7], [7,1,1]],
+          "target_nnz": 15, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": null,
+          "terms": [
+            {"u": [[0,1],[1,2]], "v": [[0,1],[1,2]], "w": [[0,1]]},
+            {"u": [[0,1],[2,2]], "v": [[0,1],[2,2]], "w": [[1,1]]},
+            {"u": [[0,1],[3,2]], "v": [[0,1],[3,2]], "w": [[2,1]]},
+            {"u": [[0,1],[4,2]], "v": [[0,1],[4,2]], "w": [[3,1]]},
+            {"u": [[0,1],[5,2]], "v": [[0,1],[5,2]], "w": [[4,1]]},
+            {"u": [[0,1],[6,2]], "v": [[0,1],[6,2]], "w": [[5,1]]},
+            {"u": [[0,1],[7,2]], "v": [[0,1],[7,2]], "w": [[6,1]]},
+            {"u": [[0,1]], "v": [[0,1]], "w": [[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,2]]}
+          ]
+        }
+      },
+      {
+        "structure_type": "glued_2hub_non_cw",
+        "flattening_ranks": [8,8,7],
+        "num_components": 1,
+        "laser_tau_k1": 2.493450310, "laser_tau_k2": 2.493450310, "laser_tau_k3": 2.493450310, "laser_tau_k4": 2.493450310,
+        "degeneration": 
+        {
+          "name": "SparseDisc_h1_r8_t2716",
+          "family": "discovered_sparse_f2",
+          "notes": "",
+          "na": 8, "nb": 8, "nc": 7, "r": 8, "h": 1,
+          "blocks": [[1,1,7], [7,1,1]],
+          "target_nnz": 14, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": null
+        }
+      },
+      {
+        "structure_type": "glued_2hub_non_cw",
+        "flattening_ranks": [9,9,9],
+        "num_components": 1,
+        "laser_tau_k1": 2.500626796, "laser_tau_k2": 2.499549082, "laser_tau_k3": 2.498940340, "laser_tau_k4": 2.498518843,
+        "degeneration": 
+        {
+          "name": "SparseDisc_h1_r9_t1528",
+          "family": "discovered_sparse_f2",
+          "notes": "",
+          "na": 9, "nb": 9, "nc": 9, "r": 9, "h": 1,
+          "blocks": [[1,1,1], [1,1,8], [8,1,1]],
+          "target_nnz": 17, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": null
+        }
+      },
+      {
+        "structure_type": "multi_block_direct_sum",
+        "flattening_ranks": [7,7,10],
+        "num_components": 2,
+        "laser_tau_k1": 2.593883338, "laser_tau_k2": 2.593883338, "laser_tau_k3": 2.593883338, "laser_tau_k4": 2.593883338,
+        "degeneration": 
+        {
+          "name": "SparseDisc_Sch_h2_r10_t58",
+          "family": "schonhage",
+          "notes": "Exact F_2[eps] degree-2 degeneration of <3,1,3> (+) <1,4,1> of border rank 10",
+          "na": 7, "nb": 7, "nc": 10, "r": 10, "h": 2,
+          "blocks": [[3,1,3], [1,4,1]],
+          "target_nnz": 13, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": 2.593883338
+        }
+      },
+      {
+        "structure_type": "multi_block_direct_sum",
+        "flattening_ranks": [9,9,11],
+        "num_components": 3,
+        "laser_tau_k1": 2.619822268, "laser_tau_k2": 2.619822268, "laser_tau_k3": 2.619822268, "laser_tau_k4": 2.619822268,
+        "degeneration": 
+        {
+          "name": "SparseDisc_SchGlue_h2_r12_t114",
+          "family": "schonhage",
+          "notes": "Exact F_2[eps] degree-2 degeneration of <3,1,3> (+) <1,4,1> of border rank 10",
+          "na": 9, "nb": 9, "nc": 11, "r": 12, "h": 2,
+          "blocks": [[3,1,3], [1,4,1], [1,2,1]],
+          "target_nnz": 15, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": 2.619822268
+        }
+      },
+      {
+        "structure_type": "multi_block_direct_sum",
+        "flattening_ranks": [6,9,11],
+        "num_components": 2,
+        "laser_tau_k1": 2.643682987, "laser_tau_k2": 2.643682987, "laser_tau_k3": 2.643682987, "laser_tau_k4": 2.643682987,
+        "degeneration": 
+        {
+          "name": "SparseDisc_Sch_h2_r11_t2570",
+          "family": "schonhage",
+          "notes": "Exact F_2[eps] degree-2 degeneration of <2,1,5> (+) <1,4,1> of border rank 11",
+          "na": 6, "nb": 9, "nc": 11, "r": 11, "h": 2,
+          "blocks": [[2,1,5], [1,4,1]],
+          "target_nnz": 14, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": 2.643682987
+        }
+      },
+      {
+        "structure_type": "multi_block_direct_sum",
+        "flattening_ranks": [5,7,9],
+        "num_components": 2,
+        "laser_tau_k1": 2.665760369, "laser_tau_k2": 2.665760369, "laser_tau_k3": 2.665760369, "laser_tau_k4": 2.665760369,
+        "degeneration": 
+        {
+          "name": "SparseDisc_Sch_h2_r9_t3470",
+          "family": "schonhage",
+          "notes": "Exact F_2[eps] degree-2 degeneration of <2,1,4> (+) <1,3,1> of border rank 9",
+          "na": 5, "nb": 7, "nc": 9, "r": 9, "h": 2,
+          "blocks": [[2,1,4], [1,3,1]],
+          "target_nnz": 11, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": 2.665760369
+        }
+      },
+      {
+        "structure_type": "multi_block_direct_sum",
+        "flattening_ranks": [7,9,10],
+        "num_components": 3,
+        "laser_tau_k1": 2.691198820, "laser_tau_k2": 2.691198820, "laser_tau_k3": 2.691198820, "laser_tau_k4": 2.691198820,
+        "degeneration": 
+        {
+          "name": "SparseDisc_SchGlue_h2_r11_t5710",
+          "family": "schonhage",
+          "notes": "Exact F_2[eps] degree-2 degeneration of <2,1,4> (+) <1,3,1> of border rank 9",
+          "na": 7, "nb": 9, "nc": 10, "r": 11, "h": 2,
+          "blocks": [[2,1,4], [1,3,1], [1,2,1]],
+          "target_nnz": 13, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": 2.691198820
+        }
+      },
+      {
+        "structure_type": "multi_block_direct_sum",
+        "flattening_ranks": [6,6,10],
+        "num_components": 2,
+        "laser_tau_k1": 2.713869611, "laser_tau_k2": 2.713869611, "laser_tau_k3": 2.713869611, "laser_tau_k4": 2.713869611,
+        "degeneration": 
+        {
+          "name": "SparseDisc_Sch_h2_r10_t518",
+          "family": "schonhage_generalized",
+          "notes": "Exact F_2[eps] degree-2 degeneration of <3,1,3> (+) <1,3,1> of border rank 10",
+          "na": 6, "nb": 6, "nc": 10, "r": 10, "h": 2,
+          "blocks": [[3,1,3], [1,3,1]],
+          "target_nnz": 12, "mismatches": 0, "lower_deg_mismatches": 0, "target_deg_mismatches": 0,
+          "schonhage_tau": 2.713869611
+        }
+      }
+    ]
+  }
+}

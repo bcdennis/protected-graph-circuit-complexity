@@ -4,7 +4,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 
 - **Bases:** $B$ = free-complement De Morgan (`AND`/`OR`, free `NOT`), $C$ = counted `AND`/`OR`/`NOT`, $B_{\mathrm{mon}}$ = monotone `AND`/`OR`, $B_2$ = all 16 binary gates (incl. `XOR`/`XNOR`).
 - **Matching bound:** $\Phi(G) = 2|E| + |V| - 1 - \nu(G)$ for protected graphs $G^+$ ($S = V$); $\mathrm{UB}_{\mathrm{match}}(G) = 2|E| - 1 - \nu(G)$ for bare graphs ($S = \emptyset$).
-- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **349 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **372 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
 ---
 
@@ -66,6 +66,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 | **VP vs VNP: Grenet & Mignon–Ressayre LB** | Universal Grenet `det(L)=perm_m` (`dc(perm_m) <= 2^m - 1`), `checkDetRep_sound` + wrong-rep rejection, `Dual2` Hessian LB `m^2 <= 2n` (`dc(perm_2)=2`, `5 <= dc(perm_3) <= 7`, `8 <= dc(perm_4) <= 15`); `19.3B` `14x14` pencil search & exact $S_1 \dots S_{16}$ GCT Kronecker vs plethysm profiler | Algebraic Complexity ($\mathbb{F}_p$) | ✅ **Lean 4** + **C++20 Search/GCT** | [`DetPerm.lean`](lean/galaxy_vp_vnp/DetPerm.lean), [`HessianLB.lean`](lean/galaxy_vp_vnp/HessianLB.lean), [`search_perm4_gct.cpp`](lean/galaxy_vp_vnp/search_perm4_gct.cpp), [`vp_vnp_results.json`](lean/galaxy_vp_vnp/vp_vnp_results.json) |
 | **Valiant DAG Depth-Halving & $\mathbb{F}_2$ Rigidity** | Exact $\mathbb{F}_2$ Gaussian rank, `checkRigidityUB_sound`, full-rank $16\times 16$ circulant witnesses (`r=8 → 16`, `r=4 → 32`), `valiant_dag_depth_halving_rigidity`, `rigidity_implies_dag_size_lb`; exact $n=8$ (`417,199` subspaces) & $n \le 32$ 8-family profiles | $\mathbb{F}_2$-Linear DAGs | ✅ **Lean 4** + **C++20 Exact/Falsifier** | [`RigidityF2.lean`](lean/sunshot_valiant_rigidity/RigidityF2.lean), [`ValiantDepthCut.lean`](lean/sunshot_valiant_rigidity/ValiantDepthCut.lean), [`search_rigidity_f2.cpp`](lean/sunshot_valiant_rigidity/search_rigidity_f2.cpp), [`rigidity_results.json`](lean/sunshot_valiant_rigidity/rigidity_results.json) |
 | **Frankl Union-Closed Entropy Framework** | Pure rational binary entropy brackets, Gilmer–AHS–CL–Sawin–Pebody reduction (`frankl_1d_rational_3819`, `checkFranklBound_sound`, `no_valid_cert_ge_half`, `no_valid_2way_cert_ge_0382`, 4 invalid-bound rejections); `5,923,399` UC families ($n \le 12$, `0` CE $< 0.500$) + Witsenhausen vs 3-state Chernoff tail obstruction | Combinatorics / Info Theory | ✅ **Lean 4** + **C++20 Optimizer** | [`UnionEntropy.lean`](lean/sunshot_frankl/UnionEntropy.lean), [`CouplingCert.lean`](lean/sunshot_frankl/CouplingCert.lean), [`search_frankl_couplings.cpp`](lean/sunshot_frankl/search_frankl_couplings.cpp), [`frankl_results.json`](lean/sunshot_frankl/frankl_results.json) |
+| **MatMul $\omega$ Border Rank & Schönhage $\tau$** | Exact $\mathbb{F}_2[\varepsilon]$ border-rank degenerations (`checkBorderRank_sound`, Strassen 7 & Schönhage $\langle 4,1,4\rangle \oplus \langle 1,9,1\rangle$ border rank 17 by `rfl`, 3 corrupted rejections, `borderRank_tensorPow_le`, `schonhage_tau_lt_85_100`); `63+28` verified degenerations, $k \le 4$ laser benchmarks (`CW_5`: `2.372925`), Augmented Strassen $T_3^+$ (`2.4430` vs `CW_2` `2.4706`) | Bilinear Tensors ($\mathbb{F}_2[\varepsilon]$) | ✅ **Lean 4** + **C++20 Laser Search** | [`BorderRank.lean`](lean/sunshot_matmul_omega/BorderRank.lean), [`SchonhageFinite.lean`](lean/sunshot_matmul_omega/SchonhageFinite.lean), [`search_base_tensors.cpp`](lean/sunshot_matmul_omega/search_base_tensors.cpp), [`omega_results.json`](lean/sunshot_matmul_omega/omega_results.json) |
 
 ### Exact Polyhedra, Cubes, Cubics & R34 Benchmarks
 
@@ -103,6 +104,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 - **[`lean/galaxy_vp_vnp/`](lean/galaxy_vp_vnp/)** — Standalone pure Lean 4.36.0 project: universal Grenet `det(L)=perm_m`, `checkDetRep_sound`, Mignon–Ressayre `Dual2` Hessian-rank LB (`dc(perm_2)=2`, `8 <= dc(perm_4) <= 15`), `19.3B`-pencil `perm_4` search, and exact $S_1 \dots S_{16}$ GCT Kronecker vs plethysm profiler ([`AxiomCheck.lean`](lean/galaxy_vp_vnp/AxiomCheck.lean)).
 - **[`lean/sunshot_valiant_rigidity/`](lean/sunshot_valiant_rigidity/)** — Standalone pure Lean 4.36.0 project: exact $\mathbb{F}_2$ Gaussian rank, `checkRigidityUB_sound`, Valiant (1977) finite DAG MSB depth-halving rigidity reduction, and exact $n=8$ / $n \le 32$ 8-family rigidity profiles ([`AxiomCheck.lean`](lean/sunshot_valiant_rigidity/AxiomCheck.lean)).
 - **[`lean/sunshot_frankl/`](lean/sunshot_frankl/)** — Standalone pure Lean 4.36.0 project: rational binary entropy brackets, Gilmer–AHS–CL–Sawin–Pebody union-closed reduction up to `0.3819`, `checkFranklBound_sound`, impossibility barriers (`no_valid_cert_ge_half`, `no_valid_2way_cert_ge_0382`), and 32-core `k`-way coupling / `5.92M`-family hunt ([`AxiomCheck.lean`](lean/sunshot_frankl/AxiomCheck.lean)).
+- **[`lean/sunshot_matmul_omega/`](lean/sunshot_matmul_omega/)** — Standalone pure Lean 4.36.0 project: exact $\mathbb{F}_2[\varepsilon]$ border-rank degenerations, Strassen 7 & Schönhage $\langle 4,1,4\rangle \oplus \langle 1,9,1\rangle$ border rank 17 (`rfl`), `schonhage_tau_lt_85_100`, and 32-core non-$CW_q$ / $k \le 4$ laser benchmark suite ([`AxiomCheck.lean`](lean/sunshot_matmul_omega/AxiomCheck.lean)).
 - **[`docs/`](docs/)** — Self-contained mathematical writeups and adversarial audit report ([`AUDIT_REPORT.md`](docs/AUDIT_REPORT.md)).
 - **[`verifiers/`](verifiers/)** — Zero-dependency Python 3 verifiers, C++ proof exporters, and 314.8B-circuit falsification suite ([`fp_hunter.cpp`](verifiers/audit/fp_hunter.cpp)).
 - **[`prior_tracks/`](prior_tracks/)** — Consolidated standalone suites:
@@ -148,6 +150,10 @@ lake --dir lean/sunshot_valiant_rigidity env lean lean/sunshot_valiant_rigidity/
 # Frankl Union-Closed Entropy Framework & Coupling Certificates:
 lake --dir lean/sunshot_frankl build
 lake --dir lean/sunshot_frankl env lean lean/sunshot_frankl/AxiomCheck.lean
+
+# Matrix Multiplication Omega Border Rank & Schonhage Tau:
+lake --dir lean/sunshot_matmul_omega build
+lake --dir lean/sunshot_matmul_omega env lean lean/sunshot_matmul_omega/AxiomCheck.lean
 ```
 
 ### Optional Large Pure-Kernel Lean Certs (`v1.1.0` & `v1.2.0` Releases)
