@@ -1,0 +1,12 @@
+name = "sunshot_valiant_rigidity"
+version = "0.1.0"
+defaultTargets = ["RigidityF2", "ValiantDepthCut", "AxiomCheck"]
+
+[[lean_lib]]
+name = "RigidityF2"
+
+[[lean_lib]]
+name = "ValiantDepthCut"
+
+[[lean_lib]]
+name = "AxiomCheck"
