@@ -1,0 +1,13 @@
+name = "ood_nct3"
+version = "0.1.0"
+defaultTargets = ["Nct3", "Nct3Checker", "check_nct3_table"]
+
+[[lean_lib]]
+name = "Nct3"
+
+[[lean_lib]]
+name = "Nct3Checker"
+
+[[lean_exe]]
+name = "check_nct3_table"
+root = "CheckNct3Main"

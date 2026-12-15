@@ -1,0 +1,118 @@
+{
+  "problem": "3-bit reversible NCT exact minimum gate count on S_8",
+  "group_order": 40320,
+  "generator_count": 12,
+  "directed_edge_count": 483840,
+  "max_distance": 8,
+  "bfs_elapsed_seconds": 0.650375,
+  "histogram": {
+    "0": 1,
+    "1": 12,
+    "2": 102,
+    "3": 625,
+    "4": 2780,
+    "5": 8921,
+    "6": 17049,
+    "7": 10253,
+    "8": 577
+  },
+  "spmh_2003_reference_histogram": {
+    "0": 1,
+    "1": 12,
+    "2": 102,
+    "3": 625,
+    "4": 2780,
+    "5": 8921,
+    "6": 17049,
+    "7": 10253,
+    "8": 577
+  },
+  "spmh_2003_discrepancy_count": 0,
+  "table_file": "nct3_dist_table.txt",
+  "lean_verified_checker": {
+    "valid_table_exit_code": 0,
+    "valid_table_elapsed_seconds": 0.43565,
+    "valid_table_stdout": [
+      "layer 0: 1",
+      "layer 1: 12",
+      "layer 2: 102",
+      "layer 3: 625",
+      "layer 4: 2780",
+      "layer 5: 8921",
+      "layer 6: 17049",
+      "layer 7: 10253",
+      "layer 8: 577",
+      "VERIFIED_NCT3_TABLE count=40320 max=8"
+    ],
+    "all_perturbations_rejected": true,
+    "perturbation_tests": [
+      {
+        "name": "minus_1_layer1",
+        "index": 1,
+        "original_value": 1,
+        "perturbed_value": 0,
+        "delta": -1,
+        "exit_code": 1,
+        "elapsed_seconds": 0.020531,
+        "rejected": true
+      },
+      {
+        "name": "minus_1_layer4",
+        "index": 10,
+        "original_value": 4,
+        "perturbed_value": 3,
+        "delta": -1,
+        "exit_code": 1,
+        "elapsed_seconds": 0.011138,
+        "rejected": true
+      },
+      {
+        "name": "minus_1_layer8",
+        "index": 985,
+        "original_value": 8,
+        "perturbed_value": 7,
+        "delta": -1,
+        "exit_code": 1,
+        "elapsed_seconds": 0.042587,
+        "rejected": true
+      },
+      {
+        "name": "plus_1_layer0",
+        "index": 0,
+        "original_value": 0,
+        "perturbed_value": 1,
+        "delta": 1,
+        "exit_code": 1,
+        "elapsed_seconds": 0.021282,
+        "rejected": true
+      },
+      {
+        "name": "plus_1_layer4",
+        "index": 10,
+        "original_value": 4,
+        "perturbed_value": 5,
+        "delta": 1,
+        "exit_code": 1,
+        "elapsed_seconds": 0.049198,
+        "rejected": true
+      },
+      {
+        "name": "plus_1_layer8",
+        "index": 985,
+        "original_value": 8,
+        "perturbed_value": 9,
+        "delta": 1,
+        "exit_code": 1,
+        "elapsed_seconds": 0.064162,
+        "rejected": true
+      },
+      {
+        "name": "truncated_size_40319",
+        "table_size": 40319,
+        "exit_code": 1,
+        "elapsed_seconds": 0.021859,
+        "rejected": true
+      }
+    ]
+  }
+}
