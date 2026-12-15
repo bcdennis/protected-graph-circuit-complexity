@@ -1,0 +1,16 @@
+name = "ood_aig_npn4"
+version = "0.1.0"
+defaultTargets = ["Aig4", "AigSatBridge", "AxiomCheck", "check_aig_lrat"]
+
+[[lean_lib]]
+name = "Aig4"
+
+[[lean_lib]]
+name = "AigSatBridge"
+
+[[lean_lib]]
+name = "AxiomCheck"
+
+[[lean_exe]]
+name = "check_aig_lrat"
+root = "CheckAigLratMain"

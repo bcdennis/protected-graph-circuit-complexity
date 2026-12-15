@@ -4,7 +4,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 
 - **Bases:** $B$ = free-complement De Morgan (`AND`/`OR`, free `NOT`), $C$ = counted `AND`/`OR`/`NOT`, $B_{\mathrm{mon}}$ = monotone `AND`/`OR`, $B_2$ = all 16 binary gates (incl. `XOR`/`XNOR`).
 - **Matching bound:** $\Phi(G) = 2|E| + |V| - 1 - \nu(G)$ for protected graphs $G^+$ ($S = V$); $\mathrm{UB}_{\mathrm{match}}(G) = 2|E| - 1 - \nu(G)$ for bare graphs ($S = \emptyset$).
-- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **596 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **616 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
 ---
 
@@ -75,6 +75,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 | **Monotone Duality & Benaloh–Leichter Secret Sharing (`166` 4-Party)** | Exact De Morgan duality (`monLB_dual_iff`, `monFormulaLB_dual_iff`), `monFormula_leaves_ge_monCircuit_plus_one` + lifted dual ladder/`Q_3`/`Petersen` bounds; Benaloh–Leichter over $\mathrm{Fin}\ q$ (`correct`, `share_count`, combinatorial perfect `privacy` via explicit bijection); **all 166 4-party monotone formula bounds exact by `rfl`** (`C_4=4`, `P_4=5`, `Diamond=6`, `K_4=8`) + 5 negative rejections | $B_{\mathrm{mon}}$ / Secret Sharing | ✅ **Lean 4 (`rfl`)** | [`MonDuality.lean`](lean/ood_secret_sharing/MonDuality.lean), [`BenalohLeichter.lean`](lean/ood_secret_sharing/BenalohLeichter.lean), [`Access4Exact.lean`](lean/ood_secret_sharing/Access4Exact.lean) |
 | **Full-$B_2$ Gate Elimination & Rational LP Potentials (`>= 3n`)** | Constructive `blum_fghk_3n_lower_bound` ($3n - 4s_0$ for affine dispersers), `checkB2Potential_sound`, Farkas `checkDualObstruction_sound`, exact FGHK `259/86` primal+dual optimality, 5 negative `rfl` rejections; native `check_b2_potential` verifies 5 exact primal=dual LP certs (`3/1`, `259/86`, modeled `52/17`, `28/9`, `16/5` across `215` branches) & rejects invalid cert | Full $B_2$ (`XOR`/`AND`) | ✅ **Lean 4** + **Proven-Sound Binary** (`check_b2_potential`) | [`B2Potential.lean`](lean/moonshot_b2_3_1n/B2Potential.lean), [`Baseline3n.lean`](lean/moonshot_b2_3_1n/Baseline3n.lean), [`b2_frontier_results.json`](lean/moonshot_b2_3_1n/b2_frontier_results.json) |
 | **Exact 4-Var XAG Multiplicative Complexity (`65,536` Functions)** | `mc_ea_invariant`, general-$n$ Schnorr ANF bound `mc_ge_anf_deg_sub_one`, Pfaffian `mc_bent4_ge_2`, all 8 canonical `EA(4)` classes exact in kernel, `checkEa4Table_sound`; native `check_ea4_table` certifies all `2,048` nonlinear witnesses (`65,536` total: `MC=0:32, 1:1120, 2:31616, 3:32768`, max `3`) in `33.4ms` & rejects `3/3` perturbations | XAG (`AND`/`XOR`) | ✅ **Lean 4** + **Proven-Sound Binary** (`check_ea4_table`) | [`Xag.lean`](lean/ood_xag_mc/Xag.lean), [`Ea4Exact.lean`](lean/ood_xag_mc/Ea4Exact.lean), [`Ea4Table.lean`](lean/ood_xag_mc/Ea4Table.lean), [`ea4_results.json`](lean/ood_xag_mc/ea4_results.json) |
+| **Exact 4-Input AIG Complexity (`222` NPN-4 Classes / `65,536` Functions)** | `aig_npn_invariant`, `canonNpn4_count_222`, pure-kernel `rfl` `AigUB` across all `222` classes (`all_222_aig_ub_certified`, `parity4_aig_ub_9`), sound SAT+DAG symmetry-breaking bridge (`aig_lrat_certifies_lb`, `aig_lrat_g0_certifies_lb`, `aig_lrat_g0_g1_certifies_lb`), in-kernel `c000f_aig_exact_1_kernel`; native `check_aig_lrat` verifies **680/680** UNSAT LRAT proofs (`59.38M` steps, `3.92B` hints, `0` failed; hist `0:2..9:37 [Parity-4], 10:4`) & rejects `2/2` forgeries | AIG (`AND`/`NOT` DAG) | ✅ **Lean 4 (`rfl`)** + **Proven-Sound Binary** (`check_aig_lrat`) | [`Aig4.lean`](lean/ood_aig_npn4/Aig4.lean), [`AigSatBridge.lean`](lean/ood_aig_npn4/AigSatBridge.lean), [`npn4_results.json`](lean/ood_aig_npn4/npn4_results.json) |
 
 ### Exact Polyhedra, Cubes, Cubics & R34 Benchmarks
 
@@ -121,6 +122,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 - **[`lean/ood_secret_sharing/`](lean/ood_secret_sharing/)** — Standalone pure Lean 4.36.0 project: monotone De Morgan duality, lifted dual hypergraph formula LBs, Benaloh–Leichter additive secret sharing over $\mathrm{Fin}\ q$ (correctness, exact share count, combinatorial perfect privacy), and all 166 exact 4-party monotone formula bounds by `rfl` ([`AxiomCheck.lean`](lean/ood_secret_sharing/AxiomCheck.lean)).
 - **[`lean/moonshot_b2_3_1n/`](lean/moonshot_b2_3_1n/)** — Standalone pure Lean 4.36.0 project: full-$B_2$ affine/quadratic substitution gate elimination, constructive `blum_fghk_3n_lower_bound`, `checkB2Potential_sound` & Farkas `checkDualObstruction_sound`, native `check_b2_potential`, and exact rational Simplex LP explorer ([`AxiomCheck.lean`](lean/moonshot_b2_3_1n/AxiomCheck.lean)).
 - **[`lean/ood_xag_mc/`](lean/ood_xag_mc/)** — Standalone pure Lean 4.36.0 project: XAG EA invariance, general-$n$ Schnorr ANF bound `mc_ge_anf_deg_sub_one`, all 8 exact `EA(4)` classes, `checkEa4Table_sound`, and native `check_ea4_table` certifying exact `MC` for all `65,536` 4-var Boolean functions ([`AxiomCheck.lean`](lean/ood_xag_mc/AxiomCheck.lean)).
+- **[`lean/ood_aig_npn4/`](lean/ood_aig_npn4/)** — Standalone pure Lean 4.36.0 project: 768-element `Npn4` invariance, pure-kernel `rfl` `AigUB` across all `222` NPN-4 classes, sound $s$-gate AIG DAG SAT + 5-rule symmetry-breaking LRAT bridge, and native `check_aig_lrat` certifying all `680/680` UNSAT LRAT proofs across `65,536` 4-input functions ([`AxiomCheck.lean`](lean/ood_aig_npn4/AxiomCheck.lean)).
 - **[`docs/`](docs/)** — Self-contained mathematical writeups and adversarial audit report ([`AUDIT_REPORT.md`](docs/AUDIT_REPORT.md)).
 - **[`verifiers/`](verifiers/)** — Zero-dependency Python 3 verifiers, C++ proof exporters, and 314.8B-circuit falsification suite ([`fp_hunter.cpp`](verifiers/audit/fp_hunter.cpp)).
 - **[`prior_tracks/`](prior_tracks/)** — Consolidated standalone suites:
@@ -199,6 +201,9 @@ python3 discovery_engine/run_loop.py --suite discovery_engine/holdout_eval.json 
 
 # Exact 4-Variable XAG Multiplicative Complexity (all 65,536 functions):
 (cd lean/ood_xag_mc && lake build check_ea4_table && lake env lean AxiomCheck.lean && lake exe check_ea4_table ea4_witness_table.txt)
+
+# Exact 4-Input AIG Complexity (all 222 NPN-4 classes / 65,536 functions):
+(cd lean/ood_aig_npn4 && lake build && lake env lean AxiomCheck.lean && lake exe check_aig_lrat --self-test)
 ```
 
 ### Optional Large Pure-Kernel Lean Certs (`v1.1.0` & `v1.2.0` Releases)
