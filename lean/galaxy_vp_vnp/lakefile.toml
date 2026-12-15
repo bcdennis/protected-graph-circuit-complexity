@@ -1,0 +1,12 @@
+name = "galaxy_vp_vnp"
+version = "0.1.0"
+defaultTargets = ["DetPerm", "HessianLB", "AxiomCheck"]
+
+[[lean_lib]]
+name = "DetPerm"
+
+[[lean_lib]]
+name = "HessianLB"
+
+[[lean_lib]]
+name = "AxiomCheck"

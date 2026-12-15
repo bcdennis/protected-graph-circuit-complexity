@@ -1,8 +1,8 @@
-# Lean 4 Verification Ledger (`271` Pure Lean 4.36.0 Headline Theorems)
+# Lean 4 Verification Ledger (`301` Pure Lean 4.36.0 Headline Theorems)
 
 **Standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
-## 1. Pure Lean 4.36.0 Kernel Proofs (`271` Axiom-Checked Headline Theorems)
+## 1. Pure Lean 4.36.0 Kernel Proofs (`301` Axiom-Checked Headline Theorems)
 
 | Audit File | Theorems | Scope |
 |---|---:|---|
@@ -13,6 +13,7 @@
 | [`lean/fc_kernel/FcKernel/Phase6AxiomCheck.lean`](lean/fc_kernel/FcKernel/Phase6AxiomCheck.lean) | 52 | **Full Corollary 10A** (ALL $K_4 \cdot T$ for any rooted tree $T$ at any vertex of $K_4$, replaying `K4_{4,5}w0_x0`), **17th & 18th Polyhedra** (`(Q_3+space diag)^+ = 29`, `(Q_3+face diag)^+ = 29` — closing **18/18** polyhedra), **All 8/8 Connected Cubic Graphs $n \le 8$** in $B_{\mathrm{mon}}$ (incl. `Wagner M_8 = 19` and 3 other 8v cubics), bare `Diamond = 7`, `K_4 = 9`, `Two_C4_bridge = 11 < 13`, 4 LRAT base-LB certs, **Proven-Sound `S_4` Certificate Checker** (`checkS4FcCert_sound`, `checkS4MonCert_sound`, `s4_counted_not_ge_50_of_checked_certs`), **Proven-Sound RUP/LRAT Checker & Circuit Bridge** (`checkLrat_sound`, `circuit_encoding_unsat_implies_lb`, `orbit_lrat_unsat_implies_*`) |
 | [`lean/universe_p_vs_np_mcsp/AxiomCheck.lean`](lean/universe_p_vs_np_mcsp/AxiomCheck.lean) | 28 *(151 public)* | **Proof Complexity & MCSP Foundation**: unconditional exact finite integer Ben-Sasson–Wigderson (2001) width-size theorem (`bsw_width_size_nat`, `bsw_exp_size_lower_bound`), Atserias–Dalmau (2008) pebble game (`atserias_dalmau_width_game`), parameterized 3-regular Tseitin expander exponential Resolution lower bound (`tseitin_expander_width_lb`, `tseitin_expander_exp_res_lb`, `tseitin_unsat`), concrete **Petersen graph** instantiation (`petersen_expansion_4`, `petersen_tseitin_width_lb` giving width $\ge 5$, `petersen_tseitin_res_lb`), $O(1)$ array-backed LRAT soundness (`checkLratFast_sound`), plus 6 kernel-checked invalid-proof rejection `rfl` self-tests (`4` Resolution + `2` LRAT) |
 | [`lean/galaxy_rh_newman/AxiomCheck.lean`](lean/galaxy_rh_newman/AxiomCheck.lean) | 22 *(65 public)* | **RH / De Bruijn–Newman Discrete Winding Verifier**: exact dyadic-rational interval arithmetic (`Dyadic`, `DyadicInterval`, `contains_add/sub/neg/mul`), 4-half-plane covering-space lift (`sectorOfBox_avoidsZero`, `sheetLift_unique`, `quarterTurnSum_mod_4_eq_zero`, `computeWinding_sound`, `checkWindingLoop_sound`, `checkWindingLoop_nonzero_detected`), plus 7 kernel `rfl` positive/zero-enclosing/invalid-jump self-tests |
+| [`lean/galaxy_vp_vnp/AxiomCheck.lean`](lean/galaxy_vp_vnp/AxiomCheck.lean) | 30 | **VP vs VNP Algebraic Complexity**: exact polynomial identity checker (`checkDetRep_sound`), universal Grenet (2011) `det(L)=perm_m` over every commutative ring (`grenet_det_eq_perm`, `dc_perm_2_le_2`, `dc_perm_3_le_7`, `dc_perm_4_le_15`, plus `rfl` checks and wrong-rep rejections), and `Dual2` Mignon–Ressayre (2004) Hessian-rank LB (`gaussian_diagonalize`, `hessianDet_factors_through_2n`, `pigeonhole_fp_kernel`, `mignon_ressayre_hessian_lb`, `dc_perm_2_eq_2`, `5 <= dc(perm_3) <= 7`, `8 <= dc(perm_4) <= 15`) |
 
 ## 2. Compiled Proven-Sound Lean 4 Binary Execution
 
