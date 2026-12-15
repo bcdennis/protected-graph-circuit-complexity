@@ -1,12 +1,15 @@
 name = "sunshot_matmul_omega"
 version = "0.1.0"
-defaultTargets = ["BorderRank", "SchonhageFinite", "AxiomCheck"]
+defaultTargets = ["BorderRank", "SchonhageFinite", "DiscoveredCerts", "AxiomCheck"]
 
 [[lean_lib]]
 name = "BorderRank"
 
 [[lean_lib]]
 name = "SchonhageFinite"
+
+[[lean_lib]]
+name = "DiscoveredCerts"
 
 [[lean_lib]]
 name = "AxiomCheck"

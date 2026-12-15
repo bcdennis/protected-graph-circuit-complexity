@@ -8,6 +8,7 @@
 
 import BorderRank
 import SchonhageFinite
+import DiscoveredCerts
 
 -- 1. Border-Rank Degeneration Soundness & Kernel rfl Certifications
 #print axioms SunshotOmega.checkDegeneration_sound
@@ -37,3 +38,11 @@ import SchonhageFinite
 #print axioms SunshotOmega.schonhage_tau_lt_85_100
 #print axioms SunshotOmega.schonhage_255_beats_strassen
 #print axioms SunshotOmega.schonhage_binomial_volume_gt_rank
+
+-- 4. C++20-Discovered F_2[eps] Degenerations Kernel-Certified via checkDegeneration_sound
+#print axioms SunshotOmega.strassenTplus3_border_rank_le
+#print axioms SunshotOmega.strassenTplus4_border_rank_le
+#print axioms SunshotOmega.cw1_border_rank_le
+#print axioms SunshotOmega.bini222Partial_border_rank_le
+#print axioms SunshotOmega.bini322_border_rank_le
+#print axioms SunshotOmega.strassenTplus3_corrupted_rejected
