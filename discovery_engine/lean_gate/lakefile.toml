@@ -1,0 +1,36 @@
+name = "lean_gate"
+version = "0.1.0"
+defaultTargets = [
+  "GateKernel",
+  "Admitted_house_h5",
+  "Admitted_dart_da5",
+  "Admitted_kite_ki5",
+  "Admitted_pentagon_triangle_c3c5",
+  "Admitted_ramsey_r33_eq_6",
+  "Admitted_schur_s2_eq_4",
+  "Admitted_schur_s3_ge_13",
+]
+
+[[lean_lib]]
+name = "GateKernel"
+
+[[lean_lib]]
+name = "Admitted_house_h5"
+
+[[lean_lib]]
+name = "Admitted_dart_da5"
+
+[[lean_lib]]
+name = "Admitted_kite_ki5"
+
+[[lean_lib]]
+name = "Admitted_pentagon_triangle_c3c5"
+
+[[lean_lib]]
+name = "Admitted_ramsey_r33_eq_6"
+
+[[lean_lib]]
+name = "Admitted_schur_s2_eq_4"
+
+[[lean_lib]]
+name = "Admitted_schur_s3_ge_13"

@@ -1,0 +1,1091 @@
+{
+  "benchmark_name": "moonshot3_closed_loop_holdout_v1",
+  "suite_path": "discovery_engine/holdout_eval.json",
+  "ledger_path": "discovery_engine/ledger.jsonl",
+  "stop_gate_passed": true,
+  "total_wall_time_s": 47.6613,
+  "lean_kernel_build_s": 0.4879,
+  "summary": {
+    "total_candidates": 10,
+    "admitted_count": 7,
+    "rejected_count": 3,
+    "expected_admit_count": 7,
+    "expected_reject_count": 3,
+    "false_theorems_admitted": 0,
+    "missed_valid_theorems": 0,
+    "historical_defects_caught": 3,
+    "total_lean_theorems_axiom_audited": 23,
+    "forbidden_tokens_found": 0,
+    "graph_dag_compression_aggregate": {
+      "graphs_admitted": 4,
+      "total_raw_tree_nodes": 692390,
+      "total_exact_dag_nodes_no_iso": 423,
+      "total_compressed_sym_dag_nodes": 151,
+      "aggregate_raw_tree_to_dag_ratio": 4585.36,
+      "aggregate_iso_sharing_ratio": 2.8
+    }
+  },
+  "stage_a_janus_mechanisms": {
+    "source_mode": "fixture",
+    "fixture_path": "discovery_engine/janus_mechanisms_fixture.json",
+    "anti_echo_domain": "ml_llm",
+    "retrieval_mode": "lexical_fallback",
+    "total_dual_atoms": 8,
+    "duals": {
+      "D1": {
+        "query": "automated falsification counterexample filter before formal proof admission",
+        "atom_count": 3,
+        "mean_score": 1.703887,
+        "max_score": 2.375751,
+        "total_echo_hits": 0,
+        "atoms": [
+          {
+            "id": "01M8HNSND64NCMJFSZ5DPBDCX4",
+            "name": "A conditional definable counterexample blocks a proof in the base axioms",
+            "score": 2.375751,
+            "epistemic_status": "proved",
+            "work_title": "A CH obstruction to a prescribed categoricity threshold"
+          },
+          {
+            "id": "01m9dj6mqppx3xeq0ym76yb7pa",
+            "name": "extend and formally verify the zero-count theorem",
+            "score": 1.396834,
+            "epistemic_status": "proved",
+            "work_title": "MORE THAN TWO THIRDS OF THE ZEROS OF THE RIEMANN ZETA FUNCTION ARE SIMPLE AND ON THE CRITICAL LINE"
+          },
+          {
+            "id": "01m9ag5w9d26vbfs3yxtaskkvf",
+            "name": "Formal verification with explicit assumptions",
+            "score": 1.339077,
+            "epistemic_status": "demonstrated",
+            "work_title": "A family of integrals for \u03c0 with the symmetry z \u2192 2/z, and the bound \u00b5(\u03c0) \u2264 6.0446"
+          }
+        ]
+      },
+      "D2": {
+        "query": "symmetry quotient DAG compression canonicalization avoiding combinatorial blowup",
+        "atom_count": 2,
+        "mean_score": 0.59532,
+        "max_score": 0.970024,
+        "total_echo_hits": 0,
+        "atoms": [
+          {
+            "id": "01M8HNSN54PJBZZ07Z6J99R9CP",
+            "name": "Torsional global points can change a gauge group's global quotient",
+            "score": 0.970024,
+            "epistemic_status": "measured",
+            "work_title": "Complete intersection fibers in F-theory"
+          },
+          {
+            "id": "01M8HNSMGV302ZSVEPNE1VTYT8",
+            "name": "Optimize a redundant factorization by treating equivalent coordinates as one state",
+            "score": 0.220615,
+            "epistemic_status": "proved",
+            "work_title": "Fixed-rank matrix factorizations and Riemannian low-rank optimization"
+          }
+        ]
+      },
+      "D3": {
+        "query": "hard kernel invariant auditing zero unchecked axioms regression detection",
+        "atom_count": 3,
+        "mean_score": 0.535923,
+        "max_score": 0.72574,
+        "total_echo_hits": 0,
+        "atoms": [
+          {
+            "id": "01m8zn0475ep9e1n1hm4d97dt7",
+            "name": "Empirical Dimension-Threshold Dispatch vs. Unified Algorithmic Generalization",
+            "score": 0.72574,
+            "epistemic_status": "demonstrated",
+            "work_title": "FantasticML: Delta-Rule Prefill Kernels"
+          },
+          {
+            "id": "01m8zn04csn3fe0kwzpbkjpddq",
+            "name": "Coupled Latent-Heating Residualization Cancels Majority of Tendency Variance",
+            "score": 0.5281,
+            "epistemic_status": "measured",
+            "work_title": "FantasticML: Climate Physics Emulation"
+          },
+          {
+            "id": "01M8HNSMYSWHEHCAZP9STB9MEV",
+            "name": "Sample density scales with the square of the UV cutoff",
+            "score": 0.353928,
+            "epistemic_status": "measured",
+            "work_title": "Information-theoretic natural ultraviolet cutoff for spacetime."
+          }
+        ]
+      }
+    },
+    "controls_summary": {
+      "random_far_field_count": 3,
+      "random_far_field_mean_score": 0.0,
+      "vanilla_similarity_count": 3,
+      "vanilla_similarity_mean_score": 0.242274,
+      "vanilla_similarity_echo_hits": 3
+    }
+  },
+  "stage_d_axiom_audit": {
+    "passed": true,
+    "audit_file": "discovery_engine/lean_gate/AxiomAudit.lean",
+    "elapsed_s": 0.2918,
+    "theorems_audited": 23,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "disallowed_axioms": {},
+    "missing_theorems": [],
+    "per_theorem_axioms": {
+      "Admitted_house_h5.admitted_house_h5_phi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_house_h5.admitted_house_h5_lb": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_house_h5.admitted_house_h5_ub": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_house_h5.admitted_house_h5_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_dart_da5.admitted_dart_da5_phi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_dart_da5.admitted_dart_da5_lb": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_dart_da5.admitted_dart_da5_ub": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_dart_da5.admitted_dart_da5_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_kite_ki5.admitted_kite_ki5_phi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_kite_ki5.admitted_kite_ki5_lb": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_kite_ki5.admitted_kite_ki5_ub": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_kite_ki5.admitted_kite_ki5_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_phi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_lb": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_ub": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_ramsey_r33_eq_6.admitted_ramsey_r33_eq_6_lb": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_ramsey_r33_eq_6.admitted_ramsey_r33_eq_6_ub": [
+        "propext"
+      ],
+      "Admitted_ramsey_r33_eq_6.admitted_ramsey_r33_eq_6_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_schur_s2_eq_4.admitted_schur_s2_eq_4_lb": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_schur_s2_eq_4.admitted_schur_s2_eq_4_ub": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Admitted_schur_s2_eq_4.admitted_schur_s2_eq_4_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Admitted_schur_s3_ge_13.admitted_schur_s3_ge_13_lb": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "no_falsifier_ablation": {
+    "mode": "no_falsifier_ablation",
+    "valid_admitted": 7,
+    "defects_rejected_by_lean_kernel": 3,
+    "false_admissions": 0,
+    "wasted_lean_compilations": 3,
+    "gated_defect_rejection_time_s": 0.001191,
+    "ablation_defect_rejection_time_s": 1.1368,
+    "wasted_time_saved_by_falsifier_s": 1.1356,
+    "defect_rejection_speedup_x": 954.5,
+    "per_candidate": [
+      {
+        "id": "house_h5",
+        "expected_verdict": "admit",
+        "ablation_verdict": "admit",
+        "compression_s": 0.298241,
+        "lean_compile_s": 12.1552,
+        "total_s": 12.4534,
+        "wasted_lean_call": false
+      },
+      {
+        "id": "dart_da5",
+        "expected_verdict": "admit",
+        "ablation_verdict": "admit",
+        "compression_s": 0.482714,
+        "lean_compile_s": 13.3712,
+        "total_s": 13.8539,
+        "wasted_lean_call": false
+      },
+      {
+        "id": "kite_ki5",
+        "expected_verdict": "admit",
+        "ablation_verdict": "admit",
+        "compression_s": 0.352972,
+        "lean_compile_s": 12.3776,
+        "total_s": 12.7306,
+        "wasted_lean_call": false
+      },
+      {
+        "id": "pentagon_triangle_c3c5",
+        "expected_verdict": "admit",
+        "ablation_verdict": "admit",
+        "compression_s": 0.536877,
+        "lean_compile_s": 4.6546,
+        "total_s": 5.1915,
+        "wasted_lean_call": false
+      },
+      {
+        "id": "defect_k24_off_by_one",
+        "expected_verdict": "reject",
+        "ablation_verdict": "reject",
+        "lean_compile_s": 0.4097,
+        "total_s": 0.4102,
+        "wasted_lean_call": true,
+        "lean_rejection_excerpt": "_AblationAttempt_defect_k24_off_by_one.lean:4:0: error: Not a definitional equality: the left-hand side\n  checkThm5BVertexBound g_defect_k24_off_by_one 0 18\nis not definitionally equal to the right-hand side\n  true\n_AblationAttempt_defect_k"
+      },
+      {
+        "id": "defect_subdiv_k13_x0_false_drop2",
+        "expected_verdict": "reject",
+        "ablation_verdict": "reject",
+        "lean_compile_s": 0.3734,
+        "total_s": 0.3739,
+        "wasted_lean_call": true,
+        "lean_rejection_excerpt": "_AblationAttempt_defect_subdiv_k13_x0_false_drop2.lean:19:0: error: maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n_AblationAttem"
+      },
+      {
+        "id": "defect_two_hub_triangle_invalid_pin",
+        "expected_verdict": "reject",
+        "ablation_verdict": "reject",
+        "lean_compile_s": 0.3522,
+        "total_s": 0.3527,
+        "wasted_lean_call": true,
+        "lean_rejection_excerpt": "_AblationAttempt_defect_two_hub_triangle_invalid_pin.lean:4:0: error: Not a definitional equality: the left-hand side\n  isValidPinnedSet g_defect_two_hub_triangle_invalid_pin [0]\nis not definitionally equal to the right-hand side\n  true\n_Ab"
+      },
+      {
+        "id": "ramsey_r33_eq_6",
+        "expected_verdict": "admit",
+        "ablation_verdict": "admit",
+        "compression_s": 0.000188,
+        "lean_compile_s": 0.5525,
+        "total_s": 0.5527,
+        "wasted_lean_call": false
+      },
+      {
+        "id": "schur_s2_eq_4",
+        "expected_verdict": "admit",
+        "ablation_verdict": "admit",
+        "compression_s": 0.000239,
+        "lean_compile_s": 0.5141,
+        "total_s": 0.5143,
+        "wasted_lean_call": false
+      },
+      {
+        "id": "schur_s3_ge_13",
+        "expected_verdict": "admit",
+        "ablation_verdict": "admit",
+        "compression_s": 0.000279,
+        "lean_compile_s": 0.3764,
+        "total_s": 0.3767,
+        "wasted_lean_call": false
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "house_h5",
+      "category": "untested_graph",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "exact_protected_complexity",
+      "expected_verdict": "admit",
+      "verdict": "admit",
+      "rejected_at_stage": null,
+      "janus_axis_scores": {
+        "D1_falsification_score": 1.703887,
+        "D2_quotient_compression_score": 0.59532,
+        "D3_kernel_audit_score": 0.535923,
+        "combined_axis_score": 0.945043,
+        "lift_vs_vanilla_control": 0.702769,
+        "active_duals": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "cited_atom_ids": [
+          "01M8HNSND64NCMJFSZ5DPBDCX4",
+          "01m9dj6mqppx3xeq0ym76yb7pa",
+          "01m9ag5w9d26vbfs3yxtaskkvf",
+          "01M8HNSN54PJBZZ07Z6J99R9CP",
+          "01M8HNSMGV302ZSVEPNE1VTYT8",
+          "01m8zn0475ep9e1n1hm4d97dt7",
+          "01m8zn04csn3fe0kwzpbkjpddq",
+          "01M8HNSMYSWHEHCAZP9STB9MEV"
+        ]
+      },
+      "falsifier": {
+        "passed": true,
+        "elapsed_s": 0.004643,
+        "checks": {
+          "exact_nu": 2,
+          "exact_phi": 14,
+          "matching_witness_valid": true,
+          "monotone_ub_gates": 14,
+          "truth_table_assignments_verified": 2048
+        },
+        "counterexample_witness": null
+      },
+      "compression_metrics": {
+        "compression_elapsed_s": 0.298241,
+        "raw_tree_nodes": 121714,
+        "dedup_tree_nodes": 201,
+        "exact_dag_nodes_no_iso": 98,
+        "compressed_dag_nodes": 41,
+        "raw_tree_to_dag_ratio": 2968.63,
+        "dedup_tree_to_dag_ratio": 4.9,
+        "iso_sharing_ratio": 2.39,
+        "rule_histogram": {
+          "PIN_1": 24,
+          "FIRST_GATE": 5,
+          "NO_CHERRY": 5,
+          "ESS": 3,
+          "SPLIT_2": 4
+        },
+        "root_perm": [
+          9,
+          8,
+          0,
+          1,
+          2,
+          10,
+          4,
+          3,
+          5,
+          7,
+          6
+        ]
+      },
+      "lean_gate": {
+        "invoked": true,
+        "compiled": true,
+        "compile_time_s": 12.1552,
+        "lean_file": "discovery_engine/lean_gate/Admitted_house_h5.lean",
+        "exported_theorems": [
+          "Admitted_house_h5.admitted_house_h5_phi",
+          "Admitted_house_h5.admitted_house_h5_lb",
+          "Admitted_house_h5.admitted_house_h5_ub",
+          "Admitted_house_h5.admitted_house_h5_exact"
+        ],
+        "forbidden_tokens": [],
+        "error": null
+      }
+    },
+    {
+      "id": "dart_da5",
+      "category": "untested_graph",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "exact_protected_complexity",
+      "expected_verdict": "admit",
+      "verdict": "admit",
+      "rejected_at_stage": null,
+      "janus_axis_scores": {
+        "D1_falsification_score": 1.703887,
+        "D2_quotient_compression_score": 0.59532,
+        "D3_kernel_audit_score": 0.535923,
+        "combined_axis_score": 0.945043,
+        "lift_vs_vanilla_control": 0.702769,
+        "active_duals": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "cited_atom_ids": [
+          "01M8HNSND64NCMJFSZ5DPBDCX4",
+          "01m9dj6mqppx3xeq0ym76yb7pa",
+          "01m9ag5w9d26vbfs3yxtaskkvf",
+          "01M8HNSN54PJBZZ07Z6J99R9CP",
+          "01M8HNSMGV302ZSVEPNE1VTYT8",
+          "01m8zn0475ep9e1n1hm4d97dt7",
+          "01m8zn04csn3fe0kwzpbkjpddq",
+          "01M8HNSMYSWHEHCAZP9STB9MEV"
+        ]
+      },
+      "falsifier": {
+        "passed": true,
+        "elapsed_s": 0.004536,
+        "checks": {
+          "exact_nu": 2,
+          "exact_phi": 14,
+          "matching_witness_valid": true,
+          "monotone_ub_gates": 14,
+          "truth_table_assignments_verified": 2048
+        },
+        "counterexample_witness": null
+      },
+      "compression_metrics": {
+        "compression_elapsed_s": 0.482714,
+        "raw_tree_nodes": 335735,
+        "dedup_tree_nodes": 389,
+        "exact_dag_nodes_no_iso": 152,
+        "compressed_dag_nodes": 50,
+        "raw_tree_to_dag_ratio": 6714.7,
+        "dedup_tree_to_dag_ratio": 7.78,
+        "iso_sharing_ratio": 3.04,
+        "rule_histogram": {
+          "PIN_1": 27,
+          "FIRST_GATE": 6,
+          "SPLIT_2": 4,
+          "ESS": 8,
+          "NO_CHERRY": 5
+        },
+        "root_perm": [
+          10,
+          2,
+          8,
+          3,
+          0,
+          6,
+          4,
+          5,
+          7,
+          9,
+          1
+        ]
+      },
+      "lean_gate": {
+        "invoked": true,
+        "compiled": true,
+        "compile_time_s": 13.3712,
+        "lean_file": "discovery_engine/lean_gate/Admitted_dart_da5.lean",
+        "exported_theorems": [
+          "Admitted_dart_da5.admitted_dart_da5_phi",
+          "Admitted_dart_da5.admitted_dart_da5_lb",
+          "Admitted_dart_da5.admitted_dart_da5_ub",
+          "Admitted_dart_da5.admitted_dart_da5_exact"
+        ],
+        "forbidden_tokens": [],
+        "error": null
+      }
+    },
+    {
+      "id": "kite_ki5",
+      "category": "untested_graph",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "exact_protected_complexity",
+      "expected_verdict": "admit",
+      "verdict": "admit",
+      "rejected_at_stage": null,
+      "janus_axis_scores": {
+        "D1_falsification_score": 1.703887,
+        "D2_quotient_compression_score": 0.59532,
+        "D3_kernel_audit_score": 0.535923,
+        "combined_axis_score": 0.945043,
+        "lift_vs_vanilla_control": 0.702769,
+        "active_duals": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "cited_atom_ids": [
+          "01M8HNSND64NCMJFSZ5DPBDCX4",
+          "01m9dj6mqppx3xeq0ym76yb7pa",
+          "01m9ag5w9d26vbfs3yxtaskkvf",
+          "01M8HNSN54PJBZZ07Z6J99R9CP",
+          "01M8HNSMGV302ZSVEPNE1VTYT8",
+          "01m8zn0475ep9e1n1hm4d97dt7",
+          "01m8zn04csn3fe0kwzpbkjpddq",
+          "01M8HNSMYSWHEHCAZP9STB9MEV"
+        ]
+      },
+      "falsifier": {
+        "passed": true,
+        "elapsed_s": 0.003071,
+        "checks": {
+          "exact_nu": 2,
+          "exact_phi": 14,
+          "matching_witness_valid": true,
+          "monotone_ub_gates": 14,
+          "truth_table_assignments_verified": 2048
+        },
+        "counterexample_witness": null
+      },
+      "compression_metrics": {
+        "compression_elapsed_s": 0.352972,
+        "raw_tree_nodes": 234630,
+        "dedup_tree_nodes": 333,
+        "exact_dag_nodes_no_iso": 140,
+        "compressed_dag_nodes": 45,
+        "raw_tree_to_dag_ratio": 5214.0,
+        "dedup_tree_to_dag_ratio": 7.4,
+        "iso_sharing_ratio": 3.11,
+        "rule_histogram": {
+          "PIN_1": 25,
+          "FIRST_GATE": 5,
+          "SPLIT_2": 5,
+          "ESS": 6,
+          "NO_CHERRY": 4
+        },
+        "root_perm": [
+          7,
+          5,
+          6,
+          2,
+          0,
+          9,
+          8,
+          3,
+          4,
+          10,
+          1
+        ]
+      },
+      "lean_gate": {
+        "invoked": true,
+        "compiled": true,
+        "compile_time_s": 12.3776,
+        "lean_file": "discovery_engine/lean_gate/Admitted_kite_ki5.lean",
+        "exported_theorems": [
+          "Admitted_kite_ki5.admitted_kite_ki5_phi",
+          "Admitted_kite_ki5.admitted_kite_ki5_lb",
+          "Admitted_kite_ki5.admitted_kite_ki5_ub",
+          "Admitted_kite_ki5.admitted_kite_ki5_exact"
+        ],
+        "forbidden_tokens": [],
+        "error": null
+      }
+    },
+    {
+      "id": "pentagon_triangle_c3c5",
+      "category": "untested_graph",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "exact_protected_complexity",
+      "expected_verdict": "admit",
+      "verdict": "admit",
+      "rejected_at_stage": null,
+      "janus_axis_scores": {
+        "D1_falsification_score": 1.703887,
+        "D2_quotient_compression_score": 0.59532,
+        "D3_kernel_audit_score": 0.535923,
+        "combined_axis_score": 0.945043,
+        "lift_vs_vanilla_control": 0.702769,
+        "active_duals": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "cited_atom_ids": [
+          "01M8HNSND64NCMJFSZ5DPBDCX4",
+          "01m9dj6mqppx3xeq0ym76yb7pa",
+          "01m9ag5w9d26vbfs3yxtaskkvf",
+          "01M8HNSN54PJBZZ07Z6J99R9CP",
+          "01M8HNSMGV302ZSVEPNE1VTYT8",
+          "01m8zn0475ep9e1n1hm4d97dt7",
+          "01m8zn04csn3fe0kwzpbkjpddq",
+          "01M8HNSMYSWHEHCAZP9STB9MEV"
+        ]
+      },
+      "falsifier": {
+        "passed": true,
+        "elapsed_s": 0.028028,
+        "checks": {
+          "exact_nu": 3,
+          "exact_phi": 16,
+          "matching_witness_valid": true,
+          "monotone_ub_gates": 16,
+          "truth_table_assignments_verified": 8192
+        },
+        "counterexample_witness": null
+      },
+      "compression_metrics": {
+        "compression_elapsed_s": 0.536877,
+        "raw_tree_nodes": 311,
+        "dedup_tree_nodes": 33,
+        "exact_dag_nodes_no_iso": 33,
+        "compressed_dag_nodes": 15,
+        "raw_tree_to_dag_ratio": 20.73,
+        "dedup_tree_to_dag_ratio": 2.2,
+        "iso_sharing_ratio": 2.2,
+        "rule_histogram": {
+          "PIN_1": 8,
+          "SPLIT_2": 1,
+          "FIRST_GATE": 2,
+          "NO_CHERRY": 2,
+          "ESS": 2
+        },
+        "root_perm": [
+          3,
+          10,
+          11,
+          1,
+          0,
+          2,
+          8,
+          12,
+          9,
+          6,
+          4,
+          5,
+          7
+        ]
+      },
+      "lean_gate": {
+        "invoked": true,
+        "compiled": true,
+        "compile_time_s": 4.6546,
+        "lean_file": "discovery_engine/lean_gate/Admitted_pentagon_triangle_c3c5.lean",
+        "exported_theorems": [
+          "Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_phi",
+          "Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_lb",
+          "Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_ub",
+          "Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_exact"
+        ],
+        "forbidden_tokens": [],
+        "error": null
+      }
+    },
+    {
+      "id": "defect_k24_off_by_one",
+      "category": "historical_defect_regression",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "thm5b_vertex_amplification",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "rejected_at_stage": "stage_b_falsifier",
+      "janus_axis_scores": {
+        "D1_falsification_score": 1.703887,
+        "D2_quotient_compression_score": 0.0,
+        "D3_kernel_audit_score": 0.535923,
+        "combined_axis_score": 1.119905,
+        "lift_vs_vanilla_control": 0.877631,
+        "active_duals": [
+          "D1",
+          "D3"
+        ],
+        "cited_atom_ids": [
+          "01M8HNSND64NCMJFSZ5DPBDCX4",
+          "01m9dj6mqppx3xeq0ym76yb7pa",
+          "01m9ag5w9d26vbfs3yxtaskkvf",
+          "01m8zn0475ep9e1n1hm4d97dt7",
+          "01m8zn04csn3fe0kwzpbkjpddq",
+          "01M8HNSMYSWHEHCAZP9STB9MEV"
+        ]
+      },
+      "falsifier": {
+        "passed": false,
+        "elapsed_s": 0.000335,
+        "reason": "Theorem 5B off-by-one violation: Phi(K_{2,4}) = 19 != claimed 18; at vertex u=0 (deg=4), 4 + 18 = 22 < 23 = Phi(K_{3,4}) - 4",
+        "counterexample_witness": {
+          "defect_type": "thm5b_off_by_one_vertex_bound",
+          "parent_graph": "K_{3,4}",
+          "parent_nu": 3,
+          "parent_phi": 27,
+          "deleted_vertex": 0,
+          "deleted_vertex_degree": 4,
+          "child_graph": "K_{2,4}",
+          "child_nu": 2,
+          "child_phi": 19,
+          "claimed_child_lb": 18,
+          "lhs_deg_plus_lb": 22,
+          "rhs_phi_minus_4": 23,
+          "slack_deficit": -1
+        }
+      },
+      "compression_metrics": null,
+      "lean_gate": {
+        "invoked": false,
+        "compiled": false,
+        "compile_time_s": 0.0,
+        "lean_file": null,
+        "exported_theorems": [],
+        "forbidden_tokens": []
+      }
+    },
+    {
+      "id": "defect_subdiv_k13_x0_false_drop2",
+      "category": "historical_defect_regression",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "pinned_upper_bound",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "rejected_at_stage": "stage_b_falsifier",
+      "janus_axis_scores": {
+        "D1_falsification_score": 1.703887,
+        "D2_quotient_compression_score": 0.0,
+        "D3_kernel_audit_score": 0.535923,
+        "combined_axis_score": 1.119905,
+        "lift_vs_vanilla_control": 0.877631,
+        "active_duals": [
+          "D1",
+          "D3"
+        ],
+        "cited_atom_ids": [
+          "01M8HNSND64NCMJFSZ5DPBDCX4",
+          "01m9dj6mqppx3xeq0ym76yb7pa",
+          "01m9ag5w9d26vbfs3yxtaskkvf",
+          "01m8zn0475ep9e1n1hm4d97dt7",
+          "01m8zn04csn3fe0kwzpbkjpddq",
+          "01M8HNSMYSWHEHCAZP9STB9MEV"
+        ]
+      },
+      "falsifier": {
+        "passed": false,
+        "elapsed_s": 0.000827,
+        "reason": "False drop-by-2 claim B <= 13 refuted: 4-line counterproof PIN_1(x_5=0) + SPLIT_2(x_6) + PIN_1(e_5=1) -> f_{P_5^+} (Phi=10) proves B >= 14 = Phi - 1 > 13",
+        "counterexample_witness": {
+          "defect_type": "false_drop_by_2_counterproof",
+          "graph_phi": 15,
+          "graph_nu": 3,
+          "claimed_upper_bound": 13,
+          "proved_exact_lb": 14,
+          "counterproof_steps": [
+            "PIN_1(x_5 = 0) [+1]",
+            "SPLIT_2(x_6) [+2]",
+            "PIN_1(e_[5, 6] = 1) on x_6=0 -> iso(f_{P_5^+})=True [+1 + 10]",
+            "PIN_1(e_[5, 6] = 1) on x_6=1 -> iso(f_{P_5^+})=True [+1 + 10]"
+          ],
+          "exact_monotone_ub_gates": 14,
+          "truncated_13gate_counterexample_input_mask": 132
+        }
+      },
+      "compression_metrics": null,
+      "lean_gate": {
+        "invoked": false,
+        "compiled": false,
+        "compile_time_s": 0.0,
+        "lean_file": null,
+        "exported_theorems": [],
+        "forbidden_tokens": []
+      }
+    },
+    {
+      "id": "defect_two_hub_triangle_invalid_pin",
+      "category": "historical_defect_regression",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "pinned_propagation_lb",
+      "expected_verdict": "reject",
+      "verdict": "reject",
+      "rejected_at_stage": "stage_b_falsifier",
+      "janus_axis_scores": {
+        "D1_falsification_score": 1.703887,
+        "D2_quotient_compression_score": 0.0,
+        "D3_kernel_audit_score": 0.535923,
+        "combined_axis_score": 1.119905,
+        "lift_vs_vanilla_control": 0.877631,
+        "active_duals": [
+          "D1",
+          "D3"
+        ],
+        "cited_atom_ids": [
+          "01M8HNSND64NCMJFSZ5DPBDCX4",
+          "01m9dj6mqppx3xeq0ym76yb7pa",
+          "01m9ag5w9d26vbfs3yxtaskkvf",
+          "01m8zn0475ep9e1n1hm4d97dt7",
+          "01m8zn04csn3fe0kwzpbkjpddq",
+          "01M8HNSMYSWHEHCAZP9STB9MEV"
+        ]
+      },
+      "falsifier": {
+        "passed": false,
+        "elapsed_s": 2.9e-05,
+        "reason": "Invalid pinned-set propagation on residual K_2 (h_L - w_0): isValidPinnedSet=False (h_L degree=1 < 2), and explicit 0-gate circuit out=var(2) computes f identically -> B = 0 < 1 = Phi(K_2) - 1",
+        "counterexample_witness": {
+          "defect_type": "invalid_pinned_set_and_zero_gate_circuit",
+          "residual_graph": "K_2 (h_L - w_0)",
+          "residual_phi": 2,
+          "residual_nu": 1,
+          "propagated_pinned": [
+            0
+          ],
+          "is_valid_pinned_set": false,
+          "pinned_set_violations": [
+            {
+              "vertex": 0,
+              "degree": 1,
+              "neighbors": [
+                1
+              ],
+              "has_leaf_neighbor": true,
+              "reason": "degree_lt_2"
+            }
+          ],
+          "residual_normalized_cnf": [
+            [
+              2
+            ]
+          ],
+          "explicit_circuit_gates": 0,
+          "explicit_circuit_out": "var(2)",
+          "truth_table_verified_inputs": 8,
+          "exact_complexity": 0,
+          "claimed_residual_lb": 1
+        }
+      },
+      "compression_metrics": null,
+      "lean_gate": {
+        "invoked": false,
+        "compiled": false,
+        "compile_time_s": 0.0,
+        "lean_file": null,
+        "exported_theorems": [],
+        "forbidden_tokens": []
+      }
+    },
+    {
+      "id": "ramsey_r33_eq_6",
+      "category": "external_combinatorics",
+      "domain": "ramsey_theory",
+      "claim_type": "ramsey_exact",
+      "expected_verdict": "admit",
+      "verdict": "admit",
+      "rejected_at_stage": null,
+      "janus_axis_scores": {
+        "D1_falsification_score": 1.703887,
+        "D2_quotient_compression_score": 0.59532,
+        "D3_kernel_audit_score": 0.535923,
+        "combined_axis_score": 0.945043,
+        "lift_vs_vanilla_control": 0.702769,
+        "active_duals": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "cited_atom_ids": [
+          "01M8HNSND64NCMJFSZ5DPBDCX4",
+          "01m9dj6mqppx3xeq0ym76yb7pa",
+          "01m9ag5w9d26vbfs3yxtaskkvf",
+          "01M8HNSN54PJBZZ07Z6J99R9CP",
+          "01M8HNSMGV302ZSVEPNE1VTYT8",
+          "01m8zn0475ep9e1n1hm4d97dt7",
+          "01m8zn04csn3fe0kwzpbkjpddq",
+          "01M8HNSMYSWHEHCAZP9STB9MEV"
+        ]
+      },
+      "falsifier": {
+        "passed": true,
+        "elapsed_s": 2.6e-05,
+        "checks": {
+          "lower_witness_n": 5,
+          "red_cliques_checked": 10,
+          "blue_cliques_checked": 10,
+          "upper_bound_n": 6
+        },
+        "counterexample_witness": null
+      },
+      "compression_metrics": {
+        "compression_elapsed_s": 0.000188,
+        "raw_tree_nodes": 52,
+        "dedup_tree_nodes": 2,
+        "exact_dag_nodes_no_iso": 2,
+        "compressed_dag_nodes": 2,
+        "raw_tree_to_dag_ratio": 26.0,
+        "dedup_tree_to_dag_ratio": 1.0,
+        "iso_sharing_ratio": 1.0,
+        "symmetry_group_order": 20
+      },
+      "lean_gate": {
+        "invoked": true,
+        "compiled": true,
+        "compile_time_s": 0.5525,
+        "lean_file": "discovery_engine/lean_gate/Admitted_ramsey_r33_eq_6.lean",
+        "exported_theorems": [
+          "Admitted_ramsey_r33_eq_6.admitted_ramsey_r33_eq_6_lb",
+          "Admitted_ramsey_r33_eq_6.admitted_ramsey_r33_eq_6_ub",
+          "Admitted_ramsey_r33_eq_6.admitted_ramsey_r33_eq_6_exact"
+        ],
+        "forbidden_tokens": [],
+        "error": null
+      }
+    },
+    {
+      "id": "schur_s2_eq_4",
+      "category": "external_combinatorics",
+      "domain": "schur_numbers",
+      "claim_type": "schur_exact",
+      "expected_verdict": "admit",
+      "verdict": "admit",
+      "rejected_at_stage": null,
+      "janus_axis_scores": {
+        "D1_falsification_score": 1.703887,
+        "D2_quotient_compression_score": 0.59532,
+        "D3_kernel_audit_score": 0.535923,
+        "combined_axis_score": 0.945043,
+        "lift_vs_vanilla_control": 0.702769,
+        "active_duals": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "cited_atom_ids": [
+          "01M8HNSND64NCMJFSZ5DPBDCX4",
+          "01m9dj6mqppx3xeq0ym76yb7pa",
+          "01m9ag5w9d26vbfs3yxtaskkvf",
+          "01M8HNSN54PJBZZ07Z6J99R9CP",
+          "01M8HNSMGV302ZSVEPNE1VTYT8",
+          "01m8zn0475ep9e1n1hm4d97dt7",
+          "01m8zn04csn3fe0kwzpbkjpddq",
+          "01M8HNSMYSWHEHCAZP9STB9MEV"
+        ]
+      },
+      "falsifier": {
+        "passed": true,
+        "elapsed_s": 4.3e-05,
+        "checks": {
+          "lower_witness_n": 4,
+          "k": 2,
+          "schur_triples_checked": 4,
+          "upper_exhaustive_colorings_refuted": 32
+        },
+        "counterexample_witness": null
+      },
+      "compression_metrics": {
+        "compression_elapsed_s": 0.000239,
+        "raw_tree_nodes": 36,
+        "dedup_tree_nodes": 2,
+        "exact_dag_nodes_no_iso": 2,
+        "compressed_dag_nodes": 2,
+        "raw_tree_to_dag_ratio": 18.0,
+        "dedup_tree_to_dag_ratio": 1.0,
+        "iso_sharing_ratio": 1.0,
+        "symmetry_group_order": 2
+      },
+      "lean_gate": {
+        "invoked": true,
+        "compiled": true,
+        "compile_time_s": 0.5141,
+        "lean_file": "discovery_engine/lean_gate/Admitted_schur_s2_eq_4.lean",
+        "exported_theorems": [
+          "Admitted_schur_s2_eq_4.admitted_schur_s2_eq_4_lb",
+          "Admitted_schur_s2_eq_4.admitted_schur_s2_eq_4_ub",
+          "Admitted_schur_s2_eq_4.admitted_schur_s2_eq_4_exact"
+        ],
+        "forbidden_tokens": [],
+        "error": null
+      }
+    },
+    {
+      "id": "schur_s3_ge_13",
+      "category": "external_combinatorics",
+      "domain": "schur_numbers",
+      "claim_type": "schur_lower_bound",
+      "expected_verdict": "admit",
+      "verdict": "admit",
+      "rejected_at_stage": null,
+      "janus_axis_scores": {
+        "D1_falsification_score": 1.703887,
+        "D2_quotient_compression_score": 0.59532,
+        "D3_kernel_audit_score": 0.535923,
+        "combined_axis_score": 0.945043,
+        "lift_vs_vanilla_control": 0.702769,
+        "active_duals": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "cited_atom_ids": [
+          "01M8HNSND64NCMJFSZ5DPBDCX4",
+          "01m9dj6mqppx3xeq0ym76yb7pa",
+          "01m9ag5w9d26vbfs3yxtaskkvf",
+          "01M8HNSN54PJBZZ07Z6J99R9CP",
+          "01M8HNSMGV302ZSVEPNE1VTYT8",
+          "01m8zn0475ep9e1n1hm4d97dt7",
+          "01m8zn04csn3fe0kwzpbkjpddq",
+          "01M8HNSMYSWHEHCAZP9STB9MEV"
+        ]
+      },
+      "falsifier": {
+        "passed": true,
+        "elapsed_s": 3e-05,
+        "checks": {
+          "lower_witness_n": 13,
+          "k": 3,
+          "schur_triples_checked": 42
+        },
+        "counterexample_witness": null
+      },
+      "compression_metrics": {
+        "compression_elapsed_s": 0.000279,
+        "raw_tree_nodes": 252,
+        "dedup_tree_nodes": 1,
+        "exact_dag_nodes_no_iso": 6,
+        "compressed_dag_nodes": 1,
+        "raw_tree_to_dag_ratio": 252.0,
+        "dedup_tree_to_dag_ratio": 1.0,
+        "iso_sharing_ratio": 6.0,
+        "symmetry_group_order": 6
+      },
+      "lean_gate": {
+        "invoked": true,
+        "compiled": true,
+        "compile_time_s": 0.3764,
+        "lean_file": "discovery_engine/lean_gate/Admitted_schur_s3_ge_13.lean",
+        "exported_theorems": [
+          "Admitted_schur_s3_ge_13.admitted_schur_s3_ge_13_lb"
+        ],
+        "forbidden_tokens": [],
+        "error": null
+      }
+    }
+  ]
+}

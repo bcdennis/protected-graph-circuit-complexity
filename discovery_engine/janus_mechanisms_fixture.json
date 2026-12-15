@@ -1,0 +1,298 @@
+{
+  "problem_statement": "Closed-loop conjecture-to-theorem discovery engine combining automated counterexample falsification, symmetry-quotiented DAG proof compression, and pure Lean 4 kernel admission gating for graph circuit complexity and finite Ramsey/Schur combinatorics",
+  "anti_echo_domain": "ml_llm",
+  "retrieval_mode": "lexical_fallback",
+  "duals": [
+    {
+      "dual_id": "D1",
+      "query": "automated falsification counterexample filter before formal proof admission",
+      "total_matched": 11,
+      "retrieval_mode": "lexical_fallback",
+      "atoms": [
+        {
+          "id": "01M8HNSND64NCMJFSZ5DPBDCX4",
+          "name": "A conditional definable counterexample blocks a proof in the base axioms",
+          "functional_problem": "Turns a conditional counterexample into a conditional nonprovability result for a precisely formalized universal categoricity-transfer rule.",
+          "abstraction": "Let T be a formal axiom system. If T proves that an extra sentence C implies a precisely formalized counterexample to a universal rule R, and consistency of T implies consistency of T together with C, then consistency of T implies that R is not provable in T. This conclusion requires a counterexample and rule that are both expressible in the language of T; it does not say that T proves the negation of R.",
+          "concrete": "There is a single first-order set-theory sentence \u0398 asserting the existence of coding maps and an abstract elementary class with countable L\u00f6wenheim\u2013Skolem number, at least two nonisomorphic models of size beth(\u03c92), and categoricity at \u039b+ where \u039b = beth((2^\u21351)^+). ZFC proves that CH implies \u0398. For every fixed formal version \u03a6 of the rule \u201ccategoricity at some cardinal at least beth((2^\u21350)^+) impli",
+          "limitations": "This is a one-sided metamathematical result: it does not prove \u00ac\u03a6 in ZFC and does not prove Con(ZFC + \u03a6).; It applies only to formalizations that imply the stated transfer for the explicitly encoded family.",
+          "epistemic_status": "proved",
+          "structural_patterns": [],
+          "work_id": "01M8HNSKYJVVKWXW2MNXBT89TH",
+          "work_title": "A CH obstruction to a prescribed categoricity threshold",
+          "publication_year": 2026,
+          "score": 2.375751,
+          "ts_rank": 0.283384,
+          "echo_hits": 0,
+          "pattern_overlap": 0
+        },
+        {
+          "id": "01m9dj6mqppx3xeq0ym76yb7pa",
+          "name": "extend and formally verify the zero-count theorem",
+          "functional_problem": "Carry a proved zero-count theorem from one family of functions to an analogous family and check the proof mechanically.",
+          "abstraction": "Generalize the theorem to an analogous family of functions and mechanically verify the proof so the result is checkable rather than only asserted.",
+          "concrete": "The results extend to primitive Dirichlet L-functions and are formally verified in Lean 4.",
+          "limitations": "The extension is stated but not detailed in this chunk.; Formal verification does not by itself prove new analytic inputs beyond the encoded proof.; The chunk does not specify the exact formalization scope.",
+          "epistemic_status": "proved",
+          "structural_patterns": [
+            "transduction",
+            "substitution"
+          ],
+          "work_id": "01m9dhn9watpej590tgxby6qwg",
+          "work_title": "MORE THAN TWO THIRDS OF THE ZEROS OF THE RIEMANN ZETA FUNCTION ARE SIMPLE AND ON THE CRITICAL LINE",
+          "publication_year": 2026,
+          "score": 1.396834,
+          "ts_rank": 0.166617,
+          "echo_hits": 0,
+          "pattern_overlap": 0
+        },
+        {
+          "id": "01m9ag5w9d26vbfs3yxtaskkvf",
+          "name": "Formal verification with explicit assumptions",
+          "functional_problem": "How to certify a mathematical bound by machine-checked formalization while making the external assumptions explicit.",
+          "abstraction": "Formalize the headline bound in a proof assistant; for the auxiliary formula, formalize it conditionally on explicitly listed external estimates, separating what is fully verified from what rests on cited results.",
+          "concrete": "The bound 6.0446 is formalised in Lean 4 with Mathlib, whereas the formula for b0(\u00b5) is formalised assuming four published estimates for Chebyshev's functions.",
+          "limitations": "breaks when the proof assistant cannot express the needed arithmetic; breaks when the external estimates are not published or are unverifiable",
+          "epistemic_status": "demonstrated",
+          "structural_patterns": [
+            "decomposition",
+            "conservative_bias"
+          ],
+          "work_id": "01m98h3dexj9p5e4g34pqbb2pv",
+          "work_title": "A family of integrals for \u03c0 with the symmetry z \u2192 2/z, and the bound \u00b5(\u03c0) \u2264 6.0446",
+          "publication_year": 2026,
+          "score": 1.339077,
+          "ts_rank": 0.165871,
+          "echo_hits": 0,
+          "pattern_overlap": 0
+        }
+      ]
+    },
+    {
+      "dual_id": "D2",
+      "query": "symmetry quotient DAG compression canonicalization avoiding combinatorial blowup",
+      "total_matched": 2,
+      "retrieval_mode": "lexical_fallback",
+      "atoms": [
+        {
+          "id": "01M8HNSN54PJBZZ07Z6J99R9CP",
+          "name": "Torsional global points can change a gauge group's global quotient",
+          "functional_problem": "Determine the global, not merely infinitesimal, symmetry group and its fundamental group.",
+          "abstraction": "A finite-order global point on an elliptic fibration can identify central elements of non-Abelian symmetry factors. The local symmetry algebra can therefore remain unchanged while the physically relevant global group becomes a quotient by that finite central subgroup.",
+          "concrete": "For the unique classified fiber with Z4 torsion, the discriminant has two I2 and four split I4 components, giving SU(2)^2 \u00d7 SU(4)^4/Z4. The Z4 torsional section is identified with the diagonal Z4 subgroup of the centers of the four SU(4) factors.",
+          "limitations": "The quotient applies only to factors whose centers contain the required subgroup.; The construction confirms one fiber type; it does not classify all possible torsion-induced quotients.",
+          "epistemic_status": "measured",
+          "structural_patterns": [],
+          "work_id": "01M8HNSKW7P44H3THP0T308Q7W",
+          "work_title": "Complete intersection fibers in F-theory",
+          "publication_year": 2014,
+          "score": 0.970024,
+          "ts_rank": 0.124963,
+          "echo_hits": 0,
+          "pattern_overlap": 0
+        },
+        {
+          "id": "01M8HNSMGV302ZSVEPNE1VTYT8",
+          "name": "Optimize a redundant factorization by treating equivalent coordinates as one state",
+          "functional_problem": "Turn fixed-rank constrained optimization into unconstrained optimization over a smooth state space without fixing arbitrary coordinates.",
+          "abstraction": "When many parameter vectors encode exactly the same constrained object, optimize equivalence classes rather than arbitrary representatives. Removing motion that only changes internal coordinates yields a unique physical search direction while retaining inexpensive factor-based calculations.",
+          "concrete": "A rank-r matrix can be represented as G H^T, U B V^T, or U Y^T, but each representation has coordinate symmetries: (G,H) and (G M^-1,H M^T), or orthogonal rotations of the other factors, describe the same matrix. The paper gives quotient-space gradient, Hessian, projection, and update formulas for all three representations.",
+          "limitations": "It does not directly cover rank changes, nonsmooth losses, or factor tuples that lose full rank.; The choice of distance metric remains problem dependent.",
+          "epistemic_status": "proved",
+          "structural_patterns": [],
+          "work_id": "01M8HNSKN1G9Q10GDB9C7SWN04",
+          "work_title": "Fixed-rank matrix factorizations and Riemannian low-rank optimization",
+          "publication_year": 2012,
+          "score": 0.220615,
+          "ts_rank": 0.064592,
+          "echo_hits": 0,
+          "pattern_overlap": 0
+        }
+      ]
+    },
+    {
+      "dual_id": "D3",
+      "query": "hard kernel invariant auditing zero unchecked axioms regression detection",
+      "total_matched": 6,
+      "retrieval_mode": "lexical_fallback",
+      "atoms": [
+        {
+          "id": "01m8zn0475ep9e1n1hm4d97dt7",
+          "name": "Empirical Dimension-Threshold Dispatch vs. Unified Algorithmic Generalization",
+          "functional_problem": "Balancing dimension-driven kernel adaptation for heterogeneous batch shapes against the requirement for a non-overfit, algorithmically unified prefill method.",
+          "abstraction": "Dispatching across heterogeneous reference kernels via static thresholds over input dimensions acts as a brittle proxy for algorithmic unification: it captures the upper envelope of existing kernels on seen batch distributions while violating single-algorithm generality, offering zero gain where all constituent kernels stall, and risking misrouting on unseen sequence packings.",
+          "concrete": "instruction.md requires an algorithmic contribution (\"Do not rely on hyperparameter tuning or on recombining existing methods\") and mandates \"one rule that applies to every batch shape, not by recognising particular settings.\" Yet dispatch.edit.py fits piecewise thresholds GDN_T=(512, 978) and KDA_T=(30, 512) on development shapes, leading all baselines overall in leaderboard.csv while still deliv",
+          "limitations": "Even a truly unified kernel typically selects internal tile sizes or parallelization axes from input dimensions; the boundary between adaptive tiling and discrete method switching requires careful structural distinction.",
+          "epistemic_status": "demonstrated",
+          "structural_patterns": [
+            "competing_objectives",
+            "proxy_signal"
+          ],
+          "work_id": "01m8zn0473r97xdh4ekmh9kzmt",
+          "work_title": "FantasticML: Delta-Rule Prefill Kernels",
+          "publication_year": 2026,
+          "score": 0.72574,
+          "ts_rank": 0.089897,
+          "echo_hits": 0,
+          "pattern_overlap": 0
+        },
+        {
+          "id": "01m8zn04csn3fe0kwzpbkjpddq",
+          "name": "Coupled Latent-Heating Residualization Cancels Majority of Tendency Variance",
+          "functional_problem": "Reducing target variance and eliminating training-mean bias in coupled multi-physics tendency predictors",
+          "abstraction": "When coupled state variables share an exact or dominant physical conservation relation (such as latent heating from phase changes), explicitly coupling the target tendency to detached predicted tendencies of the driving variables cancels the majority of raw marginal variance, leaving a much smaller, more regime-invariant residual for the network to learn.",
+          "concrete": "In Gemini 4 Carbon's data audit for PhysCol (above human SOTA: NMSE 0.279, 0.244, 0.251), coupling temperature tendency to detached water tendencies via latent heating lambda * (-L_v/c_p q1_dot + L_f/c_p q3_dot) canceled 62% to 70% of the variance of temperature and vapor tendencies taken separately across two layer bands of the free troposphere; PhysCol builds physical terms in raw units around z",
+          "limitations": "Breaks if the upstream driving tendency prediction is severely noisy or biased and gradient detachment prevents joint correction, or if the coupling coefficient itself varies wildly outside the learned gating range; Provides minimal variance reduction in regimes where the coupled process is inactive (e.g., dry non-condensing layers)",
+          "epistemic_status": "measured",
+          "structural_patterns": [
+            "decomposition",
+            "normalization"
+          ],
+          "work_id": "01m8zn04cn3pc1rzvr9qghms2n",
+          "work_title": "FantasticML: Climate Physics Emulation",
+          "publication_year": 2026,
+          "score": 0.5281,
+          "ts_rank": 0.096677,
+          "echo_hits": 0,
+          "pattern_overlap": 0
+        },
+        {
+          "id": "01M8HNSMYSWHEHCAZP9STB9MEV",
+          "name": "Sample density scales with the square of the UV cutoff",
+          "functional_problem": "Tells how many sample points per unit volume are needed to reconstruct a cut-off spacetime and its fields.",
+          "abstraction": "In four dimensions, the number of independent field modes below a hard cutoff grows with the volume times the square of the cutoff. So the sample density needed to reconstruct the field and geometry is set by the cutoff squared, and local curvature only shifts this density from place to place.",
+          "concrete": "Mean sample density needed to reconstruct the field and spacetime is N/V = Lambda^2/(32 pi^2) in four dimensions, with curvature terms modulating this density locally.",
+          "limitations": "Only the leading cosmological-constant term is given; curvature corrections modulate the local density and are not quantified as a number.; Relies on a heat-kernel style expansion whose higher-order terms are truncated (O(Lambda^-1)).",
+          "epistemic_status": "measured",
+          "structural_patterns": [],
+          "work_id": "01M8HNSKSZAQ0MZ8FDQKAT69ZN",
+          "work_title": "Information-theoretic natural ultraviolet cutoff for spacetime.",
+          "publication_year": 2009,
+          "score": 0.353928,
+          "ts_rank": 0.045595,
+          "echo_hits": 0,
+          "pattern_overlap": 0
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "random_far_field": [
+      {
+        "id": "01M8HNSMQ6ERY5SJA1G1ZBZN2S",
+        "name": "Constrained fit for two parallel electrical channels",
+        "functional_problem": "Separate parallel electrical paths rather than treating their low-field response as one material property.",
+        "abstraction": "A nonlinear transverse response from parallel charge paths is underdetermined if fitted freely. Independently measured low-field slope and zero-field conductance impose two physical constraints, allowing a two-path model to estimate the density and mobility of each path with fewer free choices.",
+        "concrete": "The paper fits nonlinear Hall curves with a two-carrier model while fixing the low-field Hall slope and zero-field sheet resistance measured independently. This leaves two independent fit parameters and separates a high-mobility channel from a lower-mobility channel.",
+        "limitations": "The model assumes only two channels; more channels or field-dependent channel properties can invalidate the extracted values.; The low-field result is a mobility-weighted average, not a direct density of a single path.",
+        "epistemic_status": "measured",
+        "structural_patterns": [],
+        "work_id": "01M8HNSKQCT8ZD40H24BAPX4CC",
+        "work_title": "Record Surface State Mobility and Quantum Hall Effect in Topological Insulator Thin Films via Interface Engineering.",
+        "publication_year": 2015,
+        "score": 0.0,
+        "ts_rank": 0.0,
+        "echo_hits": 0,
+        "pattern_overlap": 0
+      },
+      {
+        "id": "01M8HNSMW7777QJN2SG8Q3H90D",
+        "name": "Match pulse timing to both environmental noise and mutual interactions",
+        "functional_problem": "Extend ensemble coherence beyond the limit reached by standard pulse trains that suppress only slowly varying environmental noise.",
+        "abstraction": "When coherence is limited by both slow external noise and interactions within the stored ensemble, a pulse train that targets only external noise can leave the interaction limit unchanged. Rearranging pulse separations tunes the relative averaging of these two error channels, so the best sequence depends on their actual balance and noise spectrum.",
+        "concrete": "The authors used pulse trains designed with different relative rates for cancelling slow spectral diffusion versus target-target dipolar interactions. At a 25 kHz center filter frequency, CSeq2, designed with a 9:1 diffusion-to-interaction ratio, outperformed XY8 and the other tested custom sequences; conventional XY8 reached 7.08 ms on a nearby g=1.64 transition with 248 pulses.",
+        "limitations": "Strong anisotropy prevented complete cancellation of the interaction term.; The best ratio was not predictable a priori when faster noise was present, and full optimization was prevented by 1 microsecond minimum pulse width and 10 microsecond minimum pulse separation.",
+        "epistemic_status": "demonstrated",
+        "structural_patterns": [],
+        "work_id": "01M8HNSKSW9ZQA2SWAFQ8RBJP2",
+        "work_title": "Robust Millisecond Coherence Times of Erbium Electron Spins",
+        "publication_year": 2022,
+        "score": 0.0,
+        "ts_rank": 0.0,
+        "echo_hits": 0,
+        "pattern_overlap": 0
+      },
+      {
+        "id": "01m9cxb82pvyg6g8dan66se4xx",
+        "name": "order-permutation baseline for reasoning flow",
+        "functional_problem": "Test whether observed reasoning-flow geometry depends on the order of logical steps rather than on the unordered set of steps.",
+        "abstraction": "Randomly permute the order of steps, recompute the same geometric similarities, and compare the permuted result against the ordered result to isolate order sensitivity.",
+        "concrete": "A random shuffle baseline permutes the order of logical steps (sentences) and feeds the permuted sequence into LLMs, with Qwen3 0.6B used in Table 1; the baseline performs poorly on velocity and curvature while position similarity remains high.",
+        "limitations": "Random permutation destroys all order information, not only logical order.; A high position similarity under permutation does not prove that position is uninformative.; The baseline tests order sensitivity, not the causal origin of logical structure.; The baseline uses one model and one dataset subset in the chunk.; It does not identify which step transitions carry the causal signal.; Position rem",
+        "epistemic_status": "demonstrated",
+        "structural_patterns": [
+          "randomization",
+          "proxy_signal",
+          "feedback_correction"
+        ],
+        "work_id": "01m9cx21p0jp9bytzxnh5d4669",
+        "work_title": "THE GEOMETRY OF REASONING: FLOWING LOGICS IN REPRESENTATION SPACE",
+        "publication_year": 2026,
+        "score": 0.0,
+        "ts_rank": 0.0,
+        "echo_hits": 0,
+        "pattern_overlap": 0
+      }
+    ],
+    "vanilla_similarity": [
+      {
+        "id": "01m9afjf9h67f8rzydgb43qp3f",
+        "name": "Closed-loop simulated peer-review rebuttal engine",
+        "functional_problem": "How can a system validate its own findings and refine its methodology without relying on external human review?",
+        "abstraction": "Findings are subjected to an automated adversarial review loop in which a simulated peer-reviewer generates rebuttals, and the system refines its methodology in response, closing the loop before acceptance.",
+        "concrete": "The framework rigorously conducts experiments using diverse datasets and metrics, refines methodologies through automated ablation studies, and validates research findings via a closed-loop simulated peer-review rebuttal engine. No quantitative figures are reported in the chunk.",
+        "limitations": "Breaks when the simulated reviewer is not adversarial enough.; Breaks when the artifact is not reviewable or rebuttals are not actionable.",
+        "epistemic_status": "proposed",
+        "structural_patterns": [
+          "feedback_correction",
+          "staged_filter"
+        ],
+        "work_id": "01m6jhw1dvxzy5k9wvzegdrg5h",
+        "work_title": "ScientistTwo: Pioneering the Human Knowledge Frontier with Autonomous AI",
+        "publication_year": 2026,
+        "score": 0.300666,
+        "ts_rank": 0.300666,
+        "echo_hits": 0,
+        "pattern_overlap": 0
+      },
+      {
+        "id": "01m9af236a1qw7ndvwkppz8r9j",
+        "name": "Neuroscience-led deep learning closes the human-machine visual intelligence loop",
+        "functional_problem": "How human and machine visual intelligence relate.",
+        "abstraction": "Neuroscience-led use of deep learning closes a loop between human and machine visual intelligence.",
+        "concrete": "The paper observes that most research pioneered in this direction was led by computational neuroscientists using deep learning as tool, rather than computer vision engineers trying to understand the brain, thus now closing the symbiotic loop of human and machine visual intelligence, a stark contrast compared to the previous era of foveation that was mainly spearheaded by computer vision engineers.",
+        "limitations": "breaks when the research is vision-engineer-led; breaks when deep learning is not used as a tool",
+        "epistemic_status": "measured",
+        "structural_patterns": [
+          "transduction"
+        ],
+        "work_id": "01m8z3795ny38meqtn333s9ham",
+        "work_title": "Foveation: Past, Present, and Future",
+        "publication_year": 2026,
+        "score": 0.216469,
+        "ts_rank": 0.216469,
+        "echo_hits": 3,
+        "pattern_overlap": 0
+      },
+      {
+        "id": "01m99f0ax8qdrrjr45aypjzrtp",
+        "name": "Closed-loop environment optimization",
+        "functional_problem": "Keeping training environments aligned with a changing target model so that executable training data and learning feedback remain useful for post-training.",
+        "abstraction": "A closed loop in which observed model behavior is mapped traceably, environments are rebuilt iteratively, and context is refined conditioned on the target, coupling behavior, executable data, and feedback.",
+        "concrete": "EnvOpt is a closed-loop framework that optimizes training environments for agent post-training, incorporating a traceable behavioral map, iterative environment construction, and target-conditioned context refinement. Across three tool-use benchmarks and three model sizes, it achieves higher average performance than all baselines, and analyses and ablations further support the benefits of combining",
+        "limitations": "Breaks when model behavior is not observable or not traceable to environment-relevant causes.; Breaks when environments cannot be rebuilt or refined (e.g., fixed, non-executable data).; Breaks when feedback is unavailable or too noisy to condition context refinement.; The chunk does not state the loop's cost, cadence, or failure modes; these are unknown.",
+        "epistemic_status": "demonstrated",
+        "structural_patterns": [
+          "feedback_correction"
+        ],
+        "work_id": "01m98jzp549kdvmkk11mphh20c",
+        "work_title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
+        "publication_year": 2026,
+        "score": 0.209688,
+        "ts_rank": 0.209688,
+        "echo_hits": 0,
+        "pattern_overlap": 0
+      }
+    ]
+  }
+}

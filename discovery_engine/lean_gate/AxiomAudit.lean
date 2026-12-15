@@ -1,0 +1,33 @@
+/- Auto-generated axiom audit for all admitted Moonshot 3 holdout theorems. -/
+import GateKernel
+import Admitted_house_h5
+import Admitted_dart_da5
+import Admitted_kite_ki5
+import Admitted_pentagon_triangle_c3c5
+import Admitted_ramsey_r33_eq_6
+import Admitted_schur_s2_eq_4
+import Admitted_schur_s3_ge_13
+
+#print axioms Admitted_house_h5.admitted_house_h5_phi
+#print axioms Admitted_house_h5.admitted_house_h5_lb
+#print axioms Admitted_house_h5.admitted_house_h5_ub
+#print axioms Admitted_house_h5.admitted_house_h5_exact
+#print axioms Admitted_dart_da5.admitted_dart_da5_phi
+#print axioms Admitted_dart_da5.admitted_dart_da5_lb
+#print axioms Admitted_dart_da5.admitted_dart_da5_ub
+#print axioms Admitted_dart_da5.admitted_dart_da5_exact
+#print axioms Admitted_kite_ki5.admitted_kite_ki5_phi
+#print axioms Admitted_kite_ki5.admitted_kite_ki5_lb
+#print axioms Admitted_kite_ki5.admitted_kite_ki5_ub
+#print axioms Admitted_kite_ki5.admitted_kite_ki5_exact
+#print axioms Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_phi
+#print axioms Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_lb
+#print axioms Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_ub
+#print axioms Admitted_pentagon_triangle_c3c5.admitted_pentagon_triangle_c3c5_exact
+#print axioms Admitted_ramsey_r33_eq_6.admitted_ramsey_r33_eq_6_lb
+#print axioms Admitted_ramsey_r33_eq_6.admitted_ramsey_r33_eq_6_ub
+#print axioms Admitted_ramsey_r33_eq_6.admitted_ramsey_r33_eq_6_exact
+#print axioms Admitted_schur_s2_eq_4.admitted_schur_s2_eq_4_lb
+#print axioms Admitted_schur_s2_eq_4.admitted_schur_s2_eq_4_ub
+#print axioms Admitted_schur_s2_eq_4.admitted_schur_s2_eq_4_exact
+#print axioms Admitted_schur_s3_ge_13.admitted_schur_s3_ge_13_lb

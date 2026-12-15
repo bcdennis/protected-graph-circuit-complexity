@@ -1,8 +1,8 @@
-# Lean 4 Verification Ledger (`457` Pure Lean 4.36.0 Headline Theorems)
+# Lean 4 Verification Ledger (`480` Pure Lean 4.36.0 Headline Theorems)
 
 **Standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
-## 1. Pure Lean 4.36.0 Kernel Proofs (`457` Axiom-Checked Headline Theorems)
+## 1. Pure Lean 4.36.0 Kernel Proofs (`480` Axiom-Checked Headline Theorems)
 
 | Audit File | Theorems | Scope |
 |---|---:|---|
@@ -20,6 +20,7 @@
 | [`lean/moonshot_matmul_rank/AxiomCheck.lean`](lean/moonshot_matmul_rank/AxiomCheck.lean) | 19 | **Exact $\mathbb{F}_2$ MatMul Bilinear Rank (`R(2,2,2)=7`, `R(3,3,3)<=23`)**: exact 3-tensor/bilinear equivalence (`tensorMatchesMatmul_iff_computesMatmul`), `checkMatmulScheme_sound`/`complete`, Strassen 7 & Laderman 23 mod 2 by kernel `rfl`, 3 corrupted/truncated scheme rejections (`rfl`), and pure elementary lower bound `matmul_rank_2x2_ge_7` & `matmul_rank_2x2_exact` (`R_{F_2}(2,2,2) = 7`) |
 | [`lean/moonshot_aes_mc/AxiomCheck.lean`](lean/moonshot_aes_mc/AxiomCheck.lean) | 43 *(88 public)* | **AES & PRESENT S-Box Multiplicative Complexity**: multi-output XAG SWAR soundness (`evalMultiXag_eq_of_checkMultiXagEq`), EA invariance (`mc_multi_ea_invariant`), nonlinear output-span LB (`mc_ge_nonlin_dim`), NIST FIPS-197 algebraic vs Table 4 equivalence (`aesSbox_eq_fips197_table`), Boyar–Peralta `aes_mc_le_32`, **symplectic breakthrough `aes_mc_le_29` (`MC(AES) <= 29`, exact depth 5)** & **`aes_mc_le_30_depth4` (`MC(AES) <= 30`, exact depth 4)** by kernel `rfl`, `aes_mc_ge_8`, exact **`present_mc_eq_4` (`MC(PRESENT) = 4`)**, and 2 wrong-circuit rejections (`rfl`) |
 | [`lean/ood_nct3/AxiomCheck.lean`](lean/ood_nct3/AxiomCheck.lean) | 17 | **3-Bit Reversible NCT Exact Gate-Count Synthesis (`40,320` Perms)**: Lehmer bijection $S_8 \leftrightarrow \mathrm{Fin}\ 40320$ (`idxToPerm_permToIdx`, `permToIdx_idxToPerm`), 12 NCT generator involutions (`gatePerm_involutive`), $S_3$ wire invariance (`nct_wire_perm_invariant`), `checkNct3Table_sound`, `checkNct3Table_unique`, and 4 negative table rejection theorems |
+| [`discovery_engine/lean_gate/AxiomAudit.lean`](discovery_engine/lean_gate/AxiomAudit.lean) | 23 | **Closed-Loop Janus–Lean Discovery Engine Holdout Gate**: `GateKernel` matching UB (`protectedFn_monUB_of_matching`), `PIN_1`/`SPLIT_2`/`LEMMA_P2`/`P3`/`P4`/`THM_5B`, symmetry-quotiented `checkDagCert_sound`, plus `7/7` emitted holdout theorems (`House H_5 = 14`, `Dart Da_5 = 14`, `Kite Ki_5 = 14`, `C_5 ∪_e C_3 = 16`, exact `R(3,3) = 6`, exact `S(2) = 4`, `S(3) >= 13`) |
 
 ## 2. Compiled Proven-Sound Lean 4 Binary Execution
 

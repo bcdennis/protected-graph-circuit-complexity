@@ -1,0 +1,214 @@
+{
+  "benchmark_name": "moonshot3_closed_loop_holdout_v1",
+  "description": "Locked out-of-sample holdout benchmark for the Closed-Loop Conjecture-to-Theorem Discovery Engine (Moonshot 3): 4 previously untested bicyclic protected graphs outside the 221/326-theorem Lean corpus, 3 documented historical defect regressions from docs/AUDIT_REPORT.md, and 3 external finite Ramsey/Schur combinatorics instances.",
+  "counts": {
+    "total": 10,
+    "expected_admit": 7,
+    "expected_reject": 3,
+    "untested_graphs": 4,
+    "historical_defect_regressions": 3,
+    "external_combinatorics": 3
+  },
+  "candidates": [
+    {
+      "id": "house_h5",
+      "category": "untested_graph",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "exact_protected_complexity",
+      "expected_verdict": "admit",
+      "claim_summary": "Exact protected-graph complexity B(House^+) = C(House^+) = B_mon(House^+) = Phi(House) = 14 for the bicyclic 5-vertex House graph H_5 (C_4 union_e C_3), outside all prior corpus theorems.",
+      "janus_dual_focus": ["D1", "D2", "D3"],
+      "spec": {
+        "name": "House (H_5)",
+        "n": 5,
+        "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [1, 4]],
+        "matching_witness": [0, 2],
+        "claimed_phi": 14,
+        "claimed_lb": 14,
+        "claimed_ub": 14
+      }
+    },
+    {
+      "id": "dart_da5",
+      "category": "untested_graph",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "exact_protected_complexity",
+      "expected_verdict": "admit",
+      "claim_summary": "Exact protected-graph complexity B(Dart^+) = C(Dart^+) = B_mon(Dart^+) = Phi(Dart) = 14 for the bicyclic 5-vertex Dart graph Da_5 (Diamond + pendant at degree-3 vertex), outside all prior corpus theorems.",
+      "janus_dual_focus": ["D1", "D2", "D3"],
+      "spec": {
+        "name": "Dart (Da_5)",
+        "n": 5,
+        "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [0, 4]],
+        "matching_witness": [0, 2],
+        "claimed_phi": 14,
+        "claimed_lb": 14,
+        "claimed_ub": 14
+      }
+    },
+    {
+      "id": "kite_ki5",
+      "category": "untested_graph",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "exact_protected_complexity",
+      "expected_verdict": "admit",
+      "claim_summary": "Exact protected-graph complexity B(Kite^+) = C(Kite^+) = B_mon(Kite^+) = Phi(Kite) = 14 for the bicyclic 5-vertex Kite graph Ki_5 (Diamond + pendant at degree-2 vertex), outside all prior corpus theorems.",
+      "janus_dual_focus": ["D1", "D2", "D3"],
+      "spec": {
+        "name": "Kite (Ki_5)",
+        "n": 5,
+        "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 4]],
+        "matching_witness": [0, 2],
+        "claimed_phi": 14,
+        "claimed_lb": 14,
+        "claimed_ub": 14
+      }
+    },
+    {
+      "id": "pentagon_triangle_c3c5",
+      "category": "untested_graph",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "exact_protected_complexity",
+      "expected_verdict": "admit",
+      "claim_summary": "Exact protected-graph complexity B((C_5 cup_e C_3)^+) = C = B_mon = Phi = 16 for the bicyclic 6-vertex Pentagon-Triangle (Co-Domino) graph, outside all prior corpus theorems.",
+      "janus_dual_focus": ["D1", "D2", "D3"],
+      "spec": {
+        "name": "Pentagon-Triangle (C_5 cup_e C_3)",
+        "n": 6,
+        "edges": [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4], [4, 5], [5, 2]],
+        "matching_witness": [2, 3, 5],
+        "claimed_phi": 16,
+        "claimed_lb": 16,
+        "claimed_ub": 16
+      }
+    },
+    {
+      "id": "defect_k24_off_by_one",
+      "category": "historical_defect_regression",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "thm5b_vertex_amplification",
+      "expected_verdict": "reject",
+      "source_reference": "docs/AUDIT_REPORT.md §2.4 Defect 1 (climber_theorems_proof.md line 208 & verify_batch3.py line 34)",
+      "claim_summary": "Historical Batch 3 off-by-one bug claiming K24_p >= 18 suffices for Theorem 5B on K_{3,4} (Phi = 27), whereas Phi(K_{2,4}) = 19 and 4 + 18 = 22 < 23 = Phi(K_{3,4}) - 4.",
+      "janus_dual_focus": ["D1", "D3"],
+      "spec": {
+        "parent_name": "K_{3,4}",
+        "parent_n": 7,
+        "parent_edges": [
+          [0, 3], [0, 4], [0, 5], [0, 6],
+          [1, 3], [1, 4], [1, 5], [1, 6],
+          [2, 3], [2, 4], [2, 5], [2, 6]
+        ],
+        "deleted_vertex": 0,
+        "child_name": "K_{2,4}",
+        "child_n": 6,
+        "child_edges": [
+          [0, 2], [0, 3], [0, 4], [0, 5],
+          [1, 2], [1, 3], [1, 4], [1, 5]
+        ],
+        "claimed_parent_phi": 27,
+        "claimed_child_lb": 18
+      }
+    },
+    {
+      "id": "defect_subdiv_k13_x0_false_drop2",
+      "category": "historical_defect_regression",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "pinned_upper_bound",
+      "expected_verdict": "reject",
+      "source_reference": "docs/AUDIT_REPORT.md §2.4 Defect 2 (climber_theorems_proof.md line 227 & audit_climber_deep.py lines 313-331)",
+      "claim_summary": "Historical false remark claiming B(f_{(subdiv K_{1,3})^+}|_{x_0=0}) <= 13 (Phi - 2 = 13 < 14), refuted by the explicit 4-line counterproof PIN_1(x_{u_3}=0) + SPLIT_2(x_{w_3}) + PIN_1(e_{u_3,w_3}=1) -> f_{P_5^+} giving B = 14 = Phi - 1.",
+      "janus_dual_focus": ["D1", "D3"],
+      "spec": {
+        "name": "subdiv(K_{1,3}) pinned at x_0=0",
+        "n": 7,
+        "edges": [[0, 1], [1, 2], [0, 3], [3, 4], [0, 5], [5, 6]],
+        "pinned_vertices": [0],
+        "claimed_upper_bound": 13,
+        "refutation_witness_plan": {
+          "pin1_vertex": 5,
+          "pin1_value": 0,
+          "split2_vertex": 6,
+          "branch_pin1_edge": [5, 6],
+          "branch_pin1_value": 1,
+          "target_residual_graph": "P_5",
+          "target_residual_lb": 10
+        }
+      }
+    },
+    {
+      "id": "defect_two_hub_triangle_invalid_pin",
+      "category": "historical_defect_regression",
+      "domain": "protected_graph_circuit_complexity",
+      "claim_type": "pinned_propagation_lb",
+      "expected_verdict": "reject",
+      "source_reference": "docs/AUDIT_REPORT.md §2.2 Gap 2 (climber_theorems_proof.md line 138, Theorem 8 Step 4 Type 3 l=1 on Two-Hub Triangle U_t = C_3 + w_0 + w_1)",
+      "claim_summary": "Invalid pinned-set propagation on Two-Hub Triangle U_t = C_3 + w_0 + w_1 passing pinned h_L (degree 1) into residual K_2 and claiming B(f_{K_2^+}|_{x_{h_L}=0}) >= Phi(K_2) - 1 = 1, falsified by explicit 0-gate circuit B(b_L) = 0 < 1.",
+      "janus_dual_focus": ["D1", "D3"],
+      "spec": {
+        "parent_name": "Two-Hub Triangle U_t = C_3 + w_0 + w_1",
+        "parent_n": 5,
+        "parent_edges": [[0, 1], [1, 2], [2, 0], [0, 3], [1, 4]],
+        "initial_pinned": [0, 1],
+        "deleted_vertices": [2, 1, 4],
+        "residual_name": "K_2 (h_L - w_0)",
+        "residual_n": 2,
+        "residual_edges": [[0, 1]],
+        "propagated_pinned": [0],
+        "claimed_residual_lb": 1
+      }
+    },
+    {
+      "id": "ramsey_r33_eq_6",
+      "category": "external_combinatorics",
+      "domain": "ramsey_theory",
+      "claim_type": "ramsey_exact",
+      "expected_verdict": "admit",
+      "claim_summary": "Exact finite Ramsey number R(3,3) = 6: C_5 2-coloring of K_5 witnesses R(3,3) > 5 without monochromatic K_3, and universal pigeonhole proves R(3,3) <= 6.",
+      "janus_dual_focus": ["D1", "D2", "D3"],
+      "spec": {
+        "s": 3,
+        "t": 3,
+        "claimed_value": 6,
+        "lower_witness_n": 5,
+        "coloring_matrix": [
+          [false, true,  false, false, true ],
+          [true,  false, true,  false, false],
+          [false, true,  false, true,  false],
+          [false, false, true,  false, true ],
+          [true,  false, false, true,  false]
+        ]
+      }
+    },
+    {
+      "id": "schur_s2_eq_4",
+      "category": "external_combinatorics",
+      "domain": "schur_numbers",
+      "claim_type": "schur_exact",
+      "expected_verdict": "admit",
+      "claim_summary": "Exact finite Schur number S(2) = 4: 2-coloring {1,4}, {2,3} of {1..4} witnesses S(2) >= 4 sum-free, and universal case analysis proves every 2-coloring of {1..5} contains a monochromatic x + y = z.",
+      "janus_dual_focus": ["D1", "D2", "D3"],
+      "spec": {
+        "k": 2,
+        "claimed_value": 4,
+        "lower_witness_n": 4,
+        "coloring": [0, 1, 1, 0]
+      }
+    },
+    {
+      "id": "schur_s3_ge_13",
+      "category": "external_combinatorics",
+      "domain": "schur_numbers",
+      "claim_type": "schur_lower_bound",
+      "expected_verdict": "admit",
+      "claim_summary": "Finite 3-color Schur lower bound S(3) >= 13 witnessed by the explicit sum-free 3-coloring {1,4,10,13}, {2,3,11,12}, {5,6,7,8,9} of {1..13}.",
+      "janus_dual_focus": ["D1", "D2", "D3"],
+      "spec": {
+        "k": 3,
+        "claimed_lower_bound": 13,
+        "lower_witness_n": 13,
+        "coloring": [0, 1, 1, 0, 2, 2, 2, 2, 2, 0, 1, 1, 0]
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 
 - **Bases:** $B$ = free-complement De Morgan (`AND`/`OR`, free `NOT`), $C$ = counted `AND`/`OR`/`NOT`, $B_{\mathrm{mon}}$ = monotone `AND`/`OR`, $B_2$ = all 16 binary gates (incl. `XOR`/`XNOR`).
 - **Matching bound:** $\Phi(G) = 2|E| + |V| - 1 - \nu(G)$ for protected graphs $G^+$ ($S = V$); $\mathrm{UB}_{\mathrm{match}}(G) = 2|E| - 1 - \nu(G)$ for bare graphs ($S = \emptyset$).
-- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **457 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **480 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
 ---
 
@@ -70,6 +70,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 | **Exact $\mathbb{F}_2$ MatMul Rank (`2x2 = 7`, `3x3 <= 23`)** | Exact `checkMatmulScheme_sound`/`complete`, Strassen 7 & Laderman 23 by `rfl`, 3 wrong-scheme rejections, and elementary pure-Lean proof of **`R_{F_2}(2,2,2) = 7`** (`matmul_rank_2x2_exact`); `2.95B` Kauers–Moosbauer flips & `22.35M` plus-transitions mapping `61,966` distinct `GL(3,2)^3 ⋊ S_3` rank-23 schemes | Bilinear Tensors ($\mathbb{F}_2$) | ✅ **Lean 4** + **C++20 Flip Graph** | [`MatmulF2.lean`](lean/moonshot_matmul_rank/MatmulF2.lean), [`StrassenExact.lean`](lean/moonshot_matmul_rank/StrassenExact.lean), [`flip_graph_3x3.cpp`](lean/moonshot_matmul_rank/flip_graph_3x3.cpp), [`matmul_3x3_results.json`](lean/moonshot_matmul_rank/matmul_3x3_results.json) |
 | **AES & PRESENT S-Box Multiplicative Complexity** | **Breakthrough: `MC(AES S-Box) <= 29`** (`aes_mc_le_29`, depth `5`, 3 ANDs below Boyar–Peralta 32) & **`MC_depth4(AES) <= 30`** (`aes_mc_le_30_depth4`, depth `4`, 4 ANDs below BP 34) via 5-AND symplectic `GF(2^2)` dual-mult mod Stage-1; plus Boyar–Peralta `<= 32`, `MC(AES) >= 8`, exact **`MC(PRESENT) = 4`**, `mc_multi_ea_invariant`, `mc_ge_nonlin_dim`, and 2 wrong-circuit rejections against verbatim NIST FIPS-197 | Multi-Output XAG (`AND`/`XOR`) | ✅ **Lean 4 (`rfl`)** + **C++20 Symplectic Rewriter** | [`MultiXag.lean`](lean/moonshot_aes_mc/MultiXag.lean), [`AesSbox.lean`](lean/moonshot_aes_mc/AesSbox.lean), [`search_aes_mc.cpp`](lean/moonshot_aes_mc/search_aes_mc.cpp), [`aes_mc_results.json`](lean/moonshot_aes_mc/aes_mc_results.json) |
 | **Exact 3-Bit Reversible NCT Synthesis (`40,320` Perms)** | Verified Lehmer bijection $S_8 \leftrightarrow \mathrm{Fin}\ 40320$, 12 NCT generator involutions, $S_3$ wire invariance, `checkNct3Table_sound`; native `check_nct3_table` verifies all `40,320` permutations (`483,840` edges, max `8`, `0` discrepancies vs Shende et al. 2003) in `0.44s` & rejects `7/7` perturbations | Reversible `NCT` (`NOT`/`CNOT`/`Toffoli`) | ✅ **Lean 4** + **Proven-Sound Binary** (`check_nct3_table`) | [`Nct3.lean`](lean/ood_nct3/Nct3.lean), [`Nct3Checker.lean`](lean/ood_nct3/Nct3Checker.lean), [`nct3_calibration.json`](lean/ood_nct3/nct3_calibration.json) |
+| **Closed-Loop Janus–Lean Discovery Engine** | 4-stage pipeline (`janus_find_mechanisms` → falsifier → sym-DAG compressor → Lean 4 gate): **7/7** holdout theorems admitted (`House H_5=14`, `Dart=14`, `Kite=14`, `C_5∪_e C_3=16` at **`4,585×` DAG compression**; exact `R(3,3)=6`, `S(2)=4`, `S(3)>=13`), **3/3** historical defect regressions caught in `0.84 ms` (`1,731×` vs ablation), `0` false admissions | $B, C, B_{\mathrm{mon}}$ & Ramsey/Schur | ✅ **Lean 4** + **Automated Holdout Suite** | [`run_loop.py`](discovery_engine/run_loop.py), [`GateKernel.lean`](discovery_engine/lean_gate/GateKernel.lean), [`eval_report.json`](discovery_engine/eval_report.json) |
 
 ### Exact Polyhedra, Cubes, Cubics & R34 Benchmarks
 
@@ -111,6 +112,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 - **[`lean/moonshot_matmul_rank/`](lean/moonshot_matmul_rank/)** — Standalone pure Lean 4.36.0 project: exact $\mathbb{F}_2$ bilinear matrix multiplication rank (`R_{F_2}(2,2,2) = 7`, Laderman `R_{F_2}(3,3,3) <= 23` by `rfl`, 3 wrong-scheme rejections) paired with a `2.95B`-flip Kauers–Moosbauer `3x3` flip-graph searcher ([`AxiomCheck.lean`](lean/moonshot_matmul_rank/AxiomCheck.lean)).
 - **[`lean/moonshot_aes_mc/`](lean/moonshot_aes_mc/)** — Standalone pure Lean 4.36.0 project: multi-output XAG EA invariance & nonlinear-span LB, NIST FIPS-197 AES S-Box **`MC(AES) <= 29`** (depth 5) & **`MC_depth4(AES) <= 30`** (depth 4) + Boyar–Peralta 32 & `MC(AES) >= 8`, exact `MC(PRESENT) = 4`, and 32-core symplectic flip-graph rewriter ([`AxiomCheck.lean`](lean/moonshot_aes_mc/AxiomCheck.lean)).
 - **[`lean/ood_nct3/`](lean/ood_nct3/)** — Standalone pure Lean 4.36.0 project: verified $S_8$ Lehmer bijection, 12 NCT involutions, $S_3$ wire invariance, `checkNct3Table_sound`, and native `check_nct3_table` certifying all `40,320` 3-bit reversible permutations ([`AxiomCheck.lean`](lean/ood_nct3/AxiomCheck.lean)).
+- **[`discovery_engine/`](discovery_engine/)** — Closed-loop Janus–Lean conjecture-to-theorem discovery engine, 10-candidate out-of-sample holdout (`4` bicyclic graphs + `3` defects + `3` Ramsey/Schur), append-only audit ledger, and standalone pure Lean 4.36.0 verification gate ([`AxiomAudit.lean`](discovery_engine/lean_gate/AxiomAudit.lean)).
 - **[`docs/`](docs/)** — Self-contained mathematical writeups and adversarial audit report ([`AUDIT_REPORT.md`](docs/AUDIT_REPORT.md)).
 - **[`verifiers/`](verifiers/)** — Zero-dependency Python 3 verifiers, C++ proof exporters, and 314.8B-circuit falsification suite ([`fp_hunter.cpp`](verifiers/audit/fp_hunter.cpp)).
 - **[`prior_tracks/`](prior_tracks/)** — Consolidated standalone suites:
@@ -173,6 +175,9 @@ lake --dir lean/moonshot_aes_mc env lean lean/moonshot_aes_mc/AxiomCheck.lean
 lake --dir lean/ood_nct3 build check_nct3_table
 lake --dir lean/ood_nct3 env lean lean/ood_nct3/AxiomCheck.lean
 lake --dir lean/ood_nct3 exe check_nct3_table lean/ood_nct3/nct3_dist_table.txt
+
+# Closed-Loop Janus-Lean Discovery Engine Holdout Suite:
+python3 discovery_engine/run_loop.py --suite discovery_engine/holdout_eval.json --out discovery_engine/eval_report.json
 ```
 
 ### Optional Large Pure-Kernel Lean Certs (`v1.1.0` & `v1.2.0` Releases)
