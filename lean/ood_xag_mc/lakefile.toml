@@ -1,0 +1,16 @@
+name = "ood_xag_mc"
+version = "0.1.0"
+defaultTargets = ["Xag", "Ea4Exact", "Ea4Table", "check_ea4_table"]
+
+[[lean_lib]]
+name = "Xag"
+
+[[lean_lib]]
+name = "Ea4Exact"
+
+[[lean_lib]]
+name = "Ea4Table"
+
+[[lean_exe]]
+name = "check_ea4_table"
+root = "CheckEa4Main"

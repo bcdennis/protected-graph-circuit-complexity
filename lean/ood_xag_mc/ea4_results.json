@@ -1,0 +1,106 @@
+{
+  "generation_ms": 117.147,
+  "nonlinear_entries": 2048,
+  "affine_shifts_per_entry": 32,
+  "total_4var_functions": 65536,
+  "max_mc": 3,
+  "class_histogram": [
+    {
+      "class_id": 0,
+      "canonical_anf": "0",
+      "exact_mc": 0,
+      "nonlinear_count": 1,
+      "total_functions": 32
+    },
+    {
+      "class_id": 1,
+      "canonical_anf": "x0*x1",
+      "exact_mc": 1,
+      "nonlinear_count": 35,
+      "total_functions": 1120
+    },
+    {
+      "class_id": 2,
+      "canonical_anf": "x0*x1 ^ x2*x3",
+      "exact_mc": 2,
+      "nonlinear_count": 28,
+      "total_functions": 896
+    },
+    {
+      "class_id": 3,
+      "canonical_anf": "x0*x1*x2",
+      "exact_mc": 2,
+      "nonlinear_count": 120,
+      "total_functions": 3840
+    },
+    {
+      "class_id": 4,
+      "canonical_anf": "x0*x1*x2 ^ x0*x3",
+      "exact_mc": 2,
+      "nonlinear_count": 840,
+      "total_functions": 26880
+    },
+    {
+      "class_id": 5,
+      "canonical_anf": "x0*x1*x2*x3",
+      "exact_mc": 3,
+      "nonlinear_count": 16,
+      "total_functions": 512
+    },
+    {
+      "class_id": 6,
+      "canonical_anf": "x0*x1*x2*x3 ^ x0*x1",
+      "exact_mc": 3,
+      "nonlinear_count": 560,
+      "total_functions": 17920
+    },
+    {
+      "class_id": 7,
+      "canonical_anf": "x0*x1*x2*x3 ^ x0*x1 ^ x2*x3",
+      "exact_mc": 3,
+      "nonlinear_count": 448,
+      "total_functions": 14336
+    }
+  ],
+  "mc_histogram": {
+    "0": 32,
+    "1": 1120,
+    "2": 31616,
+    "3": 32768
+  },
+  "witness_table_file": "ea4_witness_table.txt",
+  "witness_table_bytes": 40593,
+  "cli_verification": {
+    "positive_exit_code": 0,
+    "positive_verify_ms": 33.385,
+    "positive_stdout": [
+      "class 0 (MC=0): nonlin=1 total=32",
+      "class 1 (MC=1): nonlin=35 total=1120",
+      "class 2 (MC=2): nonlin=28 total=896",
+      "class 3 (MC=2): nonlin=120 total=3840",
+      "class 4 (MC=2): nonlin=840 total=26880",
+      "class 5 (MC=3): nonlin=16 total=512",
+      "class 6 (MC=3): nonlin=560 total=17920",
+      "class 7 (MC=3): nonlin=448 total=14336",
+      "mc 0: 32",
+      "mc 1: 1120",
+      "mc 2: 31616",
+      "mc 3: 32768",
+      "VERIFIED_EA4_TABLE entries=2048 total_functions=65536 max_mc=3"
+    ],
+    "negative_cli_tests": {
+      "perturbed_affine_bias": {
+        "exit_code": 1,
+        "stdout": "REJECTED_EA4_TABLE error=invalid_witness first_bad_idx=1 entries=2048"
+      },
+      "perturbed_matrix_inverse": {
+        "exit_code": 1,
+        "stdout": "REJECTED_EA4_TABLE error=invalid_witness first_bad_idx=100 entries=2048"
+      },
+      "truncated_table": {
+        "exit_code": 1,
+        "stdout": "REJECTED_EA4_TABLE error=wrong_entry_count entries=2047"
+      }
+    }
+  }
+}
