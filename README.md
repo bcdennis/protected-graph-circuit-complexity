@@ -4,7 +4,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 
 - **Bases:** $B$ = free-complement De Morgan (`AND`/`OR`, free `NOT`), $C$ = counted `AND`/`OR`/`NOT`, $B_{\mathrm{mon}}$ = monotone `AND`/`OR`, $B_2$ = all 16 binary gates (incl. `XOR`/`XNOR`).
 - **Matching bound:** $\Phi(G) = 2|E| + |V| - 1 - \nu(G)$ for protected graphs $G^+$ ($S = V$); $\mathrm{UB}_{\mathrm{match}}(G) = 2|E| - 1 - \nu(G)$ for bare graphs ($S = \emptyset$).
-- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **480 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **501 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
 ---
 
@@ -71,6 +71,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 | **AES & PRESENT S-Box Multiplicative Complexity** | **Breakthrough: `MC(AES S-Box) <= 29`** (`aes_mc_le_29`, depth `5`, 3 ANDs below Boyar–Peralta 32) & **`MC_depth4(AES) <= 30`** (`aes_mc_le_30_depth4`, depth `4`, 4 ANDs below BP 34) via 5-AND symplectic `GF(2^2)` dual-mult mod Stage-1; plus Boyar–Peralta `<= 32`, `MC(AES) >= 8`, exact **`MC(PRESENT) = 4`**, `mc_multi_ea_invariant`, `mc_ge_nonlin_dim`, and 2 wrong-circuit rejections against verbatim NIST FIPS-197 | Multi-Output XAG (`AND`/`XOR`) | ✅ **Lean 4 (`rfl`)** + **C++20 Symplectic Rewriter** | [`MultiXag.lean`](lean/moonshot_aes_mc/MultiXag.lean), [`AesSbox.lean`](lean/moonshot_aes_mc/AesSbox.lean), [`search_aes_mc.cpp`](lean/moonshot_aes_mc/search_aes_mc.cpp), [`aes_mc_results.json`](lean/moonshot_aes_mc/aes_mc_results.json) |
 | **Exact 3-Bit Reversible NCT Synthesis (`40,320` Perms)** | Verified Lehmer bijection $S_8 \leftrightarrow \mathrm{Fin}\ 40320$, 12 NCT generator involutions, $S_3$ wire invariance, `checkNct3Table_sound`; native `check_nct3_table` verifies all `40,320` permutations (`483,840` edges, max `8`, `0` discrepancies vs Shende et al. 2003) in `0.44s` & rejects `7/7` perturbations | Reversible `NCT` (`NOT`/`CNOT`/`Toffoli`) | ✅ **Lean 4** + **Proven-Sound Binary** (`check_nct3_table`) | [`Nct3.lean`](lean/ood_nct3/Nct3.lean), [`Nct3Checker.lean`](lean/ood_nct3/Nct3Checker.lean), [`nct3_calibration.json`](lean/ood_nct3/nct3_calibration.json) |
 | **Closed-Loop Janus–Lean Discovery Engine** | 4-stage pipeline (`janus_find_mechanisms` → falsifier → sym-DAG compressor → Lean 4 gate): **7/7** holdout theorems admitted (`House H_5=14`, `Dart=14`, `Kite=14`, `C_5∪_e C_3=16` at **`4,585×` DAG compression**; exact `R(3,3)=6`, `S(2)=4`, `S(3)>=13`), **3/3** historical defect regressions caught in `0.84 ms` (`1,731×` vs ablation), `0` false admissions | $B, C, B_{\mathrm{mon}}$ & Ramsey/Schur | ✅ **Lean 4** + **Automated Holdout Suite** | [`run_loop.py`](discovery_engine/run_loop.py), [`GateKernel.lean`](discovery_engine/lean_gate/GateKernel.lean), [`eval_report.json`](discovery_engine/eval_report.json) |
+| **Native LRAT Combinatorics (`R(3,4)=9`, `S(3)=13`, `W(3;3)=27`)** | `FcKernel.P7_LratFast` $O(1)$ `ClauseStore` (`checkLratFast_sound`, `check_lrat_cert` at **`13.08M` hints/s**); exact CNF soundness + kernel `rfl` lower bounds (`K_8`, `{1..13}`, `{1..26}`) + native LRAT UNSAT proofs (`K_9`, `N=14`, `N=27`) & `4/4` negative LRAT rejections | RUP / LRAT | ✅ **Lean 4** + **Proven-Sound Binary** (`check_lrat_cert`) | [`P7_LratFast.lean`](lean/fc_kernel/FcKernel/P7_LratFast.lean), [`CombEncodings.lean`](lean/ood_lrat_comb/CombEncodings.lean), [`lrat_bench.json`](lean/ood_lrat_comb/lrat_bench.json) |
 
 ### Exact Polyhedra, Cubes, Cubics & R34 Benchmarks
 
@@ -113,6 +114,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 - **[`lean/moonshot_aes_mc/`](lean/moonshot_aes_mc/)** — Standalone pure Lean 4.36.0 project: multi-output XAG EA invariance & nonlinear-span LB, NIST FIPS-197 AES S-Box **`MC(AES) <= 29`** (depth 5) & **`MC_depth4(AES) <= 30`** (depth 4) + Boyar–Peralta 32 & `MC(AES) >= 8`, exact `MC(PRESENT) = 4`, and 32-core symplectic flip-graph rewriter ([`AxiomCheck.lean`](lean/moonshot_aes_mc/AxiomCheck.lean)).
 - **[`lean/ood_nct3/`](lean/ood_nct3/)** — Standalone pure Lean 4.36.0 project: verified $S_8$ Lehmer bijection, 12 NCT involutions, $S_3$ wire invariance, `checkNct3Table_sound`, and native `check_nct3_table` certifying all `40,320` 3-bit reversible permutations ([`AxiomCheck.lean`](lean/ood_nct3/AxiomCheck.lean)).
 - **[`discovery_engine/`](discovery_engine/)** — Closed-loop Janus–Lean conjecture-to-theorem discovery engine, 10-candidate out-of-sample holdout (`4` bicyclic graphs + `3` defects + `3` Ramsey/Schur), append-only audit ledger, and standalone pure Lean 4.36.0 verification gate ([`AxiomAudit.lean`](discovery_engine/lean_gate/AxiomAudit.lean)).
+- **[`lean/ood_lrat_comb/`](lean/ood_lrat_comb/)** — Pure Lean 4.36.0 CNF soundness & `rfl` lower-bound witnesses for `R(3,4)=9`, `S(3)=13`, `W(3;3)=27` paired with `FcKernel.P7_LratFast` native `check_lrat_cert` (`13.08M` hints/s) and offline CDCL+LRAT emitter ([`AxiomCheck.lean`](lean/ood_lrat_comb/AxiomCheck.lean)).
 - **[`docs/`](docs/)** — Self-contained mathematical writeups and adversarial audit report ([`AUDIT_REPORT.md`](docs/AUDIT_REPORT.md)).
 - **[`verifiers/`](verifiers/)** — Zero-dependency Python 3 verifiers, C++ proof exporters, and 314.8B-circuit falsification suite ([`fp_hunter.cpp`](verifiers/audit/fp_hunter.cpp)).
 - **[`prior_tracks/`](prior_tracks/)** — Consolidated standalone suites:
@@ -178,6 +180,10 @@ lake --dir lean/ood_nct3 exe check_nct3_table lean/ood_nct3/nct3_dist_table.txt
 
 # Closed-Loop Janus-Lean Discovery Engine Holdout Suite:
 python3 discovery_engine/run_loop.py --suite discovery_engine/holdout_eval.json --out discovery_engine/eval_report.json
+
+# Native LRAT Combinatorics (R(3,4)=9, S(3)=13, W(3;3)=27):
+(cd lean/fc_kernel && lake build check_lrat_cert && lake exe check_lrat_cert --self-test)
+(cd lean/ood_lrat_comb && lake build && lake env lean AxiomCheck.lean)
 ```
 
 ### Optional Large Pure-Kernel Lean Certs (`v1.1.0` & `v1.2.0` Releases)

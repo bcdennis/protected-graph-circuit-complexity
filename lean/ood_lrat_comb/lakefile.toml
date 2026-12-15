@@ -1,0 +1,10 @@
+name = "ood_lrat_comb"
+version = "0.1.0"
+defaultTargets = ["CombEncodings"]
+
+[[require]]
+name = "fc_kernel"
+path = "../fc_kernel"
+
+[[lean_lib]]
+name = "CombEncodings"
