@@ -10,26 +10,26 @@ Machine-checked Boolean circuit lower/upper bounds for protected and bare graph 
 
 ## 1. New Original Theorems (Open Problems Solved)
 
-### Infinite Graph Edge-Cover Families ($B = C = B_{\mathrm{mon}}$ unless noted)
+### Infinite Graph Edge-Cover Families ($B = C = B_{\mathrm{mon}}$ unless noted; all Lean 4 kernel verified)
 
-| Family | Result | Basis | Proof |
+| Family | Result | Basis | Lean 4 Proof |
 |---|---|---|---|
 | **All-$k$ Kupitz Ladders** ($k \ge 1$) | $B(F_k) = 7k - 5$, $B(P_k) = 7k - 2$ | $B, C, B_{\mathrm{mon}}$ | [`AllKLadders.lean`](lean/fc_ladder/FcLadder/AllKLadders.lean) |
-| **Universal Star-Attachment** ($r \ge 1$) | $B(G_r^+) = B(T_0^+) + 3r + 2$; $B(G_r^+|_{x_u=0}) = B(T_0^+) + 3r + 1$ | $B, C, B_{\mathrm{mon}}$ | [`StarAttach.lean`](lean/fc_kernel/FcKernel/StarAttach.lean) |
+| **Universal Star-Attachment** ($r \ge 1$) | $B(G_r^+) = B(T_0^+) + 3r + 2$; $B(G_r^+\vert_{x_u=0}) = B(T_0^+) + 3r + 1$ | $B, C, B_{\mathrm{mon}}$ | [`StarAttach.lean`](lean/fc_kernel/FcKernel/StarAttach.lean) |
 | **Protected Forests & Trees** | $B(T^+) = \Phi(T)$ | $B, C, B_{\mathrm{mon}}$ | [`Forests.lean`](lean/fc_ladder/FcLadder/Forests.lean) |
 | **Protected $\Delta \le 2$ Graphs** | $B(G^+) = \Phi(G)$ | $B, C, B_{\mathrm{mon}}$ | [`Theorem3.lean`](lean/fc_kernel/FcKernel/Theorem3.lean) |
 | **Single-Hub Unicyclic $C_m \cdot T$** | $B((C_m \cdot T)^+) = \Phi(C_m \cdot T)$ | $B, C, B_{\mathrm{mon}}$ | [`Theorem4.lean`](lean/fc_kernel/FcKernel/Theorem4.lean) |
-| **Protected Unicyclic & Pseudoforests** | $B(G^+) = \Phi(G)$ (every component has $|E_C| \le |V_C|$) | $B, C, B_{\mathrm{mon}}$ | [`Theorem8.lean`](lean/fc_kernel/FcKernel/Theorem8.lean) |
+| **Protected Unicyclic & Pseudoforests** | $B(G^+) = \Phi(G)$ (every component has $\lvert E_C\rvert \le \lvert V_C\rvert$) | $B, C, B_{\mathrm{mon}}$ | [`Theorem8.lean`](lean/fc_kernel/FcKernel/Theorem8.lean) |
 | **Protected Roses & Barbells** | $B(G^+) = \Phi(G)$ for $C_{m_1}\cdots C_{m_k}\cdot T$ and $C_m - e^* - C_n$ | $B, C, B_{\mathrm{mon}}$ | [`Theorem9.lean`](lean/fc_kernel/FcKernel/Theorem9.lean) |
-| **Pinned Forest Conjunction** | $B(h \land f_{T^+}|_{x_S=0}) = \beta(h) + \Phi(T) - |S|$ | $B, C, B_{\mathrm{mon}}$ | [`Theorem7.lean`](lean/fc_kernel/FcKernel/Theorem7.lean) |
-| **$d \ge 3$ Hub Multi-Leaf Stability** | $\forall r \ge 4d - 6$: $B(H_r^+) = \Phi(H_r)$, $B(H_r^+|_{x_u=0}) = \Phi(H_r) - 1$ | $B, C, B_{\mathrm{mon}}$ | [`Theorem10.lean`](lean/fc_kernel/FcKernel/Theorem10.lean) |
+| **Pinned Forest Conjunction** | $B(h \land f_{T^+}\vert_{x_S=0}) = \beta(h) + \Phi(T) - \lvert S\rvert$ | $B, C, B_{\mathrm{mon}}$ | [`Theorem7.lean`](lean/fc_kernel/FcKernel/Theorem7.lean) |
+| **$d \ge 3$ Hub Multi-Leaf Stability** | $\forall r \ge 4d - 6$: $B(H_r^+) = \Phi(H_r)$, $B(H_r^+\vert_{x_u=0}) = \Phi(H_r) - 1$ | $B, C, B_{\mathrm{mon}}$ | [`Theorem10.lean`](lean/fc_kernel/FcKernel/Theorem10.lean) |
 | **All $K_4 \cdot T$** *(v1.2.0)* | $B((K_4 \cdot T)^+) = \Phi(K_4 \cdot T)$ for any rooted tree $T$ | $B, C, B_{\mathrm{mon}}$ | [`P6_K4T_Cor10A.lean`](lean/fc_kernel/FcKernel/P6_K4T_Cor10A.lean) |
 | **Bare Cycles $C_n$ & Paths $P_n$** | $B(C_4)=3$; $B(C_n)=\lceil 3n/2\rceil-1$; $B(P_n)=\lfloor 3(n-3)/2\rfloor$ ($n\ge 5$) | $B, C, B_{\mathrm{mon}}$ | [`R34_CyclesPaths.lean`](lean/fc_kernel/FcKernel/R34_CyclesPaths.lean) |
 | **Even-Cycle Petals** ($q \ge 2$) | $B((G + C_{2q})^+) = B(G^+) + 5q - 1$ | $B, C, B_{\mathrm{mon}}$ | [`R5_PetalsK2mBook.lean`](lean/fc_kernel/FcKernel/R5_PetalsK2mBook.lean) |
 | **Infinite $K_{2,m}^+$ & Books $B_m^+$** ($m \ge 5$) | $B(K_{2,m}^+) \ge 4m + 4$; $B(B_m^+) \ge 4m + 6$ ($K_{2,5}^+=24, B_5^+=26$) | $B, C, B_{\mathrm{mon}}$ | [`R5_PetalsK2mBook.lean`](lean/fc_kernel/FcKernel/R5_PetalsK2mBook.lean) |
-| **Bridge-$C_4$ $\Omega(|V|)$ Separation** | $B(H_m^+) = 7m < 8m = \mathrm{UB}_{\mathrm{match}}$ (ratio $7/8$) | $B, C, B_{\mathrm{mon}}$ | [`R34_UniversalZoo.lean`](lean/fc_kernel/FcKernel/R34_UniversalZoo.lean) |
+| **Bridge-$C_4$ $\Omega(\lvert V\rvert)$ Separation** | $B(H_m^+) = 7m < 8m = \mathrm{UB}_{\mathrm{match}}$ (ratio $7/8$) | $B, C, B_{\mathrm{mon}}$ | [`R34_UniversalZoo.lean`](lean/fc_kernel/FcKernel/R34_UniversalZoo.lean) |
 | **Bare Spiders & Radius-2 Trees** | $B(S_{2^m}) = 2m - 1 < 3m - 1$ (ratio $2/3$); exact radius-2 formula | $B, C, B_{\mathrm{mon}}$ | [`R5_BareTrees.lean`](lean/fc_kernel/FcKernel/R5_BareTrees.lean) |
-| **Bare $\delta \ge 2$ Full-$B_2$ $> 1/2$ Barrier** | $B_{B_2}(G) \ge 2|E| - 1 - |F_1|$ and $\mathrm{UB}_{\mathrm{match}}(G) < 2 B_{B_2}(G)$ | Full $B_2$ | [`R5_BareDelta2B2.lean`](lean/fc_kernel/FcKernel/R5_BareDelta2B2.lean) |
+| **Bare $\delta \ge 2$ Full-$B_2$ $> 1/2$ Barrier** | $B_{B_2}(G) \ge 2\lvert E\rvert - 1 - \lvert F_1\rvert$ and $\mathrm{UB}_{\mathrm{match}}(G) < 2 B_{B_2}(G)$ | Full $B_2$ | [`R5_BareDelta2B2.lean`](lean/fc_kernel/FcKernel/R5_BareDelta2B2.lean) |
 | **$C_4$ Read-Once Uniqueness & $\delta=1 \to 0$** | Connected $\delta \ge 2$: read-once $\iff G \cong C_4$; $B(K_n \circ K_1) = n - 1$ | $B, B_{\mathrm{mon}}, B_2$ | [`R5_BareDelta2B2.lean`](lean/fc_kernel/FcKernel/R5_BareDelta2B2.lean) |
 | **Prism / Möbius Parity Twist Dichotomy** | Bicriticality vs. bipartite obstruction for all $Y_k$ and $M_k$ | Graph theory | [`R5_ParityTwist.lean`](lean/fc_kernel/FcKernel/R5_ParityTwist.lean) |
 | **Double-Pendant Parity UBs** ($m \ge 1$) | $B_{\mathrm{mon}}(D_{\mathrm{same}}(2m)) \le 14m$; $B_{\mathrm{mon}}(D_{\mathrm{opp}}(2m+1)) \le 14m + 7$ | $B_{\mathrm{mon}}$ | [`PriorTrackLemmas.lean`](lean/fc_kernel/FcKernel/PriorTrackLemmas.lean) |
@@ -39,7 +39,7 @@ Machine-checked Boolean circuit lower/upper bounds for protected and bare graph 
 | Target | Vars | Result | Verification | Proof |
 |---|---:|---|---|---|
 | **18 / 18 Protected Polyhedra** (`K_4^+`..`Petersen^+ = 34`, incl. both `Q_3+diag^+ = 29`) | 10–25 | Exact $\Phi(G)$ (`13`..`34`) | Lean 4 kernel *(v1.1.0 / v1.2.0)* | [`Landmarks.lean`](lean/fc_kernel/FcKernel/Landmarks.lean), [`P4_Petersen.lean`](lean/fc_kernel/FcKernel/P4_Petersen.lean), [`P6_Q3SpaceDiag.lean`](lean/fc_kernel/FcKernel/P6_Q3SpaceDiag.lean), [`P6_Q3FaceDiag.lean`](lean/fc_kernel/FcKernel/P6_Q3FaceDiag.lean) |
-| **Bare $\mathrm{COVER}(Q_3)$ & All 256 Partial 3-Cubes** | 12–20 | $= 19 + \|S\|$ (`19`..`27`) | Lean 4 kernel | [`Q3Cover19.lean`](lean/fc_kernel/FcKernel/Q3Cover19.lean) |
+| **Bare $\mathrm{COVER}(Q_3)$ & All 256 Partial 3-Cubes** | 12–20 | $= 19 + \lvert S\rvert$ (`19`..`27`) | Lean 4 kernel | [`Q3Cover19.lean`](lean/fc_kernel/FcKernel/Q3Cover19.lean) |
 | **8 / 8 Connected Cubics $n \le 8$** ($K_4, K_{3,3}, \mathrm{Prism}_3, Q_3, M_8$, + 3) | 6–12 | Exact $\mathrm{UB}_{\mathrm{match}}$ (`9, 14, 14, 19..19`) | Lean 4 kernel *(v1.2.0)* | [`P6_CubicsAndSmall.lean`](lean/fc_kernel/FcKernel/P6_CubicsAndSmall.lean), [`Q3Cover19.lean`](lean/fc_kernel/FcKernel/Q3Cover19.lean) |
 | **Bare `Diamond`, `K_4`, `C_6`, `Two_C4_bridge`** | 5–10 | `7`, `9`, `8`, `11` ($< 13$) | Lean 4 kernel *(v1.2.0)* | [`P6_CubicsAndSmall.lean`](lean/fc_kernel/FcKernel/P6_CubicsAndSmall.lean), [`R34_CyclesPaths.lean`](lean/fc_kernel/FcKernel/R34_CyclesPaths.lean) |
 | **4 Protected Bicyclic Holdouts** (`House`, `Dart`, `Kite`, `C_5 ∪_e C_3`) | 11–15 | Exact `14`, `14`, `14`, `16` | Lean 4 kernel | [`AxiomAudit.lean`](discovery_engine/lean_gate/AxiomAudit.lean) |
@@ -48,13 +48,13 @@ Machine-checked Boolean circuit lower/upper bounds for protected and bare graph 
 | **$\mathrm{COVER}(\mathrm{Grid}_{3\times 4})$, $\mathrm{COVER}(\text{5-Prism})$** | 15–17 | $\ge 25$, $\ge 23$ | Lean 4 kernel *(v1.1.0)* | [`PriorCerts.lean`](lean/fc_kernel/FcKernel/PriorCerts.lean) |
 | **Bare `F_{3,bare}`, `Book B_3`, `K_{2,3}`** | 6–7 | `10` (FC/MON), `11` (MON) / $\ge 10$ (FC), `9` | Lean 4 checker soundness + external LRAT replay | [`P6_LratChecker.lean`](lean/fc_kernel/FcKernel/P6_LratChecker.lean), [`r5_q3/`](prior_tracks/r34-rounds-3-to-6/round5/r5_q3/) |
 
-### Circuit Lower-Bound Metatheorems & Proven-Sound Checkers
+### Circuit Lower-Bound Metatheorems & Proven-Sound Checkers (all Lean 4 kernel verified)
 
-| Metatheorem / Checker | Statement | Proof |
+| Metatheorem / Checker | Statement | Lean 4 Proof |
 |---|---|---|
 | **Disjoint-`NON_RO` & Theorem 6 (`K(F_1)`)** | Disjoint non-RO $f$ ($N$ vars): $B(f \land h) \ge B(h) + N + 1$; $B(h \land K(F_1)) = B(h) + 8$ | [`DisjointNonRO.lean`](lean/fc_kernel/FcKernel/DisjointNonRO.lean) |
-| **Fanout-1 Cascade Threshold $F(r)$** | Tight minimum $\|D(\rho_{\mathrm{all}})\| \ge F(r) \in \{2, 3m+1, 3m+3\}$ ($\forall r \ge 1$) | [`R34_CascadeThreshold.lean`](lean/fc_kernel/FcKernel/R34_CascadeThreshold.lean) |
-| **$2r$ Semantic Cascade + JNC IFF** | Cross-Essentiality + JNC $\implies \|D(\rho_{\mathrm{all}})\| \ge 2r$ | [`R34_SemanticCascade.lean`](lean/fc_kernel/FcKernel/R34_SemanticCascade.lean) |
+| **Fanout-1 Cascade Threshold $F(r)$** | Tight minimum $\lvert D(\rho_{\mathrm{all}})\rvert \ge F(r) \in \{2, 3m+1, 3m+3\}$ ($\forall r \ge 1$) | [`R34_CascadeThreshold.lean`](lean/fc_kernel/FcKernel/R34_CascadeThreshold.lean) |
+| **$2r$ Semantic Cascade + JNC IFF** | Cross-Essentiality + JNC $\implies \lvert D(\rho_{\mathrm{all}})\rvert \ge 2r$ | [`R34_SemanticCascade.lean`](lean/fc_kernel/FcKernel/R34_SemanticCascade.lean) |
 | **Global $E=2$ Formula-Collapse** | $n \ge 5$, all $2n$ cofactors $(n-1)$-ess $\implies B(f) \ge n + 2$ | [`R34_E2Collapse.lean`](lean/fc_kernel/FcKernel/R34_E2Collapse.lean) |
 | **Amplification 5/5B/Hybrid, Rules A/B/C, `DAG_DESCENT_FG`** | $+1/+2$ slack amplification & finite-DAG topological descent | [`Graph.lean`](lean/fc_kernel/FcKernel/Graph.lean), [`Q3Cover19Rules.lean`](lean/fc_kernel/FcKernel/Q3Cover19Rules.lean), [`DagDescent.lean`](lean/fc_kernel/FcKernel/DagDescent.lean) |
 | **Monotone 5-Gate Dichotomy, `MON_OR_UNIT_PIVOT`, 1-NOT Isolation, Direct-Sum `P(A)`** | $C(\neg f) \ge \min(B_{\mathrm{mon}}(f)+1, B(f)+2)$; disjoint core additivity | [`PriorTrackLemmas.lean`](lean/fc_kernel/FcKernel/PriorTrackLemmas.lean), [`R5_MonOrUnitPivot.lean`](lean/fc_kernel/FcKernel/R5_MonOrUnitPivot.lean) |
@@ -102,7 +102,7 @@ Machine-checked Boolean circuit lower/upper bounds for protected and bare graph 
 | Target | Current Bounds | Gap |
 |---|---|---|
 | **$K_6^+$** (21 vars) | $31 \le B(K_6^+) \le 32$ | 1 gate |
-| **4-var 3-SAT `C(S_4)`** | $50 \le C(S_4) \le 56$ | $B(\mathrm{COVER}(Q_4)|_{e=1}) \le 42$ vs UB `48` |
+| **4-var 3-SAT `C(S_4)`** | $50 \le C(S_4) \le 56$ | $B(\mathrm{COVER}(Q_4)\vert_{e=1}) \le 42$ vs UB `48` |
 | **$\mathrm{COVER}(Q_3) \land \mathrm{COVER}(Q_3)$** | $38 \le B \le 39$ | $B(Q_{3,e0}) \in \{16, 17\}$ |
 | **Full-$B_2$ exact protected-graph bounds** | $> 1/2$ barrier for bare $\delta \ge 2$ | Exact protected-graph $B_2$ LBs open |
 | **General multi-cut-vertex cacti & $3 \times k$ grids ($k \ge 4$)** | $3 \times 3$ exact (`28`) | Open |
