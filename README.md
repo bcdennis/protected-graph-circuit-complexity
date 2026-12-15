@@ -4,7 +4,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 
 - **Bases:** $B$ = free-complement De Morgan (`AND`/`OR`, free `NOT`), $C$ = counted `AND`/`OR`/`NOT`, $B_{\mathrm{mon}}$ = monotone `AND`/`OR`, $B_2$ = all 16 binary gates (incl. `XOR`/`XNOR`).
 - **Matching bound:** $\Phi(G) = 2|E| + |V| - 1 - \nu(G)$ for protected graphs $G^+$ ($S = V$); $\mathrm{UB}_{\mathrm{match}}(G) = 2|E| - 1 - \nu(G)$ for bare graphs ($S = \emptyset$).
-- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **249 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **271 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
 ---
 
@@ -62,6 +62,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 | **Petersen Graph Tseitin Instantiation** | 10v, 15e, 3-regular, expansion $> 4 \implies \mathrm{minResWidth} \ge 5$, $30 \le 27 \cdot \mathrm{fatCount}(\Pi, 3)$ (`petersen_tseitin_width_lb`, `petersen_tseitin_res_lb`) | Resolution | ✅ **Lean 4** | [`WidthGame.lean`](lean/universe_p_vs_np_mcsp/WidthGame.lean) |
 | **Fast $O(1)$ Array-Backed LRAT Verifier** | `checkLratFast_sound` + 6 kernel invalid-proof rejection tests (`4` Res + `2` LRAT) | RUP / LRAT | ✅ **Lean 4** | [`LratChecker.lean`](lean/universe_p_vs_np_mcsp/LratChecker.lean), [`CheckLratMain.lean`](lean/universe_p_vs_np_mcsp/CheckLratMain.lean) |
 | **`MCSP(n=4, s)` Proof-Complexity Lab** | 17 canonical NPN-4 classes ($C_{B_2} \in \{2..7\}$, incl. 3 max $C_{B_2}=7$): **61/61 UNSAT** (`264,183` LRAT steps, `9,192,209` hints, max $W=71$ on `Th3_4` at $s=6$), **17/17 SAT** witnesses, **3/3** forged-proof rejections | Full $B_2$ / LRAT | ✅ **Lean 4 Proven-Sound Binary** (`check_lrat_cert`, `1.66s`) | [`mcsp_proof_lab.py`](lean/universe_p_vs_np_mcsp/mcsp_proof_lab.py), [`mcsp_proof_results.json`](lean/universe_p_vs_np_mcsp/mcsp_proof_results.json) |
+| **RH / De Bruijn–Newman Winding Verifier** | Exact dyadic interval arithmetic + 4-half-plane covering-space lift (`checkWindingLoop_sound`, `checkWindingLoop_nonzero_detected`, 7 `rfl` tests); 128-bit MPFR Polymath-15 tail audit ($t_0 \in [0.18, 0.22]$) + **12/12** zero-free rectangles (`1,344` boxes, $\mathrm{Re}(z) \in [0, 60]$) verified & **2/2** zero-enclosing loops rejected (`winding = +1`) | Discrete Topology / MPFR | ✅ **Lean 4** + **Proven-Sound Binary** (`check_winding_cert`) | [`WindingCert.lean`](lean/galaxy_rh_newman/WindingCert.lean), [`optimize_newman_tail.cpp`](lean/galaxy_rh_newman/optimize_newman_tail.cpp), [`newman_results.json`](lean/galaxy_rh_newman/newman_results.json) |
 
 ### Exact Polyhedra, Cubes, Cubics & R34 Benchmarks
 
@@ -95,6 +96,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 - **[`lean/fc_ladder/`](lean/fc_ladder/)** — Pure Lean 4.36.0 project: all-$k$ Kupitz ladders, Star-Attachment, all Forests/Trees ([`AxiomCheck.lean`](lean/fc_ladder/AxiomCheck.lean)).
 - **[`lean/fc_kernel/`](lean/fc_kernel/)** — Pure Lean 4.36.0 project: reflective `FC` kernel, Theorems 1–10, full Corollary 10A ($K_4 \cdot T$), all 18/18 exact polyhedra, all 8/8 connected cubics $n \le 8$, `COVER(Q_3)=19`, Rounds 3–5 theorems, proven-sound `S_4` & LRAT checkers, and native `check_s4_cert` binary.
 - **[`lean/universe_p_vs_np_mcsp/`](lean/universe_p_vs_np_mcsp/)** — Standalone pure Lean 4.36.0 project: Ben-Sasson–Wigderson width-size theorem, Atserias–Dalmau pebble game, 3-regular Tseitin expander exponential Resolution lower bound + Petersen instantiation, fast $O(1)$ proven-sound `check_lrat_cert` binary, and offline `MCSP(n=4, s)` proof-complexity lab ([`AxiomCheck.lean`](lean/universe_p_vs_np_mcsp/AxiomCheck.lean)).
+- **[`lean/galaxy_rh_newman/`](lean/galaxy_rh_newman/)** — Standalone pure Lean 4.36.0 project: exact dyadic interval arithmetic & covering-space quadrant-winding checker (`checkWindingLoop_sound`, native `check_winding_cert`) paired with 128-bit MPFR Polymath-15 De Bruijn–Newman tail audit and verified critical-rectangle certificates ([`AxiomCheck.lean`](lean/galaxy_rh_newman/AxiomCheck.lean)).
 - **[`docs/`](docs/)** — Self-contained mathematical writeups and adversarial audit report ([`AUDIT_REPORT.md`](docs/AUDIT_REPORT.md)).
 - **[`verifiers/`](verifiers/)** — Zero-dependency Python 3 verifiers, C++ proof exporters, and 314.8B-circuit falsification suite ([`fp_hunter.cpp`](verifiers/audit/fp_hunter.cpp)).
 - **[`prior_tracks/`](prior_tracks/)** — Consolidated standalone suites:
@@ -123,6 +125,11 @@ lake --dir lean/fc_kernel exe check_s4_cert cert_s4_fc48.jsonl cert_s4_mon49.jso
 lake --dir lean/universe_p_vs_np_mcsp build
 lake --dir lean/universe_p_vs_np_mcsp env lean lean/universe_p_vs_np_mcsp/AxiomCheck.lean
 python3 lean/universe_p_vs_np_mcsp/mcsp_proof_lab.py
+
+# RH / De Bruijn-Newman Discrete Winding Verifier & MPFR Boundary Certificates:
+lake --dir lean/galaxy_rh_newman build check_winding_cert AxiomCheck
+lake --dir lean/galaxy_rh_newman env lean lean/galaxy_rh_newman/AxiomCheck.lean
+lean/galaxy_rh_newman/.lake/build/bin/check_winding_cert lean/galaxy_rh_newman/certs/zero_free_rects.wloop
 ```
 
 ### Optional Large Pure-Kernel Lean Certs (`v1.1.0` & `v1.2.0` Releases)

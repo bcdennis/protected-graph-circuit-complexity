@@ -1,0 +1,13 @@
+name = "galaxy_rh_newman"
+version = "0.1.0"
+defaultTargets = ["WindingCert", "AxiomCheck", "check_winding_cert"]
+
+[[lean_lib]]
+name = "WindingCert"
+
+[[lean_lib]]
+name = "AxiomCheck"
+
+[[lean_exe]]
+name = "check_winding_cert"
+root = "CheckWindingMain"
