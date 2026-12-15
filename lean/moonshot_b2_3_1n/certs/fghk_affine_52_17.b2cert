@@ -1,0 +1,54 @@
+B2_POTENTIAL_V1
+# Family 2B: FGHK (FOCS 2016) Simulated Affine Neighborhood Tree (m = 4)
+# Exact primal=dual optimum: 52/17 (3.058823529)
+# Features (4): Q_gates X_gates low_fanout_bottlenecks quad_input_pairs
+TARGET 52 17
+WEIGHTS 4 4/17 3/17 0/1 0/1
+BRANCH fghk_deg4_all_xor 1 4 0 -4 0 0
+BRANCH fghk_deg3_all_xor 1 3 0 -3 0 0
+BRANCH fghk_deg3_2x_1q_advQ 1 4 0 -2 1 1
+BRANCH fghk_deg3_2x_1q_advX 1 4 -1 -1 0 0
+BRANCH fghk_deg3_1x_2q_opp_advQ 1 4 -1 0 0 1
+BRANCH fghk_deg3_1x_2q_opp_advX 1 4 -2 1 -1 0
+BRANCH fghk_deg3_3q_pigeonhole_advQ 1 5 -1 1 1 2
+BRANCH fghk_deg3_3q_pigeonhole_advX 1 5 -3 3 -1 0
+BRANCH fghk_deg2_q_fo2_x_advQ 1 4 1 -1 3 1
+BRANCH fghk_deg2_q_fo2_x_advX 1 4 -1 1 1 -1
+BRANCH fghk_deg2_2q_same_pol_advQ 1 4 0 0 2 0
+BRANCH fghk_deg2_2q_same_pol_advX 1 4 -2 2 0 -2
+BRANCH fghk_deg2_2q_opp_y1X_advQ 1 3 -1 1 -1 -1
+BRANCH fghk_deg2_2q_opp_y1X_advX 1 3 -2 2 -2 -2
+BRANCH fghk_deg2_2q_opp_y1Q_advQ 1 3 -1 1 0 -1
+BRANCH fghk_deg2_2q_opp_y1Q_advX 1 3 -2 2 -1 -2
+BRANCH fghk_deg2_qx_y1X_advQ 1 3 0 -1 0 0
+BRANCH fghk_deg2_qx_y1X_advX 1 3 -1 0 -1 -1
+BRANCH fghk_deg2_qx_y1Q_advQ 1 3 0 -1 1 0
+BRANCH fghk_deg2_qx_y1Q_advX 1 3 -1 0 0 -1
+BRANCH fghk_deg2_qx_h_fo2_3step_advQ 3 9 0 -1 0 1
+BRANCH fghk_deg2_qx_h_fo2_3step_advX 3 9 -2 1 -2 -1
+BRANCH fghk_deg2_q_fo2_to_2and_advQ 1 4 1 -1 2 1
+BRANCH fghk_deg2_q_fo2_to_2and_advX 1 4 -1 1 0 -1
+BRANCH fghk_deg2_q_fo3_to_3and_advQ 1 5 2 -1 3 2
+BRANCH fghk_deg2_q_fo3_to_3and_advX 1 5 -1 2 0 -1
+BRANCH fghk_deg2_2q_same_pol_fo2h_advQ 1 4 2 0 2 2
+BRANCH fghk_deg2_2q_same_pol_fo2h_advX 1 4 -2 4 -2 -2
+BRANCH fghk_deg2_2q_same_pol_fo3h_advQ 1 4 4 0 4 4
+BRANCH fghk_deg2_2q_same_pol_fo3h_advX 1 4 -2 6 -2 -2
+BRANCH fghk_deg2_q_fo2_and_opp_q2_advQ 1 4 0 1 1 0
+BRANCH fghk_deg2_q_fo2_and_opp_q2_advX 1 4 -2 3 -1 -2
+BRANCH fghk_deg2_2x_affine_and_advQ 1 3 0 -1 0 1
+BRANCH fghk_deg2_2x_affine_and_advX 1 3 -1 0 -1 0
+BRANCH fghk_deg2_2x_affine_fo2 1 3 0 -3 0 0
+BRANCH fghk_deg2_twin_shared_advQ 1 4 0 -2 0 1
+BRANCH fghk_deg2_twin_shared_advX 1 4 -1 -1 -1 0
+BRANCH fghk_deg1_xor_to_and_advQ 1 3 0 -1 0 1
+BRANCH fghk_deg1_xor_to_and_advX 1 3 -1 0 -1 0
+BRANCH fghk_deg1_q_kill_partner_advQ 1 3 0 -1 -1 0
+BRANCH fghk_deg1_q_kill_partner_advX 1 3 -1 0 -2 -1
+BRANCH fghk_2step_q_chain_partner_advQ 2 6 -1 0 -1 -1
+BRANCH fghk_2step_q_chain_partner_advX 2 6 -3 2 -3 -3
+# Exact tight Farkas dual obstruction multipliers proving optimality:
+DUAL fghk_deg2_2q_opp_y1X_advQ 4/17
+DUAL fghk_deg2_qx_h_fo2_3step_advQ 4/17
+DUAL fghk_deg2_2q_same_pol_fo3h_advQ 1/17
+DUAL_BOUND 52 17

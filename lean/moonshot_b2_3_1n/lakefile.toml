@@ -1,0 +1,13 @@
+name = "moonshot_b2_3_1n"
+version = "0.1.0"
+defaultTargets = ["B2Potential", "Baseline3n", "check_b2_potential"]
+
+[[lean_lib]]
+name = "B2Potential"
+
+[[lean_lib]]
+name = "Baseline3n"
+
+[[lean_exe]]
+name = "check_b2_potential"
+root = "CheckB2PotentialMain"

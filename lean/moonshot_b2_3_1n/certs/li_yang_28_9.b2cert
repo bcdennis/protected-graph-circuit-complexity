@@ -1,0 +1,64 @@
+B2_POTENTIAL_V1
+# Family 3: Li-Yang (STOC 2022) Quadratic-Substitution Framework (m = 8)
+# Exact primal=dual optimum: 28/9 (3.111111111)
+# Features (8): Q_gates X_gates low_fanout_bottlenecks quad_input_pairs twin_gate_cliques cascaded_xor_chains quad_deg2_witnesses free_var_budget
+TARGET 28 9
+WEIGHTS 8 2/9 1/9 0/1 0/1 0/1 0/1 0/1 10/9
+BRANCH ly_deg4_all_xor 1 4 0 -4 0 0 0 -4 0 0
+BRANCH ly_deg3_all_xor 1 3 0 -3 0 0 0 -3 0 0
+BRANCH ly_deg3_2x_1q_advQ 1 4 0 -2 1 1 0 -2 0 0
+BRANCH ly_deg3_2x_1q_advX 1 4 -1 -1 0 0 0 -1 -1 0
+BRANCH ly_deg3_1x_2q_opp_advQ 1 4 -1 0 0 1 0 0 -1 0
+BRANCH ly_deg3_1x_2q_opp_advX 1 4 -2 1 -1 0 0 1 -2 0
+BRANCH ly_deg3_3q_pigeonhole_advQ 1 5 -1 1 1 2 1 1 -1 0
+BRANCH ly_deg3_3q_pigeonhole_advX 1 5 -3 3 -1 0 1 3 -3 0
+BRANCH ly_quad_deg1_to_and_advQ 1 4 0 0 0 0 0 0 0 0
+BRANCH ly_quad_deg1_to_and_advX 1 4 -1 1 -1 -1 0 1 -1 0
+BRANCH ly_quad_deg1_fo2_advQ 1 4 1 0 1 1 1 0 1 0
+BRANCH ly_quad_deg1_fo2_advX 1 4 -1 2 -1 -1 1 2 -1 0
+BRANCH ly_quad_kills_fo2_fork_deadq_advQ 1 5 0 1 0 0 0 1 0 0
+BRANCH ly_quad_kills_fo2_fork_deadq_advX 1 5 -1 2 -1 -1 0 2 -1 0
+BRANCH ly_deg2_qx_h_fo2_deg2z_2step_advQ 2 7 0 -1 0 0 0 0 0 0
+BRANCH ly_deg2_qx_h_fo2_deg2z_2step_advX 2 7 -1 0 -1 -1 0 1 -1 0
+BRANCH ly_quad_xchain_cascade_advQ 1 5 0 -1 0 0 0 -1 0 0
+BRANCH ly_quad_xchain_cascade_advX 1 5 -1 0 -1 -1 0 0 -1 0
+BRANCH ly_deg2_q_fo2_x_advQ 1 4 1 -1 3 1 1 -1 1 0
+BRANCH ly_deg2_q_fo2_x_advX 1 4 -1 1 1 -1 1 1 -1 0
+BRANCH ly_deg2_2q_same_pol_advQ 1 4 0 0 2 0 1 0 0 0
+BRANCH ly_deg2_2q_same_pol_advX 1 4 -2 2 0 -2 1 2 -2 0
+BRANCH ly_deg2_2q_opp_y1X_advQ 1 3 -1 1 -1 -1 0 1 -1 0
+BRANCH ly_deg2_2q_opp_y1X_advX 1 3 -2 2 -2 -2 0 2 -2 0
+BRANCH ly_deg2_2q_opp_y1Q_advQ 1 3 -1 1 0 -1 0 1 -1 0
+BRANCH ly_deg2_2q_opp_y1Q_advX 1 3 -2 2 -1 -2 0 2 -2 0
+BRANCH ly_deg2_qx_y1X_advQ 1 3 0 -1 0 0 0 -1 0 0
+BRANCH ly_deg2_qx_y1X_advX 1 3 -1 0 -1 -1 0 0 -1 0
+BRANCH ly_deg2_qx_y1Q_advQ 1 3 0 -1 1 0 0 -1 0 0
+BRANCH ly_deg2_qx_y1Q_advX 1 3 -1 0 0 -1 0 0 -1 0
+BRANCH ly_deg2_2x_affine_and_advQ 1 3 0 -1 0 1 0 -1 0 0
+BRANCH ly_deg2_2x_affine_and_advX 1 3 -1 0 -1 0 0 0 -1 0
+BRANCH ly_deg2_2x_affine_fo2 1 3 0 -3 0 0 0 -2 0 0
+BRANCH ly_deg2_twin_clique_advQ 1 4 0 -2 0 1 -1 -2 0 0
+BRANCH ly_deg2_twin_clique_advX 1 4 -1 -1 -1 0 -1 -1 -1 0
+BRANCH ly_deg1_xor_to_and_advQ 1 3 0 -1 0 1 0 -1 0 0
+BRANCH ly_deg1_xor_to_and_advX 1 3 -1 0 -1 0 0 0 -1 0
+BRANCH ly_deg1_q_kill_partner_advQ 1 3 0 -1 -1 0 0 0 0 -1
+BRANCH ly_deg1_q_kill_partner_advX 1 3 -1 0 -2 -1 0 1 -1 -1
+BRANCH ly_deg1_q_isolated_advQ 1 2 0 0 -2 0 0 0 0 -1
+BRANCH ly_deg1_q_isolated_advX 1 2 -1 1 -3 -1 0 1 -1 -1
+BRANCH ly_deg2_q_fo2_to_2and_advQ 1 4 1 -1 2 1 1 -1 2 0
+BRANCH ly_deg2_q_fo2_to_2and_advX 1 4 -1 1 0 -1 1 1 0 0
+BRANCH ly_deg2_q_fo3_to_3and_advQ 1 5 2 -1 3 2 1 -1 3 0
+BRANCH ly_deg2_q_fo3_to_3and_advX 1 5 -1 2 0 -1 1 2 0 0
+BRANCH ly_deg2_2q_same_pol_fo2h_advQ 1 4 2 0 2 2 2 0 2 0
+BRANCH ly_deg2_2q_same_pol_fo2h_advX 1 4 -2 4 -2 -2 2 4 -2 0
+BRANCH ly_deg2_2q_same_pol_fo3h_advQ 1 4 4 0 4 4 3 0 4 0
+BRANCH ly_deg2_2q_same_pol_fo3h_advX 1 4 -2 6 -2 -2 3 6 -2 0
+BRANCH ly_deg2_q_fo2_and_opp_q2_advQ 1 4 0 1 1 0 1 1 1 0
+BRANCH ly_deg2_q_fo2_and_opp_q2_advX 1 4 -2 3 -1 -2 1 3 -1 0
+BRANCH ly_2step_opp_q_chain_advQ 2 6 -1 0 -1 -1 1 1 -1 -1
+BRANCH ly_2step_opp_q_chain_advX 2 6 -3 2 -3 -3 1 3 -3 -1
+# Exact tight Farkas dual obstruction multipliers proving optimality:
+DUAL ly_deg2_2q_opp_y1X_advQ 4/9
+DUAL ly_deg2_qx_y1X_advQ 4/9
+DUAL ly_deg2_2q_same_pol_fo3h_advQ 1/9
+DUAL_BOUND 28 9

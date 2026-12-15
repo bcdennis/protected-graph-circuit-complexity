@@ -4,7 +4,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 
 - **Bases:** $B$ = free-complement De Morgan (`AND`/`OR`, free `NOT`), $C$ = counted `AND`/`OR`/`NOT`, $B_{\mathrm{mon}}$ = monotone `AND`/`OR`, $B_2$ = all 16 binary gates (incl. `XOR`/`XNOR`).
 - **Matching bound:** $\Phi(G) = 2|E| + |V| - 1 - \nu(G)$ for protected graphs $G^+$ ($S = V$); $\mathrm{UB}_{\mathrm{match}}(G) = 2|E| - 1 - \nu(G)$ for bare graphs ($S = \emptyset$).
-- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **535 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **566 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
 ---
 
@@ -73,6 +73,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 | **Closed-Loop Janus–Lean Discovery Engine** | 4-stage pipeline (`janus_find_mechanisms` → falsifier → sym-DAG compressor → Lean 4 gate): **7/7** holdout theorems admitted (`House H_5=14`, `Dart=14`, `Kite=14`, `C_5∪_e C_3=16` at **`4,585×` DAG compression**; exact `R(3,3)=6`, `S(2)=4`, `S(3)>=13`), **3/3** historical defect regressions caught in `0.84 ms` (`1,731×` vs ablation), `0` false admissions | $B, C, B_{\mathrm{mon}}$ & Ramsey/Schur | ✅ **Lean 4** + **Automated Holdout Suite** | [`run_loop.py`](discovery_engine/run_loop.py), [`GateKernel.lean`](discovery_engine/lean_gate/GateKernel.lean), [`eval_report.json`](discovery_engine/eval_report.json) |
 | **Native LRAT Combinatorics (`R(3,4)=9`, `S(3)=13`, `W(3;3)=27`)** | `FcKernel.P7_LratFast` $O(1)$ `ClauseStore` (`checkLratFast_sound`, `check_lrat_cert` at **`13.08M` hints/s**); exact CNF soundness + kernel `rfl` lower bounds (`K_8`, `{1..13}`, `{1..26}`) + native LRAT UNSAT proofs (`K_9`, `N=14`, `N=27`) & `4/4` negative LRAT rejections | RUP / LRAT | ✅ **Lean 4** + **Proven-Sound Binary** (`check_lrat_cert`) | [`P7_LratFast.lean`](lean/fc_kernel/FcKernel/P7_LratFast.lean), [`CombEncodings.lean`](lean/ood_lrat_comb/CombEncodings.lean), [`lrat_bench.json`](lean/ood_lrat_comb/lrat_bench.json) |
 | **Monotone Duality & Benaloh–Leichter Secret Sharing (`166` 4-Party)** | Exact De Morgan duality (`monLB_dual_iff`, `monFormulaLB_dual_iff`), `monFormula_leaves_ge_monCircuit_plus_one` + lifted dual ladder/`Q_3`/`Petersen` bounds; Benaloh–Leichter over $\mathrm{Fin}\ q$ (`correct`, `share_count`, combinatorial perfect `privacy` via explicit bijection); **all 166 4-party monotone formula bounds exact by `rfl`** (`C_4=4`, `P_4=5`, `Diamond=6`, `K_4=8`) + 5 negative rejections | $B_{\mathrm{mon}}$ / Secret Sharing | ✅ **Lean 4 (`rfl`)** | [`MonDuality.lean`](lean/ood_secret_sharing/MonDuality.lean), [`BenalohLeichter.lean`](lean/ood_secret_sharing/BenalohLeichter.lean), [`Access4Exact.lean`](lean/ood_secret_sharing/Access4Exact.lean) |
+| **Full-$B_2$ Gate Elimination & Rational LP Potentials (`>= 3n`)** | Constructive `blum_fghk_3n_lower_bound` ($3n - 4s_0$ for affine dispersers), `checkB2Potential_sound`, Farkas `checkDualObstruction_sound`, exact FGHK `259/86` primal+dual optimality, 5 negative `rfl` rejections; native `check_b2_potential` verifies 5 exact primal=dual LP certs (`3/1`, `259/86`, modeled `52/17`, `28/9`, `16/5` across `215` branches) & rejects invalid cert | Full $B_2$ (`XOR`/`AND`) | ✅ **Lean 4** + **Proven-Sound Binary** (`check_b2_potential`) | [`B2Potential.lean`](lean/moonshot_b2_3_1n/B2Potential.lean), [`Baseline3n.lean`](lean/moonshot_b2_3_1n/Baseline3n.lean), [`b2_frontier_results.json`](lean/moonshot_b2_3_1n/b2_frontier_results.json) |
 
 ### Exact Polyhedra, Cubes, Cubics & R34 Benchmarks
 
@@ -117,6 +118,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 - **[`discovery_engine/`](discovery_engine/)** — Closed-loop Janus–Lean conjecture-to-theorem discovery engine, 10-candidate out-of-sample holdout (`4` bicyclic graphs + `3` defects + `3` Ramsey/Schur), append-only audit ledger, and standalone pure Lean 4.36.0 verification gate ([`AxiomAudit.lean`](discovery_engine/lean_gate/AxiomAudit.lean)).
 - **[`lean/ood_lrat_comb/`](lean/ood_lrat_comb/)** — Pure Lean 4.36.0 CNF soundness & `rfl` lower-bound witnesses for `R(3,4)=9`, `S(3)=13`, `W(3;3)=27` paired with `FcKernel.P7_LratFast` native `check_lrat_cert` (`13.08M` hints/s) and offline CDCL+LRAT emitter ([`AxiomCheck.lean`](lean/ood_lrat_comb/AxiomCheck.lean)).
 - **[`lean/ood_secret_sharing/`](lean/ood_secret_sharing/)** — Standalone pure Lean 4.36.0 project: monotone De Morgan duality, lifted dual hypergraph formula LBs, Benaloh–Leichter additive secret sharing over $\mathrm{Fin}\ q$ (correctness, exact share count, combinatorial perfect privacy), and all 166 exact 4-party monotone formula bounds by `rfl` ([`AxiomCheck.lean`](lean/ood_secret_sharing/AxiomCheck.lean)).
+- **[`lean/moonshot_b2_3_1n/`](lean/moonshot_b2_3_1n/)** — Standalone pure Lean 4.36.0 project: full-$B_2$ affine/quadratic substitution gate elimination, constructive `blum_fghk_3n_lower_bound`, `checkB2Potential_sound` & Farkas `checkDualObstruction_sound`, native `check_b2_potential`, and exact rational Simplex LP explorer ([`AxiomCheck.lean`](lean/moonshot_b2_3_1n/AxiomCheck.lean)).
 - **[`docs/`](docs/)** — Self-contained mathematical writeups and adversarial audit report ([`AUDIT_REPORT.md`](docs/AUDIT_REPORT.md)).
 - **[`verifiers/`](verifiers/)** — Zero-dependency Python 3 verifiers, C++ proof exporters, and 314.8B-circuit falsification suite ([`fp_hunter.cpp`](verifiers/audit/fp_hunter.cpp)).
 - **[`prior_tracks/`](prior_tracks/)** — Consolidated standalone suites:
@@ -189,6 +191,9 @@ python3 discovery_engine/run_loop.py --suite discovery_engine/holdout_eval.json 
 
 # Monotone Duality, Benaloh-Leichter Secret Sharing & All 166 4-Party Access Structures:
 (cd lean/ood_secret_sharing && lake build && lake env lean AxiomCheck.lean)
+
+# Full-B_2 Gate Elimination (>= 3n) & Rational LP Potential Checker:
+(cd lean/moonshot_b2_3_1n && lake build check_b2_potential && lake env lean AxiomCheck.lean && lake exe check_b2_potential --self-test)
 ```
 
 ### Optional Large Pure-Kernel Lean Certs (`v1.1.0` & `v1.2.0` Releases)

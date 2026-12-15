@@ -1,0 +1,230 @@
+{
+  "schema_version": "b2_frontier_v1",
+  "openmp_threads": 8,
+  "total_wall_ms": 78.461,
+  "headline_constants": {
+    "baseline_3n": {"num": 3, "den": 1, "frac": "3/1", "decimal": 3.000000000000},
+    "fghk_259_86_ref": {"num": 259, "den": 86, "frac": "259/86", "decimal": 3.011627906977},
+    "fghk_affine_simulated": {"num": 52, "den": 17, "frac": "52/17", "decimal": 3.058823529412},
+    "li_yang_quadratic": {"num": 28, "den": 9, "frac": "28/9", "decimal": 3.111111111111},
+    "best_frontier": {"num": 16, "den": 5, "frac": "16/5", "decimal": 3.200000000000, "strictly_beats_3_1_amortized": true}
+  },
+  "initial_potential_audit": {
+    "note": "Every .b2cert proves exact amortized drop Phi(C_0) >= c*(n - s_0) with Phi(C) = |C| + sum_j w_j f_j(C) and exact primal=dual Farkas optimality. In Families 2B/3/4, positive weights w_Q > 0 and w_X > 0 sit on frontier gate features Q_gates and X_gates; without a zero-initial/discounted-gate reformulation bounding initPot(C_0) <= o(n), dividing out (1 + max(w_Q, w_X)) reduces the standalone unconditional gate count. Dropping Q_gates directly in quad_3step_no_wQ_abl shifts weight onto related frontier Q-features (quad_input_pairs / quad_deg2_witnesses) and lowers the exact optimum from 16/5 (3.200) to 28/9 (3.111), confirming that unconditional >3.1n lower bounds require global/discounted gate weights beyond additive frontier counts.",
+    "best_frontier_w_Q": "2/5",
+    "best_frontier_w_X": "1/5",
+    "best_frontier_w_free": "6/5"
+  },
+  "families": [
+    {
+      "key": "family1_blum_1984",
+      "name": "Family 1: Blum (1984) Baseline (m = 1)",
+      "description": "Exhaustive 1-variable constant/affine gate-elimination case tree with m=1 bottleneck potential; exact primal=dual optimum c = 3/1 = 3.000000.",
+      "cert_file": "certs/baseline_3n.b2cert",
+      "num_features": 1,
+      "feature_names": ["low_fanout_bottleneck"],
+      "num_branches": 11,
+      "neighborhoods_enumerated": 11,
+      "candidate_actions_evaluated": 11,
+      "elapsed_ms": 0.050,
+      "c_num": 3,
+      "c_den": 1,
+      "c_frac": "3/1",
+      "c_decimal": 3.000000000000,
+      "dual_bound_num": 3,
+      "dual_bound_den": 1,
+      "dual_bound_frac": "3/1",
+      "primal_verified_bigint": true,
+      "dual_verified_bigint": true,
+      "primal_verified_i128": true,
+      "dual_verified_i128": true,
+      "primal_equals_dual": true,
+      "primal_weights": [
+        {"feature": "low_fanout_bottleneck", "num": 1, "den": 1, "frac": "1/1", "decimal": 1.000000000000}
+      ],
+      "dual_multipliers": [
+        {"branch_id": "blum_deg_ge4", "y_num": 1, "y_den": 2, "y_frac": "1/2", "deltaN": 1, "deltaG": 4, "df": [1], "action": "const x0=0 on deg>=4 (dG=4, worst-case +1 bot)"},
+        {"branch_id": "blum_deg1_and_bottleneck", "y_num": 1, "y_den": 2, "y_frac": "1/2", "deltaN": 1, "deltaG": 2, "df": [-1], "action": "const x0=0 clears canonical bottleneck (dG=2, df=-1)"}
+      ],
+      "tight_bottleneck_cases": ["blum_deg_ge4", "blum_deg1_and_bottleneck"]
+    },
+    {
+      "key": "family2a_fghk_259_86_ref",
+      "name": "Family 2A: FGHK (FOCS 2016) Exact 259/86 Reference Calibration (m = 4)",
+      "description": "Canonical FGHK (FOCS 2016) 4-potential affine gate-elimination cascade matching Baseline3n.lean; exact primal=dual optimum c = 259/86 = 3.011627907.",
+      "cert_file": "certs/fghk_259_86.b2cert",
+      "num_features": 4,
+      "feature_names": ["low_fanout_bottlenecks", "quad_input_pairs", "xor_chains", "deg2_Q_res"],
+      "num_branches": 7,
+      "neighborhoods_enumerated": 7,
+      "candidate_actions_evaluated": 7,
+      "elapsed_ms": 0.065,
+      "c_num": 259,
+      "c_den": 86,
+      "c_frac": "259/86",
+      "c_decimal": 3.011627906977,
+      "dual_bound_num": 259,
+      "dual_bound_den": 86,
+      "dual_bound_frac": "259/86",
+      "primal_verified_bigint": true,
+      "dual_verified_bigint": true,
+      "primal_verified_i128": true,
+      "dual_verified_i128": true,
+      "primal_equals_dual": true,
+      "primal_weights": [
+        {"feature": "low_fanout_bottlenecks", "num": 87, "den": 86, "frac": "87/86", "decimal": 1.011627906977},
+        {"feature": "quad_input_pairs", "num": 1, "den": 43, "frac": "1/43", "decimal": 0.023255813953},
+        {"feature": "xor_chains", "num": 9, "den": 86, "frac": "9/86", "decimal": 0.104651162791},
+        {"feature": "deg2_Q_res", "num": 14, "den": 43, "frac": "14/43", "decimal": 0.325581395349}
+      ],
+      "dual_multipliers": [
+        {"branch_id": "fghk_bn_collapse", "y_num": 18, "y_den": 43, "y_frac": "18/43", "deltaN": 1, "deltaG": 2, "df": [-1, 0, 0, 0], "action": "fanout-1 bottleneck collapse (dG=2, clears 1 bn)"},
+        {"branch_id": "fghk_quad_kill_with_bn", "y_num": 18, "y_den": 43, "y_frac": "18/43", "deltaN": 1, "deltaG": 4, "df": [1, -1, 0, 0], "action": "quadratic kill discharging quad_pair (+1 bn, -1 qpair)"},
+        {"branch_id": "fghk_xor_cascade_split", "y_num": 9, "y_den": 86, "y_frac": "9/86", "deltaN": 1, "deltaG": 3, "df": [0, 4, -1, 0], "action": "XOR-chain affine split (+4 qpair, -1 xchain)"},
+        {"branch_id": "fghk_deg2_pair_elim", "y_num": 3, "y_den": 86, "y_frac": "3/86", "deltaN": 1, "deltaG": 3, "df": [0, 0, 3, -1], "action": "deg-2 Q-pair affine elim (+3 xchain, -1 deg2_Q_res)"},
+        {"branch_id": "fghk_two_step_deep_elim", "y_num": 1, "y_den": 86, "y_frac": "1/86", "deltaN": 2, "deltaG": 7, "df": [0, 0, 0, 3], "action": "2-step affine deep elimination (dN=2, dG=7, +3 deg2_Q_res)"}
+      ],
+      "tight_bottleneck_cases": ["fghk_bn_collapse", "fghk_quad_kill_with_bn", "fghk_xor_cascade_split", "fghk_deg2_pair_elim", "fghk_two_step_deep_elim"]
+    },
+    {
+      "key": "family2b_fghk_affine_sim",
+      "name": "Family 2B: FGHK (FOCS 2016) Simulated Affine Neighborhood Tree (m = 4)",
+      "description": "Adversary-closed simulated XOR/AND top-gate neighborhood case tree under constant & affine substitutions (1-step to 3-step) with m=4 structural potentials (Q-gates, X-gates, low-fanout bottlenecks, quadratic-input pairs).",
+      "cert_file": "certs/fghk_affine_52_17.b2cert",
+      "num_features": 4,
+      "feature_names": ["Q_gates", "X_gates", "low_fanout_bottlenecks", "quad_input_pairs"],
+      "num_branches": 43,
+      "neighborhoods_enumerated": 43,
+      "candidate_actions_evaluated": 43,
+      "elapsed_ms": 0.417,
+      "c_num": 52,
+      "c_den": 17,
+      "c_frac": "52/17",
+      "c_decimal": 3.058823529412,
+      "dual_bound_num": 52,
+      "dual_bound_den": 17,
+      "dual_bound_frac": "52/17",
+      "primal_verified_bigint": true,
+      "dual_verified_bigint": true,
+      "primal_verified_i128": true,
+      "dual_verified_i128": true,
+      "primal_equals_dual": true,
+      "primal_weights": [
+        {"feature": "Q_gates", "num": 4, "den": 17, "frac": "4/17", "decimal": 0.235294117647},
+        {"feature": "X_gates", "num": 3, "den": 17, "frac": "3/17", "decimal": 0.176470588235},
+        {"feature": "low_fanout_bottlenecks", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "quad_input_pairs", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000}
+      ],
+      "dual_multipliers": [
+        {"branch_id": "fghk_deg2_2q_opp_y1X_advQ", "y_num": 4, "y_den": 17, "y_frac": "4/17", "deltaN": 1, "deltaG": 3, "df": [-1, 1, -1, -1], "action": "const x0=0 on opp-pol (Q1,Q2), y1->ext X [advQ]"},
+        {"branch_id": "fghk_deg2_qx_h_fo2_3step_advQ", "y_num": 4, "y_den": 17, "y_frac": "4/17", "deltaN": 3, "deltaG": 9, "df": [0, -1, 0, 1], "action": "3-step affine (x0=0, z1=0, y1-xchain) on (Q,X) fo2 h1 [advQ]"},
+        {"branch_id": "fghk_deg2_2q_same_pol_fo3h_advQ", "y_num": 1, "y_den": 17, "y_frac": "1/17", "deltaN": 1, "deltaG": 4, "df": [4, 0, 4, 4], "action": "const x0=0 on same-pol 2Q with fo3 h1,h2 (6 exits) [advQ]"}
+      ],
+      "tight_bottleneck_cases": ["fghk_deg2_2q_opp_y1X_advQ", "fghk_deg2_qx_h_fo2_3step_advQ", "fghk_deg2_2q_same_pol_fo3h_advQ"]
+    },
+    {
+      "key": "family3_li_yang_2022",
+      "name": "Family 3: Li-Yang (STOC 2022) Quadratic-Substitution Framework (m = 8)",
+      "description": "Adversary-closed affine + gate-witnessed quadratic substitution (x_i = l(x) ^ q(x)) case tree with m=8 structural potentials including explicit disperser free-variable budget.",
+      "cert_file": "certs/li_yang_28_9.b2cert",
+      "num_features": 8,
+      "feature_names": ["Q_gates", "X_gates", "low_fanout_bottlenecks", "quad_input_pairs", "twin_gate_cliques", "cascaded_xor_chains", "quad_deg2_witnesses", "free_var_budget"],
+      "num_branches": 53,
+      "neighborhoods_enumerated": 53,
+      "candidate_actions_evaluated": 53,
+      "elapsed_ms": 0.857,
+      "c_num": 28,
+      "c_den": 9,
+      "c_frac": "28/9",
+      "c_decimal": 3.111111111111,
+      "dual_bound_num": 28,
+      "dual_bound_den": 9,
+      "dual_bound_frac": "28/9",
+      "primal_verified_bigint": true,
+      "dual_verified_bigint": true,
+      "primal_verified_i128": true,
+      "dual_verified_i128": true,
+      "primal_equals_dual": true,
+      "primal_weights": [
+        {"feature": "Q_gates", "num": 2, "den": 9, "frac": "2/9", "decimal": 0.222222222222},
+        {"feature": "X_gates", "num": 1, "den": 9, "frac": "1/9", "decimal": 0.111111111111},
+        {"feature": "low_fanout_bottlenecks", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "quad_input_pairs", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "twin_gate_cliques", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "cascaded_xor_chains", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "quad_deg2_witnesses", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "free_var_budget", "num": 10, "den": 9, "frac": "10/9", "decimal": 1.111111111111}
+      ],
+      "dual_multipliers": [
+        {"branch_id": "ly_deg2_2q_opp_y1X_advQ", "y_num": 4, "y_den": 9, "y_frac": "4/9", "deltaN": 1, "deltaG": 3, "df": [-1, 1, -1, -1, 0, 1, -1, 0], "action": "const x0=0 on opp-pol (Q1,Q2), y1->ext X [advQ]"},
+        {"branch_id": "ly_deg2_qx_y1X_advQ", "y_num": 4, "y_den": 9, "y_frac": "4/9", "deltaN": 1, "deltaG": 3, "df": [0, -1, 0, 0, 0, -1, 0, 0], "action": "const x0=0 on (Q,X), y1->ext X [advQ]"},
+        {"branch_id": "ly_deg2_2q_same_pol_fo3h_advQ", "y_num": 1, "y_den": 9, "y_frac": "1/9", "deltaN": 1, "deltaG": 4, "df": [4, 0, 4, 4, 3, 0, 4, 0], "action": "const x0=0 on same-pol 2Q with fo3 h1,h2 (6 exits) [advQ]"}
+      ],
+      "tight_bottleneck_cases": ["ly_deg2_2q_opp_y1X_advQ", "ly_deg2_qx_y1X_advQ", "ly_deg2_2q_same_pol_fo3h_advQ"]
+    },
+    {
+      "key": "family4_deep_frontier",
+      "name": "Family 4: Deep Frontier Search (quad_3step_m10_full)",
+      "description": "Automated multi-threaded OpenMP 2-step & 3-step lookahead adversary-closed local-neighborhood enumeration with policy iteration, dual-guided bottleneck refinement, and exact BigRat primal=dual certification.",
+      "cert_file": "certs/best_frontier.b2cert",
+      "num_features": 10,
+      "feature_names": ["Q_gates", "X_gates", "low_fanout_bottlenecks", "quad_input_pairs", "twin_gate_cliques", "cascaded_xor_chains", "quad_deg2_witnesses", "free_var_budget", "deg1_Q_inputs", "high_fanout_Q_bridges"],
+      "num_branches": 215,
+      "neighborhoods_enumerated": 117,
+      "candidate_actions_evaluated": 78904,
+      "elapsed_ms": 75.267,
+      "c_num": 16,
+      "c_den": 5,
+      "c_frac": "16/5",
+      "c_decimal": 3.200000000000,
+      "dual_bound_num": 16,
+      "dual_bound_den": 5,
+      "dual_bound_frac": "16/5",
+      "primal_verified_bigint": true,
+      "dual_verified_bigint": true,
+      "primal_verified_i128": true,
+      "dual_verified_i128": true,
+      "primal_equals_dual": true,
+      "primal_weights": [
+        {"feature": "Q_gates", "num": 2, "den": 5, "frac": "2/5", "decimal": 0.400000000000},
+        {"feature": "X_gates", "num": 1, "den": 5, "frac": "1/5", "decimal": 0.200000000000},
+        {"feature": "low_fanout_bottlenecks", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "quad_input_pairs", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "twin_gate_cliques", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "cascaded_xor_chains", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "quad_deg2_witnesses", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "free_var_budget", "num": 6, "den": 5, "frac": "6/5", "decimal": 1.200000000000},
+        {"feature": "deg1_Q_inputs", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000},
+        {"feature": "high_fanout_Q_bridges", "num": 0, "den": 1, "frac": "0/1", "decimal": 0.000000000000}
+      ],
+      "dual_multipliers": [
+        {"branch_id": "F4_2Qopp_y1c0_y2c0_z1d1_hc0_advQ", "y_num": 2, "y_den": 5, "y_frac": "2/5", "deltaN": 1, "deltaG": 3, "df": [-1, 1, -1, -1, 0, 1, -1, 0, 0, 1], "action": "x0=0 [advQ]"},
+        {"branch_id": "F4_QX_y1c0_xc0_z1d1_hc0_advQ", "y_num": 2, "y_den": 5, "y_frac": "2/5", "deltaN": 1, "deltaG": 3, "df": [0, -1, 0, 0, 0, -1, 0, 0, 0, 1], "action": "x0=0 [advQ]"},
+        {"branch_id": "F4_deg2_2Q_same_pol_fo2and_advQ", "y_num": 1, "y_den": 5, "y_frac": "1/5", "deltaN": 1, "deltaG": 4, "df": [2, 0, 4, 2, 2, 0, 4, 0, 0, 4], "action": "x0=0 [advQ]"}
+      ],
+      "tight_bottleneck_cases": ["F4_2Qopp_y1c0_y2c0_z1d1_hc0_advQ", "F4_QX_y1c0_xc0_z1d1_hc0_advQ", "F4_deg2_2Q_same_pol_fo2and_advQ"]
+    }
+  ],
+  "family4_search_telemetry": {
+    "total_restarts": 512,
+    "total_lp_solves": 11378,
+    "total_candidate_actions_evaluated": 78904,
+    "ablation_table": [
+      {"config": "affine_2step_m5", "max_poly_deg": 1, "max_depth": 2, "num_features": 5, "num_branches": 172, "c_frac": "11/4", "c_decimal": 2.750000000000, "primal_equals_dual": true, "tight_support_size": 3},
+      {"config": "affine_3step_m5", "max_poly_deg": 1, "max_depth": 3, "num_features": 5, "num_branches": 188, "c_frac": "11/4", "c_decimal": 2.750000000000, "primal_equals_dual": true, "tight_support_size": 3},
+      {"config": "quad_2step_m8_ly", "max_poly_deg": 2, "max_depth": 2, "num_features": 8, "num_branches": 215, "c_frac": "16/5", "c_decimal": 3.200000000000, "primal_equals_dual": true, "tight_support_size": 3},
+      {"config": "quad_3step_m5_core", "max_poly_deg": 2, "max_depth": 3, "num_features": 5, "num_branches": 215, "c_frac": "16/5", "c_decimal": 3.200000000000, "primal_equals_dual": true, "tight_support_size": 3},
+      {"config": "quad_3step_m8_ly", "max_poly_deg": 2, "max_depth": 3, "num_features": 8, "num_branches": 215, "c_frac": "16/5", "c_decimal": 3.200000000000, "primal_equals_dual": true, "tight_support_size": 3},
+      {"config": "quad_3step_m10_full", "max_poly_deg": 2, "max_depth": 3, "num_features": 10, "num_branches": 215, "c_frac": "16/5", "c_decimal": 3.200000000000, "primal_equals_dual": true, "tight_support_size": 3},
+      {"config": "quad_3step_no_wQ_abl", "max_poly_deg": 2, "max_depth": 3, "num_features": 9, "num_branches": 217, "c_frac": "28/9", "c_decimal": 3.111111111111, "primal_equals_dual": true, "tight_support_size": 4},
+      {"config": "cubic_3step_m10_full", "max_poly_deg": 3, "max_depth": 3, "num_features": 10, "num_branches": 217, "c_frac": "16/5", "c_decimal": 3.200000000000, "primal_equals_dual": true, "tight_support_size": 3}
+    ]
+  },
+  "self_verification": {
+    "valid_certs_verified": 5,
+    "invalid_negative_cert": "certs/invalid_negative.b2cert",
+    "invalid_negative_rejected": true,
+    "all_families_primal_equals_dual": true,
+    "all_families_i128_verified": true
+  }
+}
