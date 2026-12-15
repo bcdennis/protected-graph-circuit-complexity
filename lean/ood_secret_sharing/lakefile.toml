@@ -1,0 +1,12 @@
+name = "ood_secret_sharing"
+version = "0.1.0"
+defaultTargets = ["MonDuality", "BenalohLeichter", "Access4Exact"]
+
+[[lean_lib]]
+name = "MonDuality"
+
+[[lean_lib]]
+name = "BenalohLeichter"
+
+[[lean_lib]]
+name = "Access4Exact"

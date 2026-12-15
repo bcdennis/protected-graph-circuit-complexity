@@ -1,8 +1,8 @@
-# Lean 4 Verification Ledger (`501` Pure Lean 4.36.0 Headline Theorems)
+# Lean 4 Verification Ledger (`535` Pure Lean 4.36.0 Headline Theorems)
 
 **Standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
-## 1. Pure Lean 4.36.0 Kernel Proofs (`501` Axiom-Checked Headline Theorems)
+## 1. Pure Lean 4.36.0 Kernel Proofs (`535` Axiom-Checked Headline Theorems)
 
 | Audit File | Theorems | Scope |
 |---|---:|---|
@@ -22,6 +22,7 @@
 | [`lean/ood_nct3/AxiomCheck.lean`](lean/ood_nct3/AxiomCheck.lean) | 17 | **3-Bit Reversible NCT Exact Gate-Count Synthesis (`40,320` Perms)**: Lehmer bijection $S_8 \leftrightarrow \mathrm{Fin}\ 40320$ (`idxToPerm_permToIdx`, `permToIdx_idxToPerm`), 12 NCT generator involutions (`gatePerm_involutive`), $S_3$ wire invariance (`nct_wire_perm_invariant`), `checkNct3Table_sound`, `checkNct3Table_unique`, and 4 negative table rejection theorems |
 | [`discovery_engine/lean_gate/AxiomAudit.lean`](discovery_engine/lean_gate/AxiomAudit.lean) | 23 | **Closed-Loop Janus–Lean Discovery Engine Holdout Gate**: `GateKernel` matching UB (`protectedFn_monUB_of_matching`), `PIN_1`/`SPLIT_2`/`LEMMA_P2`/`P3`/`P4`/`THM_5B`, symmetry-quotiented `checkDagCert_sound`, plus `7/7` emitted holdout theorems (`House H_5 = 14`, `Dart Da_5 = 14`, `Kite Ki_5 = 14`, `C_5 ∪_e C_3 = 16`, exact `R(3,3) = 6`, exact `S(2) = 4`, `S(3) >= 13`) |
 | [`lean/ood_lrat_comb/AxiomCheck.lean`](lean/ood_lrat_comb/AxiomCheck.lean) | 21 | **Native $O(1)$ LRAT Verifier & Finite Combinatorics (`R(3,4)=9`, `S(3)=13`, `W(3;3)=27`)**: `FcKernel.P7_LratFast.checkLratFast_sound`, FC/MON circuit LRAT bridges, 4 kernel negative rejections, exact CNF soundness theorems (`ramsey34_lrat_implies_le_9`, `schur3_lrat_implies_le_13`, `vdw33_lrat_implies_le_27`), and kernel `rfl` lower-bound coloring witnesses (`ramsey34_gt_8`, `schur3_ge_13`, `vdw33_gt_26`) |
+| [`lean/ood_secret_sharing/AxiomCheck.lean`](lean/ood_secret_sharing/AxiomCheck.lean) | 34 | **Monotone Duality, Benaloh–Leichter Secret Sharing & All 166 4-Party Access Structures**: `monLB_dual_iff`, `monFormulaLB_dual_iff`, `monFormula_leaves_ge_monCircuit_plus_one`, lifted dual hypergraph bounds (`ladder`, `Q_3`, `Petersen`), `benaloh_leichter_{share_count,correct,private}` via explicit bijection over $\mathrm{Fin}\ q$, `checkMonFormula4Table_sound`, `all_166_monotone4_exact` (`C_4=4`, `P_4=5`, `Diamond=6`, `K_4=8`), and 5 kernel negative rejections (`rfl`) |
 
 ## 2. Compiled Proven-Sound Lean 4 Binary Execution
 
