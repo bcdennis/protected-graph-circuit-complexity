@@ -1,0 +1,12 @@
+name = "sunshot_frankl"
+version = "0.1.0"
+defaultTargets = ["UnionEntropy", "CouplingCert", "AxiomCheck"]
+
+[[lean_lib]]
+name = "UnionEntropy"
+
+[[lean_lib]]
+name = "CouplingCert"
+
+[[lean_lib]]
+name = "AxiomCheck"

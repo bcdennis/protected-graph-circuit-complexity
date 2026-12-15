@@ -1,8 +1,8 @@
-# Lean 4 Verification Ledger (`326` Pure Lean 4.36.0 Headline Theorems)
+# Lean 4 Verification Ledger (`349` Pure Lean 4.36.0 Headline Theorems)
 
 **Standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
-## 1. Pure Lean 4.36.0 Kernel Proofs (`326` Axiom-Checked Headline Theorems)
+## 1. Pure Lean 4.36.0 Kernel Proofs (`349` Axiom-Checked Headline Theorems)
 
 | Audit File | Theorems | Scope |
 |---|---:|---|
@@ -15,6 +15,7 @@
 | [`lean/galaxy_rh_newman/AxiomCheck.lean`](lean/galaxy_rh_newman/AxiomCheck.lean) | 22 *(65 public)* | **RH / De Bruijn–Newman Discrete Winding Verifier**: exact dyadic-rational interval arithmetic (`Dyadic`, `DyadicInterval`, `contains_add/sub/neg/mul`), 4-half-plane covering-space lift (`sectorOfBox_avoidsZero`, `sheetLift_unique`, `quarterTurnSum_mod_4_eq_zero`, `computeWinding_sound`, `checkWindingLoop_sound`, `checkWindingLoop_nonzero_detected`), plus 7 kernel `rfl` positive/zero-enclosing/invalid-jump self-tests |
 | [`lean/galaxy_vp_vnp/AxiomCheck.lean`](lean/galaxy_vp_vnp/AxiomCheck.lean) | 30 | **VP vs VNP Algebraic Complexity**: exact polynomial identity checker (`checkDetRep_sound`), universal Grenet (2011) `det(L)=perm_m` over every commutative ring (`grenet_det_eq_perm`, `dc_perm_2_le_2`, `dc_perm_3_le_7`, `dc_perm_4_le_15`, plus `rfl` checks and wrong-rep rejections), and `Dual2` Mignon–Ressayre (2004) Hessian-rank LB (`gaussian_diagonalize`, `hessianDet_factors_through_2n`, `pigeonhole_fp_kernel`, `mignon_ressayre_hessian_lb`, `dc_perm_2_eq_2`, `5 <= dc(perm_3) <= 7`, `8 <= dc(perm_4) <= 15`) |
 | [`lean/sunshot_valiant_rigidity/AxiomCheck.lean`](lean/sunshot_valiant_rigidity/AxiomCheck.lean) | 25 *(137 public)* | **Valiant DAG Depth-Halving & $\mathbb{F}_2$ Matrix Rigidity**: exact $\mathbb{F}_2$ Gaussian rank (`gaussRank_sound`, `gaussRank_le_of_factor`, `bitGaussRank_eq_gaussRank`), `checkRigidityUB_sound`, full-rank $16 \times 16$ circulant witnesses (`r=8 → 16`, `r=4 → 32`) + forged-decomp rejections, `projBits_strict_mono` MSB depth-halving, `valiant_dag_depth_halving_rigidity`, and `rigidity_implies_dag_size_lb` |
+| [`lean/sunshot_frankl/AxiomCheck.lean`](lean/sunshot_frankl/AxiomCheck.lean) | 23 *(132 public)* | **Frankl Union-Closed Entropy Framework**: exact rational binary entropy brackets (`hLo_le_hHi`), Gilmer–AHS–CL–Sawin–Pebody reduction (`frankl_1d_rational_381`, `frankl_1d_rational_3819`, `frankl_2d_rational_381`, `frankl_chain_rule_reduction`, `frankl_3819_of_entropy_axioms`), `checkFranklBound_sound`, impossibility barriers (`no_valid_cert_ge_half`, `no_valid_2way_cert_ge_0382`), plus 5 positive and 4 invalid-bound `rfl` self-tests |
 
 ## 2. Compiled Proven-Sound Lean 4 Binary Execution
 
