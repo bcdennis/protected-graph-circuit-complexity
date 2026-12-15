@@ -4,7 +4,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 
 - **Bases:** $B$ = free-complement De Morgan (`AND`/`OR`, free `NOT`), $C$ = counted `AND`/`OR`/`NOT`, $B_{\mathrm{mon}}$ = monotone `AND`/`OR`, $B_2$ = all 16 binary gates (incl. `XOR`/`XNOR`).
 - **Matching bound:** $\Phi(G) = 2|E| + |V| - 1 - \nu(G)$ for protected graphs $G^+$ ($S = V$); $\mathrm{UB}_{\mathrm{match}}(G) = 2|E| - 1 - \nu(G)$ for bare graphs ($S = \emptyset$).
-- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **397 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+- **Lean 4 standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), **440 axiom-clean headline theorems**, `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
 ---
 
@@ -68,6 +68,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 | **Frankl Union-Closed Entropy Framework** | Pure rational binary entropy brackets, Gilmer–AHS–CL–Sawin–Pebody reduction (`frankl_1d_rational_3819`, `checkFranklBound_sound`, `no_valid_cert_ge_half`, `no_valid_2way_cert_ge_0382`, 4 invalid-bound rejections); `5,923,399` UC families ($n \le 12$, `0` CE $< 0.500$) + Witsenhausen vs 3-state Chernoff tail obstruction | Combinatorics / Info Theory | ✅ **Lean 4** + **C++20 Optimizer** | [`UnionEntropy.lean`](lean/sunshot_frankl/UnionEntropy.lean), [`CouplingCert.lean`](lean/sunshot_frankl/CouplingCert.lean), [`search_frankl_couplings.cpp`](lean/sunshot_frankl/search_frankl_couplings.cpp), [`frankl_results.json`](lean/sunshot_frankl/frankl_results.json) |
 | **MatMul $\omega$ Border Rank & Schönhage $\tau$** | Exact $\mathbb{F}_2[\varepsilon]$ border-rank degenerations (`checkDegeneration_sound`, Strassen 7 & Schönhage $\langle 4,1,4\rangle \oplus \langle 1,9,1\rangle$ border rank 17 by `rfl`, 4 corrupted rejections, `borderRank_tensorPow_le`, `schonhage_tau_lt_85_100`); C++20 discoveries kernel-certified in Lean 4 (`Strassen_Tplus_3` $r=4, h=1$ beating `CW_2` across $k=1..4$, `Strassen_Tplus_4`, `CW_1`, Bini $\langle 3,2,2\rangle$ $r=10$) + $k \le 4$ laser benchmarks (`CW_5`: `2.372925`) | Bilinear Tensors ($\mathbb{F}_2[\varepsilon]$) | ✅ **Lean 4** + **C++20 Laser Search** | [`BorderRank.lean`](lean/sunshot_matmul_omega/BorderRank.lean), [`SchonhageFinite.lean`](lean/sunshot_matmul_omega/SchonhageFinite.lean), [`DiscoveredCerts.lean`](lean/sunshot_matmul_omega/DiscoveredCerts.lean), [`omega_results.json`](lean/sunshot_matmul_omega/omega_results.json) |
 | **Exact $\mathbb{F}_2$ MatMul Rank (`2x2 = 7`, `3x3 <= 23`)** | Exact `checkMatmulScheme_sound`/`complete`, Strassen 7 & Laderman 23 by `rfl`, 3 wrong-scheme rejections, and elementary pure-Lean proof of **`R_{F_2}(2,2,2) = 7`** (`matmul_rank_2x2_exact`); `2.95B` Kauers–Moosbauer flips & `22.35M` plus-transitions mapping `61,966` distinct `GL(3,2)^3 ⋊ S_3` rank-23 schemes | Bilinear Tensors ($\mathbb{F}_2$) | ✅ **Lean 4** + **C++20 Flip Graph** | [`MatmulF2.lean`](lean/moonshot_matmul_rank/MatmulF2.lean), [`StrassenExact.lean`](lean/moonshot_matmul_rank/StrassenExact.lean), [`flip_graph_3x3.cpp`](lean/moonshot_matmul_rank/flip_graph_3x3.cpp), [`matmul_3x3_results.json`](lean/moonshot_matmul_rank/matmul_3x3_results.json) |
+| **AES & PRESENT S-Box Multiplicative Complexity** | **Breakthrough: `MC(AES S-Box) <= 29`** (`aes_mc_le_29`, depth `5`, 3 ANDs below Boyar–Peralta 32) & **`MC_depth4(AES) <= 30`** (`aes_mc_le_30_depth4`, depth `4`, 4 ANDs below BP 34) via 5-AND symplectic `GF(2^2)` dual-mult mod Stage-1; plus Boyar–Peralta `<= 32`, `MC(AES) >= 8`, exact **`MC(PRESENT) = 4`**, `mc_multi_ea_invariant`, `mc_ge_nonlin_dim`, and 2 wrong-circuit rejections against verbatim NIST FIPS-197 | Multi-Output XAG (`AND`/`XOR`) | ✅ **Lean 4 (`rfl`)** + **C++20 Symplectic Rewriter** | [`MultiXag.lean`](lean/moonshot_aes_mc/MultiXag.lean), [`AesSbox.lean`](lean/moonshot_aes_mc/AesSbox.lean), [`search_aes_mc.cpp`](lean/moonshot_aes_mc/search_aes_mc.cpp), [`aes_mc_results.json`](lean/moonshot_aes_mc/aes_mc_results.json) |
 
 ### Exact Polyhedra, Cubes, Cubics & R34 Benchmarks
 
@@ -107,6 +108,7 @@ Exact Boolean circuit lower and upper bounds for protected and bare graph edge-c
 - **[`lean/sunshot_frankl/`](lean/sunshot_frankl/)** — Standalone pure Lean 4.36.0 project: rational binary entropy brackets, Gilmer–AHS–CL–Sawin–Pebody union-closed reduction up to `0.3819`, `checkFranklBound_sound`, impossibility barriers (`no_valid_cert_ge_half`, `no_valid_2way_cert_ge_0382`), and 32-core `k`-way coupling / `5.92M`-family hunt ([`AxiomCheck.lean`](lean/sunshot_frankl/AxiomCheck.lean)).
 - **[`lean/sunshot_matmul_omega/`](lean/sunshot_matmul_omega/)** — Standalone pure Lean 4.36.0 project: exact $\mathbb{F}_2[\varepsilon]$ border-rank degenerations, Strassen 7 & Schönhage $\langle 4,1,4\rangle \oplus \langle 1,9,1\rangle$ border rank 17 (`rfl`), `schonhage_tau_lt_85_100`, and 32-core non-$CW_q$ / $k \le 4$ laser benchmark suite ([`AxiomCheck.lean`](lean/sunshot_matmul_omega/AxiomCheck.lean)).
 - **[`lean/moonshot_matmul_rank/`](lean/moonshot_matmul_rank/)** — Standalone pure Lean 4.36.0 project: exact $\mathbb{F}_2$ bilinear matrix multiplication rank (`R_{F_2}(2,2,2) = 7`, Laderman `R_{F_2}(3,3,3) <= 23` by `rfl`, 3 wrong-scheme rejections) paired with a `2.95B`-flip Kauers–Moosbauer `3x3` flip-graph searcher ([`AxiomCheck.lean`](lean/moonshot_matmul_rank/AxiomCheck.lean)).
+- **[`lean/moonshot_aes_mc/`](lean/moonshot_aes_mc/)** — Standalone pure Lean 4.36.0 project: multi-output XAG EA invariance & nonlinear-span LB, NIST FIPS-197 AES S-Box **`MC(AES) <= 29`** (depth 5) & **`MC_depth4(AES) <= 30`** (depth 4) + Boyar–Peralta 32 & `MC(AES) >= 8`, exact `MC(PRESENT) = 4`, and 32-core symplectic flip-graph rewriter ([`AxiomCheck.lean`](lean/moonshot_aes_mc/AxiomCheck.lean)).
 - **[`docs/`](docs/)** — Self-contained mathematical writeups and adversarial audit report ([`AUDIT_REPORT.md`](docs/AUDIT_REPORT.md)).
 - **[`verifiers/`](verifiers/)** — Zero-dependency Python 3 verifiers, C++ proof exporters, and 314.8B-circuit falsification suite ([`fp_hunter.cpp`](verifiers/audit/fp_hunter.cpp)).
 - **[`prior_tracks/`](prior_tracks/)** — Consolidated standalone suites:
@@ -160,6 +162,10 @@ lake --dir lean/sunshot_matmul_omega env lean lean/sunshot_matmul_omega/AxiomChe
 # Exact F_2 MatMul Bilinear Rank (R(2,2,2)=7, Laderman 23):
 lake --dir lean/moonshot_matmul_rank build
 lake --dir lean/moonshot_matmul_rank env lean lean/moonshot_matmul_rank/AxiomCheck.lean
+
+# AES S-Box Multiplicative Complexity (MC(AES)<=29, depth-4<=30, PRESENT=4):
+lake --dir lean/moonshot_aes_mc build
+lake --dir lean/moonshot_aes_mc env lean lean/moonshot_aes_mc/AxiomCheck.lean
 ```
 
 ### Optional Large Pure-Kernel Lean Certs (`v1.1.0` & `v1.2.0` Releases)

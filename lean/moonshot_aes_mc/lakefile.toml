@@ -1,0 +1,12 @@
+name = "moonshot_aes_mc"
+version = "0.1.0"
+defaultTargets = ["MultiXag", "AesSbox"]
+
+[[lean_lib]]
+name = "MultiXag"
+
+[[lean_lib]]
+name = "AesSbox"
+
+[[lean_lib]]
+name = "AxiomCheck"

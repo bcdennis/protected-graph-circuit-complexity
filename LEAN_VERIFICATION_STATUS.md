@@ -1,8 +1,8 @@
-# Lean 4 Verification Ledger (`397` Pure Lean 4.36.0 Headline Theorems)
+# Lean 4 Verification Ledger (`440` Pure Lean 4.36.0 Headline Theorems)
 
 **Standard:** Pure Lean 4.36.0 (`Init`/`Std` only, zero Mathlib), `0 sorry`, `0 admit`, `0 native_decide`, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
 
-## 1. Pure Lean 4.36.0 Kernel Proofs (`397` Axiom-Checked Headline Theorems)
+## 1. Pure Lean 4.36.0 Kernel Proofs (`440` Axiom-Checked Headline Theorems)
 
 | Audit File | Theorems | Scope |
 |---|---:|---|
@@ -18,6 +18,7 @@
 | [`lean/sunshot_frankl/AxiomCheck.lean`](lean/sunshot_frankl/AxiomCheck.lean) | 23 *(132 public)* | **Frankl Union-Closed Entropy Framework**: exact rational binary entropy brackets (`hLo_le_hHi`), Gilmer–AHS–CL–Sawin–Pebody reduction (`frankl_1d_rational_381`, `frankl_1d_rational_3819`, `frankl_2d_rational_381`, `frankl_chain_rule_reduction`, `frankl_3819_of_entropy_axioms`), `checkFranklBound_sound`, impossibility barriers (`no_valid_cert_ge_half`, `no_valid_2way_cert_ge_0382`), plus 5 positive and 4 invalid-bound `rfl` self-tests |
 | [`lean/sunshot_matmul_omega/AxiomCheck.lean`](lean/sunshot_matmul_omega/AxiomCheck.lean) | 29 *(153 public)* | **MatMul $\omega$ Border Rank & Schönhage $\tau$**: exact $\mathbb{F}_2[\varepsilon]$ border-rank checker (`checkDegeneration_sound`), Strassen $\langle 2,2,2\rangle$ rank 7 & Schönhage $\langle 4,1,4\rangle \oplus \langle 1,9,1\rangle$ border rank 17 by kernel `rfl`, 4 corrupted degeneration rejections (`rfl`), submultiplicativity `borderRank_tensorPow_le`, finite rational Schönhage $\tau$ bound `schonhage_tau_lt_85_100`, PLUS 5 C++20-discovered $\mathbb{F}_2[\varepsilon]$ degenerations kernel-certified by `rfl` via `DiscoveredCerts.lean` (`strassenTplus3`, `strassenTplus4`, `cw1`, `bini222Partial`, `bini322`) |
 | [`lean/moonshot_matmul_rank/AxiomCheck.lean`](lean/moonshot_matmul_rank/AxiomCheck.lean) | 19 | **Exact $\mathbb{F}_2$ MatMul Bilinear Rank (`R(2,2,2)=7`, `R(3,3,3)<=23`)**: exact 3-tensor/bilinear equivalence (`tensorMatchesMatmul_iff_computesMatmul`), `checkMatmulScheme_sound`/`complete`, Strassen 7 & Laderman 23 mod 2 by kernel `rfl`, 3 corrupted/truncated scheme rejections (`rfl`), and pure elementary lower bound `matmul_rank_2x2_ge_7` & `matmul_rank_2x2_exact` (`R_{F_2}(2,2,2) = 7`) |
+| [`lean/moonshot_aes_mc/AxiomCheck.lean`](lean/moonshot_aes_mc/AxiomCheck.lean) | 43 *(88 public)* | **AES & PRESENT S-Box Multiplicative Complexity**: multi-output XAG SWAR soundness (`evalMultiXag_eq_of_checkMultiXagEq`), EA invariance (`mc_multi_ea_invariant`), nonlinear output-span LB (`mc_ge_nonlin_dim`), NIST FIPS-197 algebraic vs Table 4 equivalence (`aesSbox_eq_fips197_table`), Boyar–Peralta `aes_mc_le_32`, **symplectic breakthrough `aes_mc_le_29` (`MC(AES) <= 29`, exact depth 5)** & **`aes_mc_le_30_depth4` (`MC(AES) <= 30`, exact depth 4)** by kernel `rfl`, `aes_mc_ge_8`, exact **`present_mc_eq_4` (`MC(PRESENT) = 4`)**, and 2 wrong-circuit rejections (`rfl`) |
 
 ## 2. Compiled Proven-Sound Lean 4 Binary Execution
 
