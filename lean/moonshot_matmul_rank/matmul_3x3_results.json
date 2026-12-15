@@ -1,0 +1,450 @@
+{
+  "experiment": "moonshot_matmul_3x3_f2_flip_graph",
+  "field": "F_2",
+  "tensor": "<3,3,3>",
+  "tensor_coordinates": 729,
+  "symmetry_group": "GL(3,2)^3 rtimes S_3",
+  "symmetry_group_order": 28449792,
+  "calibration": {
+    "calibration_seconds": 0.0173,
+    "naive_2x2_initial_rank": 8,
+    "naive_2x2_verified": true,
+    "naive_2x2_8_to_7": true,
+    "naive_2x2_reduced_rank": 7,
+    "naive_2x2_flips_to_strassen": 100,
+    "strassen_2x2_verified_64_coords": true,
+    "naive_3x3_initial_rank": 27,
+    "naive_3x3_verified": true,
+    "naive_3x3_27_reduced_rank": 23,
+    "naive_3x3_pure_flip_reached_23": true,
+    "naive_3x3_flips_to_23": 41381,
+    "naive_3x3_reduced_verified_729_coords": true,
+    "laderman_23_verified": true,
+    "laderman_23_directed_flips": 0,
+    "laderman_23_invariant_hash": "0x93657b659febd946",
+    "gl3_order": 168,
+    "symmetry_all_6_s3_verified": true,
+    "symmetry_random_gl3_s3_tests": 500,
+    "symmetry_all_transforms_valid": true,
+    "symmetry_all_invariants_preserved": true,
+    "plus_transition_exactness_verified": true,
+    "discovered_strassen_2x2_scheme": [
+      {"t": 0, "U": 2, "V": 15, "W": 5, "U_bits": "0100", "V_bits": "1111", "W_bits": "1010"},
+      {"t": 1, "U": 5, "V": 1, "W": 3, "U_bits": "1010", "V_bits": "1000", "W_bits": "1100"},
+      {"t": 2, "U": 10, "V": 4, "W": 4, "U_bits": "0101", "V_bits": "0010", "W_bits": "0010"},
+      {"t": 3, "U": 12, "V": 8, "W": 8, "U_bits": "0011", "V_bits": "0001", "W_bits": "0001"},
+      {"t": 4, "U": 4, "V": 10, "W": 15, "U_bits": "0010", "V_bits": "0101", "W_bits": "1111"},
+      {"t": 5, "U": 3, "V": 3, "W": 2, "U_bits": "1100", "V_bits": "1100", "W_bits": "0100"},
+      {"t": 6, "U": 6, "V": 11, "W": 7, "U_bits": "0110", "V_bits": "1101", "W_bits": "1110"}
+    ]
+  },
+  "search_telemetry": {
+    "threads": 10,
+    "wall_seconds": 105.000,
+    "total_flips_executed": 2948415102,
+    "flips_per_second": 28080047,
+    "total_plus_transitions": 22350824,
+    "total_reductions": 20913717,
+    "total_depth2_probes": 42074461,
+    "total_orbit_jumps": 3116398,
+    "total_returns_to_rank23": 20625246,
+    "max_directed_flips_seen_at_rank23": 18,
+    "min_factor_rank_sum_at_rank23": 83,
+    "max_factor_rank_sum_at_rank23": 106,
+    "distinct_rank23_invariants_discovered": 61966,
+    "distinct_rank23_rank_triple_multisets": 827,
+    "isolated_rank23_orbits_discovered": 19,
+    "best_verified_rank": 23,
+    "best_scheme_729_coords_verified": true,
+    "witness_below_23_found": false,
+    "per_thread": [
+      {"tid": 0, "regime": "fast_plus_cycle_23_24_23", "flips": 276189362, "plus_transitions": 4558809, "reductions": 4307043, "depth2_probes": 8751668, "orbit_jumps": 632636, "returns_to_23": 4307043, "best_rank_seen": 23},
+      {"tid": 1, "regime": "fast_plus_cycle_23_24_23", "flips": 255480279, "plus_transitions": 4122007, "reductions": 3872424, "depth2_probes": 7862850, "orbit_jumps": 576035, "returns_to_23": 3872420, "best_rank_seen": 23},
+      {"tid": 2, "regime": "deep_walk_plus_double_plus", "flips": 340400082, "plus_transitions": 949987, "reductions": 889470, "depth2_probes": 1665903, "orbit_jumps": 124527, "returns_to_23": 817134, "best_rank_seen": 23},
+      {"tid": 3, "regime": "deep_walk_plus_double_plus", "flips": 339440226, "plus_transitions": 947647, "reductions": 887145, "depth2_probes": 1661376, "orbit_jumps": 124957, "returns_to_23": 814741, "best_rank_seen": 23},
+      {"tid": 4, "regime": "degree_and_rank1_guided_annealing", "flips": 264669097, "plus_transitions": 596549, "reductions": 499763, "depth2_probes": 1092561, "orbit_jumps": 99422, "returns_to_23": 499763, "best_rank_seen": 23},
+      {"tid": 5, "regime": "fast_plus_cycle_23_24_23", "flips": 277111712, "plus_transitions": 4576715, "reductions": 4324461, "depth2_probes": 8786761, "orbit_jumps": 635431, "returns_to_23": 4324457, "best_rank_seen": 23},
+      {"tid": 6, "regime": "fast_plus_cycle_23_24_23", "flips": 254720810, "plus_transitions": 4116303, "reductions": 3868103, "depth2_probes": 7853110, "orbit_jumps": 576643, "returns_to_23": 3868103, "best_rank_seen": 23},
+      {"tid": 7, "regime": "deep_walk_plus_double_plus", "flips": 336974283, "plus_transitions": 940277, "reductions": 879922, "depth2_probes": 1648180, "orbit_jumps": 123863, "returns_to_23": 808007, "best_rank_seen": 23},
+      {"tid": 8, "regime": "deep_walk_plus_double_plus", "flips": 338153192, "plus_transitions": 943600, "reductions": 883047, "depth2_probes": 1654528, "orbit_jumps": 123618, "returns_to_23": 811246, "best_rank_seen": 23},
+      {"tid": 9, "regime": "degree_and_rank1_guided_annealing", "flips": 265276059, "plus_transitions": 598930, "reductions": 502339, "depth2_probes": 1097524, "orbit_jumps": 99266, "returns_to_23": 502332, "best_rank_seen": 23}
+    ]
+  },
+  "laderman_23_scheme": [
+    {"t": 0, "U": 415, "V": 16, "W": 2, "U_bits": "111110011", "V_bits": "000010000", "W_bits": "010000000", "ranks": [3, 1, 1]},
+    {"t": 1, "U": 9, "V": 18, "W": 24, "U_bits": "100100000", "V_bits": "010010000", "W_bits": "000110000", "ranks": [1, 1, 1]},
+    {"t": 2, "U": 16, "V": 379, "W": 8, "U_bits": "000010000", "V_bits": "110111101", "W_bits": "000100000", "ranks": [1, 3, 1]},
+    {"t": 3, "U": 25, "V": 19, "W": 26, "U_bits": "100110000", "V_bits": "110010000", "W_bits": "010110000", "ranks": [2, 2, 2]},
+    {"t": 4, "U": 24, "V": 3, "W": 18, "U_bits": "000110000", "V_bits": "110000000", "W_bits": "010010000", "ranks": [1, 1, 1]},
+    {"t": 5, "U": 1, "V": 1, "W": 351, "U_bits": "100000000", "V_bits": "100000000", "W_bits": "111110101", "ranks": [1, 1, 3]},
+    {"t": 6, "U": 193, "V": 37, "W": 324, "U_bits": "100000110", "V_bits": "101001000", "W_bits": "001000101", "ranks": [2, 2, 2]},
+    {"t": 7, "U": 65, "V": 36, "W": 320, "U_bits": "100000100", "V_bits": "001001000", "W_bits": "000000101", "ranks": [1, 1, 1]},
+    {"t": 8, "U": 192, "V": 5, "W": 260, "U_bits": "000000110", "V_bits": "101000000", "W_bits": "001000001", "ranks": [1, 1, 1]},
+    {"t": 9, "U": 247, "V": 32, "W": 4, "U_bits": "111011110", "V_bits": "000001000", "W_bits": "001000000", "ranks": [3, 1, 1]},
+    {"t": 10, "U": 128, "V": 253, "W": 64, "U_bits": "000000010", "V_bits": "101111110", "W_bits": "000000100", "ranks": [1, 3, 1]},
+    {"t": 11, "U": 388, "V": 208, "W": 194, "U_bits": "001000011", "V_bits": "000010110", "W_bits": "010000110", "ranks": [2, 2, 2]},
+    {"t": 12, "U": 260, "V": 144, "W": 192, "U_bits": "001000001", "V_bits": "000010010", "W_bits": "000000110", "ranks": [1, 1, 1]},
+    {"t": 13, "U": 4, "V": 64, "W": 239, "U_bits": "001000000", "V_bits": "000000100", "W_bits": "111101110", "ranks": [1, 1, 3]},
+    {"t": 14, "U": 384, "V": 192, "W": 130, "U_bits": "000000011", "V_bits": "000000110", "W_bits": "010000010", "ranks": [1, 1, 1]},
+    {"t": 15, "U": 52, "V": 352, "W": 44, "U_bits": "001011000", "V_bits": "000001101", "W_bits": "001101000", "ranks": [2, 2, 2]},
+    {"t": 16, "U": 36, "V": 288, "W": 40, "U_bits": "001001000", "V_bits": "000001001", "W_bits": "000101000", "ranks": [1, 1, 1]},
+    {"t": 17, "U": 48, "V": 320, "W": 36, "U_bits": "000011000", "V_bits": "000000101", "W_bits": "001001000", "ranks": [1, 1, 1]},
+    {"t": 18, "U": 2, "V": 8, "W": 1, "U_bits": "010000000", "V_bits": "000100000", "W_bits": "100000000", "ranks": [1, 1, 1]},
+    {"t": 19, "U": 32, "V": 128, "W": 16, "U_bits": "000001000", "V_bits": "000000010", "W_bits": "000010000", "ranks": [1, 1, 1]},
+    {"t": 20, "U": 8, "V": 4, "W": 32, "U_bits": "000100000", "V_bits": "001000000", "W_bits": "000001000", "ranks": [1, 1, 1]},
+    {"t": 21, "U": 64, "V": 2, "W": 128, "U_bits": "000000100", "V_bits": "010000000", "W_bits": "000000010", "ranks": [1, 1, 1]},
+    {"t": 22, "U": 256, "V": 256, "W": 256, "U_bits": "000000001", "V_bits": "000000001", "W_bits": "000000001", "ranks": [1, 1, 1]}
+  ],
+  "sample_distinct_rank23_invariants": [
+    {
+      "invariant_hash": "0x93657b659febd946",
+      "source": "laderman_1976",
+      "hits": 31,
+      "directed_flips": 0,
+      "total_factor_rank_sum": 93,
+      "factor_rank_histogram": {"rank1": 51, "rank2": 12, "rank3": 6},
+      "canonical_modes": [
+        {"distinct": 23, "eq_pairs": 0, "xor3_triples": 16, "pair_sum_ranks": [79, 150, 24]},
+        {"distinct": 23, "eq_pairs": 0, "xor3_triples": 16, "pair_sum_ranks": [79, 150, 24]},
+        {"distinct": 23, "eq_pairs": 0, "xor3_triples": 16, "pair_sum_ranks": [79, 150, 24]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 13, "1-1-3": 6, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x7b1f55106173cb8c",
+      "source": "naive_27_reduced",
+      "hits": 487,
+      "directed_flips": 10,
+      "total_factor_rank_sum": 88,
+      "factor_rank_histogram": {"rank1": 50, "rank2": 19, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 10, "pair_sum_ranks": [71, 157, 23]},
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 12, "pair_sum_ranks": [69, 152, 30]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 15, "pair_sum_ranks": [80, 138, 34]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 12, "1-1-2": 7, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0xe1d7fe2fdb827c8d",
+      "source": "naive_27_reduced",
+      "hits": 230,
+      "directed_flips": 10,
+      "total_factor_rank_sum": 85,
+      "factor_rank_histogram": {"rank1": 53, "rank2": 16, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 13, "pair_sum_ranks": [69, 159, 22]},
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 14, "pair_sum_ranks": [70, 146, 35]},
+        {"distinct": 23, "eq_pairs": 0, "xor3_triples": 11, "pair_sum_ranks": [61, 167, 25]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 15, "1-1-2": 4, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0xfab71efeba8e2b8e",
+      "source": "naive_27_reduced",
+      "hits": 84,
+      "directed_flips": 10,
+      "total_factor_rank_sum": 89,
+      "factor_rank_histogram": {"rank1": 50, "rank2": 18, "rank3": 1},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 13, "pair_sum_ranks": [75, 142, 33]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 13, "pair_sum_ranks": [69, 160, 23]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 13, "pair_sum_ranks": [70, 153, 29]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 12, "1-1-2": 6, "1-1-3": 1, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x04d608dd3a5fc0be",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 276,
+      "directed_flips": 18,
+      "total_factor_rank_sum": 96,
+      "factor_rank_histogram": {"rank1": 46, "rank2": 19, "rank3": 4},
+      "canonical_modes": [
+        {"distinct": 19, "eq_pairs": 4, "xor3_triples": 8, "pair_sum_ranks": [95, 139, 15]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 9, "pair_sum_ranks": [86, 143, 21]},
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 10, "pair_sum_ranks": [75, 159, 17]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 9, "1-1-2": 5, "1-1-3": 4, "1-2-2": 1, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x0e540094b3f0900b",
+      "source": "deep_walk_plus_double_plus",
+      "hits": 13002,
+      "directed_flips": 18,
+      "total_factor_rank_sum": 86,
+      "factor_rank_histogram": {"rank1": 52, "rank2": 17, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 9, "pair_sum_ranks": [69, 157, 24]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 9, "pair_sum_ranks": [69, 157, 24]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 14, "pair_sum_ranks": [88, 132, 30]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 14, "1-1-2": 5, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x0fd682e023fe6ae7",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 15988,
+      "directed_flips": 18,
+      "total_factor_rank_sum": 86,
+      "factor_rank_histogram": {"rank1": 52, "rank2": 17, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [69, 156, 25]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [69, 156, 25]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 14, "pair_sum_ranks": [88, 132, 30]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 14, "1-1-2": 5, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x1136561658d931cd",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 7957,
+      "directed_flips": 18,
+      "total_factor_rank_sum": 88,
+      "factor_rank_histogram": {"rank1": 50, "rank2": 19, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 9, "pair_sum_ranks": [72, 147, 31]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 11, "pair_sum_ranks": [72, 151, 27]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 12, "pair_sum_ranks": [92, 134, 24]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 12, "1-1-2": 7, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x1e33424f15dfbbf3",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 11959,
+      "directed_flips": 18,
+      "total_factor_rank_sum": 87,
+      "factor_rank_histogram": {"rank1": 51, "rank2": 18, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 9, "pair_sum_ranks": [69, 159, 22]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 11, "pair_sum_ranks": [72, 151, 27]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 12, "pair_sum_ranks": [93, 135, 22]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 13, "1-1-2": 6, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x20eabf04fc491288",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 13038,
+      "directed_flips": 18,
+      "total_factor_rank_sum": 86,
+      "factor_rank_histogram": {"rank1": 52, "rank2": 17, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [69, 158, 23]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [69, 158, 23]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 13, "pair_sum_ranks": [89, 138, 23]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 14, "1-1-2": 5, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x22a847e7272266e4",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 24914,
+      "directed_flips": 18,
+      "total_factor_rank_sum": 86,
+      "factor_rank_histogram": {"rank1": 52, "rank2": 17, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [69, 157, 24]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [69, 158, 23]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 13, "pair_sum_ranks": [88, 137, 25]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 14, "1-1-2": 5, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x2755ae60cf5fe6ee",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 20672,
+      "directed_flips": 18,
+      "total_factor_rank_sum": 86,
+      "factor_rank_histogram": {"rank1": 52, "rank2": 17, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [68, 158, 24]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 11, "pair_sum_ranks": [73, 157, 20]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 12, "pair_sum_ranks": [93, 135, 22]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 14, "1-1-2": 5, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x181d3d985454ac00",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 477,
+      "directed_flips": 14,
+      "total_factor_rank_sum": 83,
+      "factor_rank_histogram": {"rank1": 55, "rank2": 14, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 19, "eq_pairs": 4, "xor3_triples": 13, "pair_sum_ranks": [71, 157, 21]},
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 8, "pair_sum_ranks": [60, 163, 28]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 10, "pair_sum_ranks": [59, 168, 25]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 17, "1-1-2": 2, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x29a2a9cb554764a2",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 504,
+      "directed_flips": 14,
+      "total_factor_rank_sum": 83,
+      "factor_rank_histogram": {"rank1": 55, "rank2": 14, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 19, "eq_pairs": 4, "xor3_triples": 13, "pair_sum_ranks": [71, 157, 21]},
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 10, "pair_sum_ranks": [62, 163, 26]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 12, "pair_sum_ranks": [62, 166, 24]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 17, "1-1-2": 2, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x81f38301634099d3",
+      "source": "deep_walk_plus_double_plus",
+      "hits": 492,
+      "directed_flips": 14,
+      "total_factor_rank_sum": 83,
+      "factor_rank_histogram": {"rank1": 55, "rank2": 14, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 19, "eq_pairs": 4, "xor3_triples": 13, "pair_sum_ranks": [71, 157, 21]},
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 12, "pair_sum_ranks": [65, 159, 27]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 13, "pair_sum_ranks": [65, 164, 23]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 17, "1-1-2": 2, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x86745307190c76fd",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 489,
+      "directed_flips": 14,
+      "total_factor_rank_sum": 83,
+      "factor_rank_histogram": {"rank1": 55, "rank2": 14, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 19, "eq_pairs": 4, "xor3_triples": 13, "pair_sum_ranks": [71, 157, 21]},
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 11, "pair_sum_ranks": [67, 159, 25]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 14, "pair_sum_ranks": [64, 164, 24]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 17, "1-1-2": 2, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0xabf8119ea5c63158",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 503,
+      "directed_flips": 14,
+      "total_factor_rank_sum": 83,
+      "factor_rank_histogram": {"rank1": 55, "rank2": 14, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 19, "eq_pairs": 4, "xor3_triples": 13, "pair_sum_ranks": [71, 157, 21]},
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 12, "pair_sum_ranks": [66, 159, 26]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 14, "pair_sum_ranks": [65, 164, 23]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 17, "1-1-2": 2, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0xb4a888240c529c22",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 529,
+      "directed_flips": 14,
+      "total_factor_rank_sum": 83,
+      "factor_rank_histogram": {"rank1": 55, "rank2": 14, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 19, "eq_pairs": 4, "xor3_triples": 13, "pair_sum_ranks": [71, 157, 21]},
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 10, "pair_sum_ranks": [64, 159, 28]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 12, "pair_sum_ranks": [62, 166, 24]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 17, "1-1-2": 2, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0xd7b8547c3c65b6ad",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 482,
+      "directed_flips": 14,
+      "total_factor_rank_sum": 83,
+      "factor_rank_histogram": {"rank1": 55, "rank2": 14, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 19, "eq_pairs": 4, "xor3_triples": 13, "pair_sum_ranks": [71, 157, 21]},
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 10, "pair_sum_ranks": [61, 163, 27]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 11, "pair_sum_ranks": [61, 167, 24]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 17, "1-1-2": 2, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0xf93876e9d0bfbe1c",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 496,
+      "directed_flips": 14,
+      "total_factor_rank_sum": 83,
+      "factor_rank_histogram": {"rank1": 55, "rank2": 14, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 19, "eq_pairs": 4, "xor3_triples": 13, "pair_sum_ranks": [71, 157, 21]},
+        {"distinct": 21, "eq_pairs": 2, "xor3_triples": 11, "pair_sum_ranks": [65, 160, 26]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 13, "pair_sum_ranks": [63, 165, 24]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 17, "1-1-2": 2, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0xf27c083efce1cfdc",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 29084,
+      "directed_flips": 18,
+      "total_factor_rank_sum": 86,
+      "factor_rank_histogram": {"rank1": 52, "rank2": 17, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [69, 156, 25]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [69, 157, 24]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 13, "pair_sum_ranks": [88, 133, 29]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 14, "1-1-2": 5, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0x3251f60bb8fa007c",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 28696,
+      "directed_flips": 18,
+      "total_factor_rank_sum": 86,
+      "factor_rank_histogram": {"rank1": 52, "rank2": 17, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 9, "pair_sum_ranks": [71, 156, 23]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [68, 156, 26]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 14, "pair_sum_ranks": [88, 132, 30]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 14, "1-1-2": 5, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0xede96ec1a75f0893",
+      "source": "degree_and_rank1_guided_annealing",
+      "hits": 27543,
+      "directed_flips": 18,
+      "total_factor_rank_sum": 86,
+      "factor_rank_histogram": {"rank1": 52, "rank2": 17, "rank3": 0},
+      "canonical_modes": [
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [69, 156, 25]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 10, "pair_sum_ranks": [69, 158, 23]},
+        {"distinct": 20, "eq_pairs": 3, "xor3_triples": 14, "pair_sum_ranks": [88, 136, 26]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 14, "1-1-2": 5, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0xfc0adca63dffb835",
+      "source": "deep_walk_plus_double_plus",
+      "hits": 27505,
+      "directed_flips": 0,
+      "total_factor_rank_sum": 98,
+      "factor_rank_histogram": {"rank1": 43, "rank2": 23, "rank3": 3},
+      "canonical_modes": [
+        {"distinct": 23, "eq_pairs": 0, "xor3_triples": 11, "pair_sum_ranks": [67, 149, 37]},
+        {"distinct": 23, "eq_pairs": 0, "xor3_triples": 12, "pair_sum_ranks": [74, 150, 29]},
+        {"distinct": 23, "eq_pairs": 0, "xor3_triples": 14, "pair_sum_ranks": [80, 142, 31]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 10, "1-1-2": 3, "1-1-3": 1, "1-2-2": 3, "1-2-3": 2, "2-2-2": 4}
+    },
+    {
+      "invariant_hash": "0xd9a727939956bb1a",
+      "source": "deep_walk_plus_double_plus",
+      "hits": 26948,
+      "directed_flips": 6,
+      "total_factor_rank_sum": 94,
+      "factor_rank_histogram": {"rank1": 45, "rank2": 23, "rank3": 1},
+      "canonical_modes": [
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 10, "pair_sum_ranks": [67, 160, 25]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 11, "pair_sum_ranks": [71, 137, 44]},
+        {"distinct": 22, "eq_pairs": 1, "xor3_triples": 12, "pair_sum_ranks": [79, 148, 25]}
+      ],
+      "unordered_rank_triples": {"1-1-1": 8, "1-1-2": 8, "1-1-3": 1, "1-2-2": 3, "2-2-2": 3}
+    }
+  ]
+}

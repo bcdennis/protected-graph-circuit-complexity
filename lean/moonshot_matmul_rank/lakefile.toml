@@ -1,0 +1,9 @@
+name = "moonshot_matmul_rank"
+version = "0.1.0"
+defaultTargets = ["MatmulF2", "StrassenExact"]
+
+[[lean_lib]]
+name = "MatmulF2"
+
+[[lean_lib]]
+name = "StrassenExact"
