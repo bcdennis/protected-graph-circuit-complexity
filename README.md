@@ -1,4 +1,5 @@
 # Exact Circuit Complexity in Pure Lean 4
+99% Gemini Neon + Janus 1% Human * Not Human Verified
 
 Machine-checked Boolean circuit lower/upper bounds for protected and bare graph edge-cover functions (`f_G`), resolving Colin N. Kupitz's [ladder-doubling](https://kupitzc.github.io/proofs/ladder-doubling.html) problem and extending his R34 bounds, alongside standalone pure-Lean 4 formalizations and exhaustive certifications across complexity theory and finite combinatorics.
 
